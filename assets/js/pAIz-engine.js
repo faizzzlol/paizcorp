@@ -47,7 +47,7 @@
   const PORTALS = [
     { tag:'NATION HOME',   name:'The Legend of Legiona',       url:'https://thelegendoflegiona.github.io/main/',                                  desc:'Main hub — history, network, founders, bento grid' },
     { tag:'GOVERNMENT',    name:'Government Portal',            url:'https://thelegendoflegiona.github.io/gov/',                                   desc:'Proclamation, history, departments, megaprojects' },
-    { tag:'BLACK HOUSE',   name:'Office of the President',      url:'https://thelegendoflegiona.github.io/gov/black-house',                        desc:'The Black House — executive office of Faiz4224' },
+    { tag:'BLACK HOUSE',   name:'Office of the President',      url:'https://thelegendoflegiona.github.io/gov/',                        desc:'The Black House — executive office of Faiz4224' },
     { tag:'INTELLIGENCE',  name:'ISC Portal',                   url:'https://thelegendoflegiona.github.io/isc/',                                   desc:'Internal Security Control — intelligence agency' },
     { tag:'ISC ARCHIVE',   name:'ISC National Transparency',    url:'https://thelegendoflegiona.github.io/isc/national/',                          desc:'Public records, TLIO history, operational timeline' },
     { tag:'ISC SEARCH',    name:'ISC Public Archive Search',    url:'https://thelegendoflegiona.github.io/isc/search/',                            desc:'Declassified missions, legal docs, incidents' },
@@ -60,7 +60,7 @@
     { tag:'HISTORY',       name:'About The LoL',                url:'https://thelegendoflegiona.github.io/main/about/',                            desc:'Full interactive national timeline — 7 chapters' },
     { tag:'GALLERY',       name:'Photo Gallery',                url:'https://thelegendoflegiona.github.io/gallery/',                               desc:'Complete photo archive 2020–2024, 8 eras' },
     { tag:'TRANSPORT',     name:'TL Railways',                  url:'https://thelegendoflegiona.github.io/tlrailways/',                            desc:'4 lines, TLSRL, Monorail, LRT, HSB' },
-    { tag:'TLSRL',         name:'TLSRL Project Brief',          url:'https://faizzzlol.github.io/paizcorp/paizconstructions/tlsrl/',               desc:'4,800+ blocks rail link, full spec sheet' },
+    { tag:'TLSRL',         name:'TLSRL Project Brief',          url:'https://faizzzlol.github.io/thelol/PaizCorp/tlsrl',               desc:'4,800+ blocks rail link, full spec sheet' },
     { tag:'PAIZ CORP',     name:'Paiz® Corp Hub',               url:'https://faizzzlol.github.io/paizcorp/',                                      desc:'All 5 subsidiaries, ecosystem map, portfolio' },
     { tag:'RETAIL',        name:'Paiz Shop',                    url:'https://faizzzlol.github.io/paizcorp/paizshop/',                              desc:'Minecraft item store, diamond prices, order system' },
     { tag:'FOOD',          name:'Paiz Chicken',                 url:'https://faizzzlol.github.io/paizcorp/paizchicken/',                           desc:'Virtual food ordering across Skyxion' },
@@ -155,8 +155,8 @@
       kw:['black house','office of the president','pejabat presiden','bh-','the black house','president office','black house page','ofis presiden'],
       fup:['Faiz4224','Government structure','Legal documents'],
       r:(bm)=>bm
-        ?`<strong>The Black House</strong> — Pejabat Rasmi Presiden The LoL. Presiden semasa: Faiz4224.<br><br>Dokumen rasmi menggunakan awalan <span class="tag gold">BH-YYYY-###</span>.<br><br><a href="https://thelegendoflegiona.github.io/gov/black-house">Laman Black House →</a>`
-        :`<strong>The Black House</strong> — Official Office of the President of The LoL. Current President: Faiz4224.<br><br>Official documents use prefix <span class="tag gold">BH-YYYY-###</span>.<br><br><a href="https://thelegendoflegiona.github.io/gov/black-house">Black House Page →</a>`,
+        ?`<strong>The Black House</strong> — Pejabat Rasmi Presiden The LoL. Presiden semasa: Faiz4224.<br><br>Dokumen rasmi menggunakan awalan <span class="tag gold">BH-YYYY-###</span>.<br><br><a href="https://thelegendoflegiona.github.io/gov/">Laman Black House →</a>`
+        :`<strong>The Black House</strong> — Official Office of the President of The LoL. Current President: Faiz4224.<br><br>Official documents use prefix <span class="tag gold">BH-YYYY-###</span>.<br><br><a href="https://thelegendoflegiona.github.io/gov/">Black House Page →</a>`,
     },
 
     { id:'isc', cat:'gov',

@@ -338,14 +338,15 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
     <h2>Admin Access</h2>
     <div class="login-sub">PAIZ SHOP MANAGER PANEL</div>
     <div class="login-group">
-      <label class="login-label">PASSWORD</label>
+      <label class="login-label">GITHUB TOKEN (PAT)</label>
       <div style="position:relative">
-        <input type="password" class="login-input" id="login-pass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')login()" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" style="padding-right:44px">
+        <input type="password" class="login-input" id="login-pass" placeholder="github_pat_xxxx" onkeydown="if(event.key==='Enter')login()" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" style="padding-right:44px">
         <button type="button" onclick="togglePassVis()" id="pass-eye" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--txt4);font-size:0.6rem;font-family:'Inter',sans-serif;letter-spacing:1px;padding:0;line-height:1" title="Show/hide password">SHOW</button>
       </div>
     </div>
     <button class="login-btn" onclick="login()">ENTER PANEL</button>
-    <div class="login-error" id="login-err">⚠ Incorrect password</div>
+    <div class="login-error" id="login-err">⚠ Token rejected</div>
+    <div class="login-sub" style="margin:1rem 0 0;letter-spacing:1px;line-height:1.6">Sign in with a fine-grained GitHub token that has <b>Contents: Read &amp; Write</b> on the shop repo. Only people with write access to the repo can get in.</div>
     <div class="login-corp-note">
       <a href="/paizcorp/paizshop/">← Back to Paiz Shop</a>
       &nbsp;·&nbsp;
@@ -590,15 +591,27 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
-const PASS = 'PS@PAIZCORP_5202126';
 const LS = { SESSION:'ps_admin_session', TOKEN:'ps_admin_token', REPO:'ps_admin_repo', PATH:'ps_admin_path', TXN:'ps_admin_txn_path', WEBHOOK:'ps_admin_webhook', LOG:'ps_admin_log' };
 
 let products=[],transactions=[],fileSha='',txnSha='',editingId=null,editingTxnId=null,txnFilter='all',rowCount=0;
 
 /* LOGIN */
 function togglePassVis(){const f=document.getElementById('login-pass');const btn=document.getElementById('pass-eye');if(f.type==='password'){f.type='text';btn.textContent='HIDE';}else{f.type='password';btn.textContent='SHOW';}}
-function login(){const p=document.getElementById('login-pass').value;if(p===PASS){localStorage.setItem(LS.SESSION,'1');document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';initApp();}else{document.getElementById('login-err').style.display='block';setTimeout(()=>document.getElementById('login-err').style.display='none',2500);}}
-function logout(){localStorage.removeItem(LS.SESSION);location.reload();}
+// Login = prove you can write to the shop repo. No password is stored in this page;
+// GitHub itself checks the token, so only real repo collaborators get in.
+async function verifyToken(tok){
+  const repo=localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp';
+  try{const r=await fetch(`https://api.github.com/repos/${repo}`,{headers:{Authorization:'token '+tok,Accept:'application/vnd.github+json'}});
+    if(!r.ok)return false;const d=await r.json();return !!(d.permissions&&d.permissions.push);}catch{return false;}
+}
+function showLoginErr(msg){const e=document.getElementById('login-err');e.textContent='⚠ '+msg;e.style.display='block';setTimeout(()=>e.style.display='none',3500);}
+function enterApp(){document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';initApp();}
+async function login(){const tok=document.getElementById('login-pass').value.trim();if(!tok){showLoginErr('Paste your GitHub token');return;}
+  const btn=document.querySelector('.login-btn');btn.disabled=true;btn.textContent='CHECKING...';
+  const ok=await verifyToken(tok);btn.disabled=false;btn.textContent='ENTER PANEL';
+  if(ok){localStorage.setItem(LS.TOKEN,tok);localStorage.setItem(LS.SESSION,'1');enterApp();}
+  else showLoginErr('Token rejected or has no write access');}
+function logout(){localStorage.removeItem(LS.SESSION);localStorage.removeItem(LS.TOKEN);location.reload();}
 
 /* TABS */
 function switchTab(t){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));event.currentTarget.classList.add('active');document.getElementById('tab-'+t).classList.add('active');}
@@ -643,7 +656,7 @@ async function saveProd(msg){const c=cfg();showSaving('SAVING...');try{const d=a
 async function saveTxns(msg){const c=cfg();showSaving('SAVING...');try{const d=await ghPut(c.txnPath,transactions,txnSha,msg);if(!d){hideSaving();return false;}txnSha=d.content.sha;hideSaving();return true;}catch(e){hideSaving();toast('Save failed: '+e.message,'err');return false;}}
 
 /* DISCORD */
-async function dLog(action,desc,color){const c=cfg();if(!c.webhook)return;try{await fetch(c.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Paiz Shop Admin',avatar_url:'https://faizzzlol.github.io/thelol/TheLoL2.png',embeds:[{title:'⚙️ '+action,color:color||0x60a5fa,description:desc,footer:{text:'Paiz Shop Admin · '+new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})},timestamp:new Date().toISOString()}]})});}catch{}}
+async function dLog(action,desc,color){const c=cfg();if(!c.webhook)return;try{await fetch(c.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Paiz Shop Admin',avatar_url:'https://thelegendoflegiona.github.io/gov/assets/images/TheLoL.png',embeds:[{title:'⚙️ '+action,color:color||0x60a5fa,description:desc,footer:{text:'Paiz Shop Admin · '+new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})},timestamp:new Date().toISOString()}]})});}catch{}}
 
 /* LOG */
 function addLog(a){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');log.unshift({action:a,ts:new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})});localStorage.setItem(LS.LOG,JSON.stringify(log.slice(0,30)));renderLog();}
@@ -815,7 +828,7 @@ function showSaving(m){document.getElementById('saving-txt').textContent=m||'SAV
 function hideSaving(){document.getElementById('saving-overlay').classList.remove('show');}
 function toast(msg,type='ok'){const wrap=document.getElementById('toast-wrap');const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=msg;wrap.appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity 0.4s';setTimeout(()=>el.remove(),400);},3500);}
 
-if(localStorage.getItem(LS.SESSION)){document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';initApp();}
+(async()=>{const t=localStorage.getItem(LS.TOKEN);if(localStorage.getItem(LS.SESSION)&&t&&await verifyToken(t))enterApp();else localStorage.removeItem(LS.SESSION);})();
 </script>
 </body>
 </html>

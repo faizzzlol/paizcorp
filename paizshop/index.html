@@ -513,7 +513,9 @@
 <script>
 /* ─── CONFIG ──────────────────────────────────────── */
 const CFG = {
-  ORDER_WEBHOOK: 'https://discord.com/api/webhooks/1480130280546111498/DwlSvlQ2_zfgNe5f1ZGI-mYBwubXEH_CHjHfUpQlljEOb0WBK5uV_g9HmhNPUdrh1Wp1',
+  // Orders go through the paiz-orders Cloudflare Worker (see workers/paiz-orders/README.md).
+  // The Discord webhook is stored there as a secret and never appears in this page.
+  ORDER_ENDPOINT: 'https://paiz-orders.YOUR-SUBDOMAIN.workers.dev',
   PRODUCTS_URL:  'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/products.json',
   CACHE_TTL:     30000
 };
@@ -888,40 +890,21 @@ async function submitOrder() {
   const spin = document.getElementById('submit-spin');
   btn.disabled = true; spin.classList.add('show');
 
-  const orderId  = 'ORD-' + Date.now().toString(36).toUpperCase().slice(-6);
-  const ts       = new Date().toLocaleString('en-MY', { timeZone:'Asia/Kuala_Lumpur' });
-  const total    = cartTotal();
-  const itemLines = cart.map(i => `**${i.name}** ×${i.qty} = ◆ ${i.price * i.qty}`).join('\n');
-
   const payload = {
-    username: 'Paiz Shop',
-    avatar_url: 'https://faizzzlol.github.io/thelol/TheLoL2.png',
-    embeds: [{
-      title: '🛒 New Order — ' + orderId,
-      color: 0xDC2626,
-      fields: [
-        { name:'👤 IGN',       value:'`' + ign + '`',             inline:true },
-        { name:'💬 Discord',   value:discord,                      inline:true },
-        { name:'📦 Delivery',  value:delivery,                     inline:true },
-        { name:'🌍 Server',    value:server,                       inline:true },
-        { name:'📍 Location',  value:location || 'N/A',            inline:true },
-        { name:'💎 Total',     value:'**◆ ' + total + ' Diamond(s)**', inline:true },
-        { name:'🛍 Items',     value:itemLines,                    inline:false },
-        { name:'📝 Notes',     value:notes || 'None',              inline:false },
-        { name:'⏰ Time (MY)', value:ts,                           inline:true }
-      ],
-      footer: { text:'Paiz Shop · Paiz® Corp · The Legend of Legiona' },
-      timestamp: new Date().toISOString()
-    }]
+    shop: 'paizshop',
+    ign, discord, delivery, server, location, notes,
+    items: cart.map(i => ({ id: i.id, qty: i.qty }))
   };
 
   try {
-    const r = await fetch(CFG.ORDER_WEBHOOK, {
+    const r = await fetch(CFG.ORDER_ENDPOINT, {
       method:'POST',
       headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify(payload)
     });
-    if (!r.ok && r.status !== 204) throw new Error();
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok || !res.ok) throw new Error(res.error || 'Order failed');
+    const orderId = res.orderId, total = res.total, ts = res.ts;
 
     const hist = JSON.parse(localStorage.getItem('ps_orders') || '[]');
     hist.unshift({ id:orderId, items:[...cart], total, ign, discord, delivery, server, location, notes, ts });
@@ -930,8 +913,8 @@ async function submitOrder() {
     cart = []; saveCart(); updateCartUI(); closeCheckout();
     document.getElementById('success-id').textContent = orderId;
     document.getElementById('success-modal').classList.add('open');
-  } catch {
-    toast('Failed to send order. DM us on Discord instead.', 'err');
+  } catch (e) {
+    toast((e && e.message && e.message !== 'Failed to fetch' ? e.message + '. ' : 'Failed to send order. ') + 'DM us on Discord if this keeps happening.', 'err');
   } finally {
     btn.disabled = false; spin.classList.remove('show');
   }
