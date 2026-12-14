@@ -5,7 +5,7 @@
     "price": 2,
     "unit": "Diamond",
     "stock": 0,
-    "image": "img/shulker_box.png",
+    "image": "assets/img/items/shulker_box.png",
     "category": "Storage",
     "listed": true,
     "description": "(1x) Store and carry items in bulk.",
@@ -17,7 +17,7 @@
     "price": 3,
     "unit": "Diamond",
     "stock": 0,
-    "image": "img/enchanted_book.gif",
+    "image": "assets/img/items/enchanted_book.gif",
     "category": "Enchantment",
     "listed": true,
     "description": "Grants (1x) Mending I. Repairs items using XP orbs."
@@ -28,7 +28,7 @@
     "price": 1,
     "unit": "Diamond",
     "stock": 0,
-    "image": "img/enchanted_book.gif",
+    "image": "assets/img/items/enchanted_book.gif",
     "category": "Enchantment",
     "listed": false,
     "description": "(1x). Greatly increases item durability."
@@ -39,7 +39,7 @@
     "price": 1,
     "unit": "Diamond",
     "stock": 0,
-    "image": "img/nether_wart.png",
+    "image": "assets/img/items/nether_wart.png",
     "category": "Farming",
     "listed": false,
     "description": "(64x Nether Wart). Essential ingredient for potion brewing."
@@ -50,7 +50,7 @@
     "price": 1,
     "unit": "Diamond",
     "stock": 0,
-    "image": "img/iron_ingot.png",
+    "image": "assets/img/items/iron_ingot.png",
     "category": "Materials",
     "listed": false,
     "description": "(9x Iron Ingot). Versatile crafting material."
@@ -62,7 +62,7 @@
     "unit": "Diamond",
     "stock": 1,
     "category": "Foods",
-    "image": "img/pufferfish.webp",
+    "image": "assets/img/items/pufferfish.webp",
     "description": "Includes a full stack (64x) of genuine *Pereda Stres*. The authentic The LoL experience—eat at your own risk!",
     "listed": true
   }

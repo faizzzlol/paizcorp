@@ -6,7 +6,7 @@
     "unit": "Diamond",
     "stock": 64,
     "category": "Mains",
-    "image": "img/cooked_chicken.png",
+    "image": "assets/img/items/cooked_chicken.png",
     "description": "Classic juicy roasted chicken. The LoL staple.",
     "listed": true,
     "sold": 0
@@ -18,7 +18,7 @@
     "unit": "Diamond",
     "stock": 32,
     "category": "Mains",
-    "image": "img/steak.png",
+    "image": "assets/img/items/steak.png",
     "description": "Premium cut beef steak, perfectly cooked.",
     "listed": true,
     "sold": 0
@@ -30,7 +30,7 @@
     "unit": "Diamond",
     "stock": 48,
     "category": "Mains",
-    "image": "img/cooked_porkchop.png",
+    "image": "assets/img/items/cooked_porkchop.png",
     "description": "Tender grilled porkchop, farm fresh.",
     "listed": true,
     "sold": 0
@@ -42,7 +42,7 @@
     "unit": "Diamond",
     "stock": 99,
     "category": "Snacks",
-    "image": "img/bread.png",
+    "image": "assets/img/items/bread.png",
     "description": "Freshly baked loaf. Great with anything.",
     "listed": true,
     "sold": 0
@@ -54,7 +54,7 @@
     "unit": "Diamond",
     "stock": 50,
     "category": "Snacks",
-    "image": "img/cookie.png",
+    "image": "assets/img/items/cookie.png",
     "description": "A batch of 8 freshly baked chocolate chip cookies.",
     "listed": true,
     "sold": 0
@@ -66,7 +66,7 @@
     "unit": "Diamond",
     "stock": 10,
     "category": "Specials",
-    "image": "img/golden_apple.png",
+    "image": "assets/img/items/golden_apple.png",
     "description": "Rare & powerful. Grants absorption and regeneration.",
     "listed": true,
     "sold": 0
@@ -78,7 +78,7 @@
     "unit": "Diamond",
     "stock": 15,
     "category": "Specials",
-    "image": "img/suspicious_stew.png",
+    "image": "assets/img/items/suspicious_stew.png",
     "description": "Mystery effects guaranteed. Eat at your own risk.",
     "listed": true,
     "sold": 0
@@ -90,7 +90,7 @@
     "unit": "Diamond",
     "stock": 20,
     "category": "Sweets",
-    "image": "img/cake.png",
+    "image": "assets/img/items/cake.png",
     "description": "A whole cake! Feeds multiple hunger bars.",
     "listed": true,
     "sold": 0
@@ -102,7 +102,7 @@
     "unit": "Diamond",
     "stock": 40,
     "category": "Sweets",
-    "image": "img/pumpkin_pie.png",
+    "image": "assets/img/items/pumpkin_pie.png",
     "description": "Seasonal classic. Filling and delicious.",
     "listed": true,
     "sold": 0
