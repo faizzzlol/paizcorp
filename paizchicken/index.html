@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paiz Chicken — Official The LoL Food Chain</title>
-<link rel="icon" type="image/svg+xml" href="/paizcorp/paizchicken/pc-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/paizcorp/paizchicken/assets/img/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -517,12 +517,14 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
 
 <script>
 const CFG = {
-  MENU_URL:      'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizchicken/paizchicken-menu.json',
+  MENU_URL:      'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizchicken/data/menu.json',
   // Orders go through the paiz-orders Cloudflare Worker (see workers/paiz-orders/README.md).
   ORDER_ENDPOINT: 'https://paiz-orders.YOUR-SUBDOMAIN.workers.dev',
   CACHE_TTL:     5 * 60 * 1000,
 };
 
+/* Item images live in assets/img/items/. Older data used img/..., so map it. */
+const imgPath = s => (s || '').replace(/^img\//, 'assets/img/items/');
 let menu = [], cart = [], activeCat = 'all', activeAvail = 'all', activeSort = 'default';
 
 /* ── LOAD MENU ── */
@@ -567,15 +569,15 @@ async function loadMenu() {
 
 function getDefaults() {
   return [
-    {id:'cooked_chicken',  name:'Cooked Chicken',   price:3,  unit:'Diamond', stock:64, category:'Mains',    listed:true, description:'Classic juicy roasted chicken. The LoL staple.', image:'img/cooked_chicken.png', sold:0},
-    {id:'steak',           name:'Steak',             price:4,  unit:'Diamond', stock:32, category:'Mains',    listed:true, description:'Premium cut beef steak, perfectly cooked.', image:'img/steak.png', sold:0},
-    {id:'cooked_porkchop', name:'Cooked Porkchop',   price:3,  unit:'Diamond', stock:48, category:'Mains',    listed:true, description:'Tender grilled porkchop, farm fresh.', image:'img/cooked_porkchop.png', sold:0},
-    {id:'bread',           name:'Bread',             price:1,  unit:'Diamond', stock:99, category:'Snacks',   listed:true, description:'Freshly baked loaf. Great with anything.', image:'img/bread.png', sold:0},
-    {id:'cookie',          name:'Cookies (x8)',      price:2,  unit:'Diamond', stock:50, category:'Snacks',   listed:true, description:'A batch of 8 freshly baked chocolate chip cookies.', image:'img/cookie.png', sold:0},
-    {id:'golden_apple',    name:'Golden Apple',      price:8,  unit:'Diamond', stock:10, category:'Specials', listed:true, description:'Rare & powerful. Grants absorption and regeneration.', image:'img/golden_apple.png', sold:0},
-    {id:'suspicious_stew', name:'Suspicious Stew',   price:5,  unit:'Diamond', stock:15, category:'Specials', listed:true, description:'Mystery effects guaranteed. Eat at your own risk.', image:'img/suspicious_stew.png', sold:0},
-    {id:'cake',            name:'Cake',              price:6,  unit:'Diamond', stock:20, category:'Sweets',   listed:true, description:'A whole cake! Feeds multiple hunger bars.', image:'img/cake.png', sold:0},
-    {id:'pumpkin_pie',     name:'Pumpkin Pie',       price:2,  unit:'Diamond', stock:40, category:'Sweets',   listed:true, description:'Seasonal classic. Filling and delicious.', image:'img/pumpkin_pie.png', sold:0},
+    {id:'cooked_chicken',  name:'Cooked Chicken',   price:3,  unit:'Diamond', stock:64, category:'Mains',    listed:true, description:'Classic juicy roasted chicken. The LoL staple.', image:'assets/img/items/cooked_chicken.png', sold:0},
+    {id:'steak',           name:'Steak',             price:4,  unit:'Diamond', stock:32, category:'Mains',    listed:true, description:'Premium cut beef steak, perfectly cooked.', image:'assets/img/items/steak.png', sold:0},
+    {id:'cooked_porkchop', name:'Cooked Porkchop',   price:3,  unit:'Diamond', stock:48, category:'Mains',    listed:true, description:'Tender grilled porkchop, farm fresh.', image:'assets/img/items/cooked_porkchop.png', sold:0},
+    {id:'bread',           name:'Bread',             price:1,  unit:'Diamond', stock:99, category:'Snacks',   listed:true, description:'Freshly baked loaf. Great with anything.', image:'assets/img/items/bread.png', sold:0},
+    {id:'cookie',          name:'Cookies (x8)',      price:2,  unit:'Diamond', stock:50, category:'Snacks',   listed:true, description:'A batch of 8 freshly baked chocolate chip cookies.', image:'assets/img/items/cookie.png', sold:0},
+    {id:'golden_apple',    name:'Golden Apple',      price:8,  unit:'Diamond', stock:10, category:'Specials', listed:true, description:'Rare & powerful. Grants absorption and regeneration.', image:'assets/img/items/golden_apple.png', sold:0},
+    {id:'suspicious_stew', name:'Suspicious Stew',   price:5,  unit:'Diamond', stock:15, category:'Specials', listed:true, description:'Mystery effects guaranteed. Eat at your own risk.', image:'assets/img/items/suspicious_stew.png', sold:0},
+    {id:'cake',            name:'Cake',              price:6,  unit:'Diamond', stock:20, category:'Sweets',   listed:true, description:'A whole cake! Feeds multiple hunger bars.', image:'assets/img/items/cake.png', sold:0},
+    {id:'pumpkin_pie',     name:'Pumpkin Pie',       price:2,  unit:'Diamond', stock:40, category:'Sweets',   listed:true, description:'Seasonal classic. Filling and delicious.', image:'assets/img/items/pumpkin_pie.png', sold:0},
   ];
 }
 
@@ -665,7 +667,7 @@ function render() {
       <div class="mc-img-area">
         <span class="mc-status ${bCls}">${bTxt}</span>
         <span class="mc-cat">${p.category || ''}</span>
-        ${p.image ? `<img class="mc-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+        ${p.image ? `<img class="mc-img" src="${imgPath(p.image)}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
         <div class="mc-img-ph" style="${p.image ? 'display:none' : ''}">🍗</div>
       </div>
       <div class="mc-body">
@@ -750,7 +752,7 @@ function updateCartUI() {
   }
   body.innerHTML = cart.map(ci => `
   <div class="ci">
-    <div class="ci-img">${ci.image ? `<img src="${ci.image}" style="width:36px;height:36px;object-fit:contain;image-rendering:pixelated" onerror="this.innerText='🍗'">` : '🍗'}</div>
+    <div class="ci-img">${ci.image ? `<img src="${imgPath(ci.image)}" style="width:36px;height:36px;object-fit:contain;image-rendering:pixelated" onerror="this.innerText='🍗'">` : '🍗'}</div>
     <div class="ci-info">
       <div class="ci-name">${ci.name}</div>
       <div class="ci-price">◆ ${ci.price * ci.qty} (${ci.qty} × ${ci.price})</div>

@@ -2,6 +2,20 @@
 
 ## 2026-12
 
+### Reorganised files
+- Same layout in every subsidiary: pages at the top, `assets/css`,
+  `assets/img` (`assets/img/items` for products), `data/` for JSON.
+- `paizshop/products.json` → `paizshop/data/products.json` (also
+  `transactions.json`). The admin panel upgrades its saved paths automatically.
+- `paizshop/img/*` → `paizshop/assets/img/items/*`; PaizShop logos moved from
+  `assets/logos/` into `paizshop/assets/img/`.
+- `paizchicken/paizchicken-menu.json` → `paizchicken/data/menu.json`; added an
+  empty `data/transactions.json` so order history no longer 404s.
+- PaizProductions images renamed to `assets/img/thelolmovie-logo.png` etc.
+- `MAINTENANCE.md` and `CHANGELOG.md` moved to `docs/`.
+- Admin product thumbnails now load (they pointed one folder too high).
+- Page URLs did not change.
+
 ### Security
 - PaizShop and PaizChicken orders now go through the `paiz-orders` Cloudflare
   Worker (`workers/paiz-orders/`). The Discord webhook URL is no longer in the

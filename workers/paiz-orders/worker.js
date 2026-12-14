@@ -26,7 +26,7 @@ const SHOPS = {
     title: '🛒 New Order — ',
     itemsLabel: '🛍 Items',
     color: 0xdc2626,
-    catalogue: 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/products.json',
+    catalogue: 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/data/products.json',
     secret: 'PAIZSHOP_WEBHOOK',
   },
   paizchicken: {
@@ -35,7 +35,7 @@ const SHOPS = {
     title: '🍗 New Order — ',
     itemsLabel: '🍗 Items',
     color: 0xcc2200,
-    catalogue: 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizchicken/paizchicken-menu.json',
+    catalogue: 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizchicken/data/menu.json',
     secret: 'PAIZCHICKEN_WEBHOOK',
   },
 };

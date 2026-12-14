@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paiz Shop — Official Store</title>
-<link rel="icon" type="image/svg+xml" href="/paizcorp/assets/logos/ps-logo-v3.svg">
+<link rel="icon" type="image/svg+xml" href="/paizcorp/paizshop/assets/img/logo.svg">
 <meta name="description" content="Buy Minecraft items with Diamonds. Official retail arm of Paiz® Corp — The Legend of Legiona.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/paizcorp/paizshop/assets/style.css">
+<link rel="stylesheet" href="/paizcorp/paizshop/assets/css/style.css">
 <style>
 /* ── HERO ──────────────────────────────────────────── */
 .hero{
@@ -257,7 +257,7 @@
 <!-- ── NAV ───────────────────────────────────────── -->
 <nav>
   <a href="/paizcorp/paizshop/" class="nav-logo">
-    <img class="nav-logo-img" src="/paizcorp/assets/logos/ps-logo-v3.svg" alt="PS"
+    <img class="nav-logo-img" src="/paizcorp/paizshop/assets/img/logo.svg" alt="PS"
          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <div class="nav-logo-sq" style="display:none">PS</div>
     <div>
@@ -516,10 +516,12 @@ const CFG = {
   // Orders go through the paiz-orders Cloudflare Worker (see workers/paiz-orders/README.md).
   // The Discord webhook is stored there as a secret and never appears in this page.
   ORDER_ENDPOINT: 'https://paiz-orders.YOUR-SUBDOMAIN.workers.dev',
-  PRODUCTS_URL:  'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/products.json',
+  PRODUCTS_URL:  'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/data/products.json',
   CACHE_TTL:     30000
 };
 
+/* Item images live in assets/img/items/. Older data used img/..., so map it. */
+const imgPath = s => (s || '').replace(/^img\//, 'assets/img/items/');
 /* ─── STATE ───────────────────────────────────────── */
 let products    = [];
 let cart        = JSON.parse(localStorage.getItem('ps_cart') || '[]');
@@ -567,11 +569,11 @@ async function loadProducts() {
 
 function getDefaults() {
   return [
-    { id:'shulker_box',  name:'Shulker Box',    price:4, unit:'Diamond', stock:0, image:'img/shulker_box.png',  category:'Storage',     listed:true, description:'Store and carry items in bulk.' },
-    { id:'mending',      name:'Mending I',       price:3, unit:'Diamond', stock:0, image:'img/enchanted_book.gif', category:'Enchantment', listed:true, description:'Repair items using XP orbs.' },
-    { id:'unbreaking_iii',name:'Unbreaking III', price:2, unit:'Diamond', stock:0, image:'img/enchanted_book.gif', category:'Enchantment', listed:true, description:'Increases item durability greatly.' },
-    { id:'nether_wart',  name:'Nether Wart',     price:3, unit:'Diamond', stock:0, image:'img/nether_wart.png', category:'Farming',     listed:true, description:'Essential for potion brewing.' },
-    { id:'iron_ingot',   name:'Iron Ingot',       price:1, unit:'Diamond', stock:0, image:'img/iron_ingot.png',  category:'Materials',   listed:true, description:'Versatile crafting material.' }
+    { id:'shulker_box',  name:'Shulker Box',    price:4, unit:'Diamond', stock:0, image:'assets/img/items/shulker_box.png',  category:'Storage',     listed:true, description:'Store and carry items in bulk.' },
+    { id:'mending',      name:'Mending I',       price:3, unit:'Diamond', stock:0, image:'assets/img/items/enchanted_book.gif', category:'Enchantment', listed:true, description:'Repair items using XP orbs.' },
+    { id:'unbreaking_iii',name:'Unbreaking III', price:2, unit:'Diamond', stock:0, image:'assets/img/items/enchanted_book.gif', category:'Enchantment', listed:true, description:'Increases item durability greatly.' },
+    { id:'nether_wart',  name:'Nether Wart',     price:3, unit:'Diamond', stock:0, image:'assets/img/items/nether_wart.png', category:'Farming',     listed:true, description:'Essential for potion brewing.' },
+    { id:'iron_ingot',   name:'Iron Ingot',       price:1, unit:'Diamond', stock:0, image:'assets/img/items/iron_ingot.png',  category:'Materials',   listed:true, description:'Versatile crafting material.' }
   ];
 }
 
@@ -733,7 +735,7 @@ function render() {
         <span class="pc-status-badge ${bCls}">${bTxt}</span>
         ${p.category ? `<span class="pc-cat">${p.category}</span>` : ''}
         ${p.image
-          ? `<img class="pc-img" src="${p.image}" alt="${p.name}" loading="lazy"
+          ? `<img class="pc-img" src="${imgPath(p.image)}" alt="${p.name}" loading="lazy"
                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
           : ''}
         <div class="pc-img-ph" style="${p.image ? 'display:none' : ''}">◆</div>
@@ -837,7 +839,7 @@ function renderCartItems() {
   el.innerHTML = cart.map(i => `
     <div class="cart-item">
       <div class="ci-thumb">
-        <img src="${i.image}" alt="${i.name}" onerror="this.style.display='none'">
+        <img src="${imgPath(i.image)}" alt="${i.name}" onerror="this.style.display='none'">
       </div>
       <div class="ci-info">
         <div class="ci-name">${i.name}</div>

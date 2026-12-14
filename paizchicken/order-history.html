@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Order History — Paiz Chicken</title>
-<link rel="icon" type="image/svg+xml" href="/paizcorp/paizchicken/pc-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/paizcorp/paizchicken/assets/img/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -253,7 +253,7 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
-const TXN_URL = 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizchicken/transactions.json';
+const TXN_URL = 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizchicken/data/transactions.json';
 let orders = [], statuses = {}, activeSF = 'all';
 
 function getStatusClass(s) {

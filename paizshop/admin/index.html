@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paiz Shop Admin — Manager Panel</title>
-<link rel="icon" type="image/svg+xml" href="/paizcorp/assets/logos/ps-logo-v3.svg">
+<link rel="icon" type="image/svg+xml" href="/paizcorp/paizshop/assets/img/logo.svg">
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/paizcorp/paizshop/assets/style.css">
+<link rel="stylesheet" href="/paizcorp/paizshop/assets/css/style.css">
 <style>
 :root {
   --bg:#0f0e0c;--bg2:#16140f;--bg3:#1c1a15;--bg4:#24211a;--surface:#2b271f;
@@ -320,8 +320,8 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
     <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
     <a href="/paizcorp/">PAIZ® CORP</a>
     <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
-    <a href="/paizcorp/PaizChicken/">PAIZ CHICKEN</a>
-    <a href="/paizcorp/PaizProductions/">PAIZPRODUCTIONS</a>
+    <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
+    <a href="/paizcorp/paizproductions/">PAIZPRODUCTIONS</a>
     <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
     <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
     <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
@@ -359,7 +359,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
 <div id="app">
   <nav>
     <div class="nav-brand">
-      <img class="nav-logo-img" src="/paizcorp/assets/logos/ps-logo-v3.svg" alt="PS" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <img class="nav-logo-img" src="/paizcorp/paizshop/assets/img/logo.svg" alt="PS" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="nav-sq" style="display:none">ADM</div>
       <span class="nav-name">Paiz Shop</span>
     </div>
@@ -434,8 +434,8 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
           </div>
           <div class="cfg-group"><label class="cfg-label">GITHUB TOKEN (PAT)</label><input type="password" class="cfg-input" id="cfg-token" placeholder="github_pat_xxxx"><div class="cfg-hint">Needs <strong style="color:var(--gold)">Contents: Read &amp; Write</strong>. Browser only.</div></div>
           <div class="cfg-group"><label class="cfg-label">GITHUB REPO</label><input type="text" class="cfg-input" id="cfg-repo" placeholder="faizzzlol/paizcorp"></div>
-          <div class="cfg-group"><label class="cfg-label">PRODUCTS.JSON PATH</label><input type="text" class="cfg-input" id="cfg-path" placeholder="paizshop/products.json"></div>
-          <div class="cfg-group"><label class="cfg-label">TRANSACTIONS.JSON PATH</label><input type="text" class="cfg-input" id="cfg-txn-path" placeholder="paizshop/transactions.json"></div>
+          <div class="cfg-group"><label class="cfg-label">PRODUCTS.JSON PATH</label><input type="text" class="cfg-input" id="cfg-path" placeholder="paizshop/data/products.json"></div>
+          <div class="cfg-group"><label class="cfg-label">TRANSACTIONS.JSON PATH</label><input type="text" class="cfg-input" id="cfg-txn-path" placeholder="paizshop/data/transactions.json"></div>
           <div class="cfg-group"><label class="cfg-label">DISCORD WEBHOOK (ADMIN LOG)</label><input type="text" class="cfg-input" id="cfg-webhook" placeholder="https://discord.com/api/webhooks/..."></div>
           <button class="cfg-save-btn" onclick="saveConfig()">SAVE CONFIG &amp; RELOAD</button>
         </div>
@@ -501,7 +501,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
       <div class="frow"><div class="fg"><label class="flabel">ID <span class="req">*</span></label><input type="text" class="finput" id="pm-id" placeholder="shulker_box"><div class="fhint">Lowercase, underscores</div></div><div class="fg"><label class="flabel">NAME <span class="req">*</span></label><input type="text" class="finput" id="pm-name" placeholder="Shulker Box"></div></div>
       <div class="frow"><div class="fg"><label class="flabel">PRICE <span class="req">*</span></label><input type="number" class="finput" id="pm-price" placeholder="4" min="0"></div><div class="fg"><label class="flabel">UNIT</label><input type="text" class="finput" id="pm-unit" placeholder="Diamond" value="Diamond"></div></div>
       <div class="frow"><div class="fg"><label class="flabel">STOCK</label><input type="number" class="finput" id="pm-stock" placeholder="0" min="0" value="0"></div><div class="fg"><label class="flabel">CATEGORY</label><input type="text" class="finput" id="pm-category" placeholder="Materials"></div></div>
-      <div class="fg"><label class="flabel">IMAGE PATH</label><input type="text" class="finput" id="pm-image" placeholder="img/iron_ingot.png"></div>
+      <div class="fg"><label class="flabel">IMAGE PATH</label><input type="text" class="finput" id="pm-image" placeholder="assets/img/items/iron_ingot.png"></div>
       <div class="fg"><label class="flabel">DESCRIPTION</label><input type="text" class="finput" id="pm-desc" placeholder="Short description"></div>
       <div class="toggle-row"><span class="toggle-lbl">LISTED (visible in shop)</span><label class="toggle"><input type="checkbox" id="pm-listed" checked><span class="toggle-slider"></span></label></div>
     </div>
@@ -620,8 +620,8 @@ function switchTab(t){document.querySelectorAll('.tab-btn').forEach(b=>b.classLi
 function initApp(){
   document.getElementById('cfg-token').value    = localStorage.getItem(LS.TOKEN)||'';
   document.getElementById('cfg-repo').value     = localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp';
-  document.getElementById('cfg-path').value     = localStorage.getItem(LS.PATH)||'paizshop/products.json';
-  document.getElementById('cfg-txn-path').value = localStorage.getItem(LS.TXN)||'paizshop/transactions.json';
+  document.getElementById('cfg-path').value     = localStorage.getItem(LS.PATH)||'paizshop/data/products.json';
+  document.getElementById('cfg-txn-path').value = localStorage.getItem(LS.TXN)||'paizshop/data/transactions.json';
   document.getElementById('cfg-webhook').value  = localStorage.getItem(LS.WEBHOOK)||'';
   const tok=localStorage.getItem(LS.TOKEN);
   if(!tok){document.getElementById('setup-banner').style.display='flex';setTS('idle','No token');renderTable();renderTxns();renderLog();updateStats();return;}
@@ -646,7 +646,11 @@ function setTS(state,msg){document.getElementById('ts-dot').className='ts-dot '+
 function handle401(){setTS('err','401 — Token expired');document.getElementById('token-banner').style.display='flex';document.getElementById('cfg-token').classList.add('highlight');document.getElementById('cfg-token').value='';localStorage.removeItem(LS.TOKEN);toast('Token expired — update in Config','err');}
 
 /* GITHUB */
-function cfg(){return{token:localStorage.getItem(LS.TOKEN)||'',repo:localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp',path:localStorage.getItem(LS.PATH)||'paizshop/products.json',txnPath:localStorage.getItem(LS.TXN)||'paizshop/transactions.json',webhook:localStorage.getItem(LS.WEBHOOK)||''};}
+/* Data files moved to paizshop/data/. Upgrade paths saved in this browser by older versions. */
+function migratePath(k,oldP,newP){if(localStorage.getItem(k)===oldP)localStorage.setItem(k,newP);}
+migratePath(LS.PATH,'paizshop/products.json','paizshop/data/products.json');
+migratePath(LS.TXN,'paizshop/transactions.json','paizshop/data/transactions.json');
+function cfg(){return{token:localStorage.getItem(LS.TOKEN)||'',repo:localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp',path:localStorage.getItem(LS.PATH)||'paizshop/data/products.json',txnPath:localStorage.getItem(LS.TXN)||'paizshop/data/transactions.json',webhook:localStorage.getItem(LS.WEBHOOK)||''};}
 async function ghGet(path){const c=cfg();const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{headers:{Authorization:'token '+c.token,Accept:'application/vnd.github.v3+json'}});if(r.status===401){handle401();return null;}if(!r.ok)throw new Error('GH '+r.status);return r.json();}
 async function ghPut(path,data,sha,msg){const c=cfg();const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{method:'PUT',headers:{Authorization:'token '+c.token,Accept:'application/vnd.github.v3+json','Content-Type':'application/json'},body:JSON.stringify({message:msg,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)))),sha})});if(r.status===401){handle401();return null;}if(!r.ok){const e=await r.json();throw new Error(e.message||r.status);}return r.json();}
 
@@ -693,7 +697,7 @@ function renderTable(){
     const isBest=maxSold>0&&(p.sold||0)===maxSold;
     const sold=p.sold||0;
     return `<div class="prod-row ${p.listed?'status-listed':'status-unlisted'}">
-    <div class="pr-img">${p.image?`<img src="../../${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="pr-img-ph" style="display:none">📦</span>`:`<span class="pr-img-ph">📦</span>`}</div>
+    <div class="pr-img">${p.image?`<img src="../${(p.image||'').replace(/^img\//,'assets/img/items/')}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="pr-img-ph" style="display:none">📦</span>`:`<span class="pr-img-ph">📦</span>`}</div>
     <div class="pr-info"><div class="pr-name">${p.name}${isBest?'<span class="best-badge">👑 BEST SELLER</span>':''}</div><div class="pr-meta"><span class="pr-price">◆ ${p.price} ${p.unit||'Diamond'}</span>${p.category?`<span class="pr-cat">${p.category}</span>`:''}<span class="pr-status-tag ${p.listed?'tag-listed':'tag-unlisted'}">${p.listed?'LISTED':'HIDDEN'}</span><span class="pr-sold ${sold>0?'has-sales':''}">📦 ${sold} sold</span></div></div>
     <div class="pr-stock-wrap"><span class="pr-stock-num ${p.stock<=0?'zero':''}">${p.stock}</span><span class="pr-stock-lbl">STOCK</span></div>
     <div class="pr-actions"><button class="act-btn" title="Edit" onclick="openEditModal('${p.id}')">✏️</button><button class="act-btn" title="Stock" onclick="openSM('${p.id}')">📦</button><button class="act-btn" title="${p.listed?'Hide':'Show'}" onclick="toggleListed('${p.id}')">${p.listed?'👁':'🚫'}</button><button class="act-btn" title="Delete" onclick="confirmDel('${p.id}')">🗑</button></div>

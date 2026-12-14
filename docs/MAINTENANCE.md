@@ -26,6 +26,25 @@ python -m http.server 8000
 GitHub Pages is case-sensitive. A wrong capital letter is a 404.
 `404.html` redirects the old capitalised URLs, so don't remove that script.
 
+## Folder layout
+
+Each subsidiary folder (`paizshop/`, `paizchicken/`, `paizproductions/`) uses
+the same layout:
+
+| Put it in | What |
+|-----------|------|
+| folder root | HTML pages (they become URLs) |
+| `assets/css/` | Stylesheets |
+| `assets/img/` | Logos and favicons |
+| `assets/img/items/` | Product / menu item pictures |
+| `data/` | JSON the page or admin panel reads |
+
+Shared files used by several subsidiaries go in the top-level `assets/`.
+Don't move `assets/js/pAIz-engine.js`: the gov site loads it from that URL.
+
+Item `image` values in JSON are relative to the subsidiary folder, e.g.
+`"assets/img/items/iron_ingot.png"`. Old `img/...` values still work.
+
 ## Where things live
 
 | Site | Canonical URL |
@@ -51,13 +70,13 @@ Don't link to them.
 ## Adding a product or menu item
 
 Use the admin panel (`/paizcorp/paizshop/admin/`). It commits to
-`paizshop/products.json`. The order Worker reads that file to price orders, so a
+`paizshop/data/products.json`. The order Worker reads that file to price orders, so a
 new product is orderable as soon as the commit lands (allow ~30 s cache).
 
-PaizChicken's menu is `paizchicken/paizchicken-menu.json` (edit by hand).
+PaizChicken's menu is `paizchicken/data/menu.json` (edit by hand).
 
 ## Before publishing
 
 1. Click every link you touched on the local preview.
 2. Place a test order if you changed checkout code.
-3. Add a line to `CHANGELOG.md`.
+3. Add a line to `docs/CHANGELOG.md`.

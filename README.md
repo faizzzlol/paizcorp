@@ -44,7 +44,7 @@ The build arm of Paiz® Corp. Responsible for every major structure in The LoL �
 The official Minecraft item store of The LoL. Buy items with Diamonds. Delivery and pickup available within Skyxion.
 
 **Features:**
-- Live product catalogue loaded from `products.json`
+- Live product catalogue loaded from `paizshop/data/products.json`
 - Slide-out cart with quantity controls
 - Checkout modal (IGN, Discord, delivery type, location, notes)
 - Orders relayed to Discord through a Cloudflare Worker (webhook kept secret, prices re-checked server-side)
@@ -78,22 +78,44 @@ The LoL's virtual food and hospitality brand. Online ordering system for virtual
 
 ## Repository Structure
 
+Every subsidiary folder follows the same pattern: **pages** at the top,
+**`assets/`** for CSS and images, **`data/`** for JSON the site reads.
+
 ```
 paizcorp/
-├── index.html                  # Paiz® Corp conglomerate homepage
-├── 404.html                    # Not-found page (also redirects old capitalised URLs)
+├── index.html                  # Paiz® Corp homepage
+├── 404.html                    # Not-found page (also redirects old URLs)
 ├── pAIz.html                   # pAIz assistant
-├── assets/                     # Shared logos + pAIz engine
+├── README.md · SECURITY.md
 │
-├── paizshop/
+├── assets/                     # Shared by every page
+│   ├── img/paizcorp-favicon.svg
+│   └── js/pAIz-engine.js       # pAIz engine (also loaded by the gov site, don't move)
+│
+├── paizshop/                   # SUB-03 Paiz Shop
 │   ├── index.html              # Storefront
-│   ├── products.json           # Product catalogue (single source of truth)
-│   ├── transactions.json       # Sales ledger (written by admin panel)
-│   ├── how-to-use.html, order-history.html
-│   └── admin/index.html        # Manager admin panel
+│   ├── how-to-use.html
+│   ├── order-history.html
+│   ├── admin/index.html        # Manager panel
+│   ├── assets/
+│   │   ├── css/style.css       # Shared by how-to-use, order-history, admin
+│   │   └── img/                # logo.svg, logo.png, items/*.png
+│   └── data/
+│       ├── products.json       # Catalogue (single source of truth, edited by admin)
+│       └── transactions.json   # Sales ledger (edited by admin)
 │
-├── paizchicken/                # Paiz Chicken ordering system (menu in paizchicken-menu.json)
-├── paizproductions/            # PaizProductions + The LoL: The Movie page
+├── paizchicken/                # SUB-05 Paiz Chicken
+│   ├── index.html · order-history.html
+│   ├── assets/img/favicon.svg
+│   └── data/menu.json · data/transactions.json
+│
+├── paizproductions/            # SUB-04 PaizProductions
+│   ├── index.html · thelolmovie.html
+│   └── assets/img/             # favicon.svg, thelolmovie-logo.png, thelolmovie-banner.png
+│
+├── docs/
+│   ├── MAINTENANCE.md          # URL rules, preview, how to edit
+│   └── CHANGELOG.md
 │
 └── workers/paiz-orders/        # Cloudflare Worker that relays orders to Discord
 ```
@@ -118,8 +140,8 @@ Cloudflare Worker that keeps the Discord webhook secret.
 - Sign in with a **fine-grained GitHub token** (Contents: Read & Write on this repo). There is no password: GitHub checks the token, so only people with write access can get in. *Log out* removes the token from the browser.
 - Optional: in the **Config** panel, set the admin-log Discord webhook (stored only in your browser).
 
-**3. products.json**  
-All product data lives in `paizshop/products.json`. The admin panel reads and writes this file directly via the GitHub API. Each product has:
+**3. paizshop/data/products.json**  
+All product data lives in `paizshop/data/products.json`. The admin panel reads and writes this file directly via the GitHub API. Each product has:
 
 ```json
 {
@@ -128,7 +150,7 @@ All product data lives in `paizshop/products.json`. The admin panel reads and wr
   "price": 4,
   "unit": "Diamond",
   "stock": 0,
-  "image": "img/shulker_box.png",
+  "image": "assets/img/items/shulker_box.png",
   "category": "Storage",
   "listed": true,
   "description": "Store and carry items in bulk."
@@ -142,7 +164,7 @@ All product data lives in `paizshop/products.json`. The admin panel reads and wr
 | Layer | Technology |
 |-------|-----------|
 | Hosting | GitHub Pages (static) |
-| Data persistence | GitHub Contents API (products.json) |
+| Data persistence | GitHub Contents API (`data/*.json`) |
 | Order notifications | Cloudflare Worker → Discord webhook |
 | Fonts | Google Fonts (Playfair Display, DM Mono, Outfit) |
 | Backend | One Cloudflare Worker (`workers/paiz-orders`) |

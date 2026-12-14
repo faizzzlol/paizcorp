@@ -2,7 +2,7 @@
 
 Relays PaizShop and PaizChicken orders to Discord so the webhook URLs never
 appear in public page source. It also re-prices every order from the live
-`products.json` / `paizchicken-menu.json`, so prices can't be edited in the
+`paizshop/data/products.json` / `paizchicken/data/menu.json`, so prices can't be edited in the
 browser.
 
 Free Cloudflare plan is enough (100k requests/day).
