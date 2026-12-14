@@ -320,8 +320,8 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
     <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
     <a href="/paizcorp/">PAIZ® CORP</a>
     <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
-    <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
-    <a href="/paizcorp/paizproductions/">PAIZPRODUCTIONS</a>
+    <a href="/paizcorp/PaizChicken/">PAIZ CHICKEN</a>
+    <a href="/paizcorp/PaizProductions/">PAIZPRODUCTIONS</a>
     <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
     <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
     <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
@@ -364,8 +364,8 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
     </div>
     <span class="nav-tag">MANAGER PANEL</span>
     <div class="nav-right">
-      <a href="/paizcorp/" class="nav-link corp" target="_blank">← PAIZ® CORP</a>
-      <a href="/paizcorp/paizshop/" class="nav-link" target="_blank">VIEW SHOP</a>
+      <a href="/paizcorp/" class="nav-link corp" target="_blank" rel="noopener noreferrer">← PAIZ® CORP</a>
+      <a href="/paizcorp/paizshop/" class="nav-link" target="_blank" rel="noopener noreferrer">VIEW SHOP</a>
       <button class="logout-btn" onclick="logout()">LOGOUT</button>
     </div>
   </nav>
@@ -482,9 +482,9 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
         <div class="footer-brand-sub">MANAGER PANEL · PAIZ® CORP INTERNAL</div>
       </div>
       <div class="footer-links">
-        <a href="/paizcorp/paizshop/" target="_blank">← PAIZ SHOP</a>
-        <a href="/paizcorp/" target="_blank">PAIZ® CORP</a>
-        <a href="https://discord.gg/wX5XaWgdXx" target="_blank">DISCORD</a>
+        <a href="/paizcorp/paizshop/" target="_blank" rel="noopener noreferrer">← PAIZ SHOP</a>
+        <a href="/paizcorp/" target="_blank" rel="noopener noreferrer">PAIZ® CORP</a>
+        <a href="https://discord.gg/wX5XaWgdXx" target="_blank" rel="noopener noreferrer">DISCORD</a>
       </div>
       <div class="footer-copy">© 2026 PAIZ SHOP · PAIZ® CORP SUBSIDIARY · THE LEGEND OF LEGIONA · INTERNAL USE ONLY</div>
     </div>
@@ -643,7 +643,7 @@ async function saveProd(msg){const c=cfg();showSaving('SAVING...');try{const d=a
 async function saveTxns(msg){const c=cfg();showSaving('SAVING...');try{const d=await ghPut(c.txnPath,transactions,txnSha,msg);if(!d){hideSaving();return false;}txnSha=d.content.sha;hideSaving();return true;}catch(e){hideSaving();toast('Save failed: '+e.message,'err');return false;}}
 
 /* DISCORD */
-async function dLog(action,desc,color){const c=cfg();if(!c.webhook)return;try{await fetch(c.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Paiz Shop Admin',avatar_url:'https://faizzzlol.github.io/thelol/TheLoL2.png',embeds:[{title:'⚙️ '+action,color:color||0x60a5fa,description:desc,footer:{text:'Paiz Shop Admin · '+new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})},timestamp:new Date().toISOString()}]})});}catch{}}
+async function dLog(action,desc,color){const c=cfg();if(!c.webhook)return;try{await fetch(c.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Paiz Shop Admin',avatar_url:'https://thelegendoflegiona.github.io/gov/assets/images/TheLoL.png',embeds:[{title:'⚙️ '+action,color:color||0x60a5fa,description:desc,footer:{text:'Paiz Shop Admin · '+new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})},timestamp:new Date().toISOString()}]})});}catch{}}
 
 /* LOG */
 function addLog(a){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');log.unshift({action:a,ts:new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})});localStorage.setItem(LS.LOG,JSON.stringify(log.slice(0,30)));renderLog();}

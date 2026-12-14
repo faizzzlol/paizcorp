@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Order History — Paiz Chicken</title>
-<link rel="icon" type="image/svg+xml" href="/PaizCorp/PaizChicken/pc-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/paizcorp/PaizChicken/pc-favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -170,13 +170,13 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
   <div class="nb-sep"></div>
   <div class="nb-links">
     <a href="https://faizzzlol.github.io/thelol/">THE LOL</a>
-    <a href="https://faizzzlol.github.io/PaizCorp/">PAIZ® CORP</a>
-    <a href="/PaizCorp/PaizShop/">PAIZ SHOP</a>
-    <a href="/PaizCorp/PaizChicken/" class="nb-current">PAIZ CHICKEN</a>
-    <a href="/PaizCorp/PaizProductions/">PAIZPRODUCTIONS</a>
-    <a href="https://faizzzlol.github.io/thelol/gov/">GOVERNMENT</a>
-    <a href="https://faizzzlol.github.io/thelol/gov/isc/">ISC</a>
-    <a href="https://faizzzlol.github.io/thelol/tlr/">TL RAILWAYS</a>
+    <a href="https://faizzzlol.github.io/paizcorp/">PAIZ® CORP</a>
+    <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
+    <a href="/paizcorp/PaizChicken/" class="nb-current">PAIZ CHICKEN</a>
+    <a href="/paizcorp/PaizProductions/">PAIZPRODUCTIONS</a>
+    <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
+    <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
+    <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
   </div>
   <div class="nb-right">
     <div class="nb-status"><span class="nb-dot"></span>ALL SYSTEMS LIVE</div>
@@ -185,7 +185,7 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
 
 <!-- ── NAV ───────────────────────────────────────────── -->
 <nav>
-  <a href="/PaizCorp/PaizChicken/" class="nav-logo">
+  <a href="/paizcorp/PaizChicken/" class="nav-logo">
     <div class="nav-logo-icon">🍗</div>
     <div>
       <span class="nav-logo-text">PAIZ CHICKEN</span>
@@ -193,8 +193,8 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
     </div>
   </a>
   <div class="nav-right">
-    <a href="https://faizzzlol.github.io/PaizCorp/" class="nav-back corp">← PAIZ® CORP</a>
-    <a href="/PaizCorp/PaizChicken/" class="nav-back">← BACK TO MENU</a>
+    <a href="https://faizzzlol.github.io/paizcorp/" class="nav-back corp">← PAIZ® CORP</a>
+    <a href="/paizcorp/PaizChicken/" class="nav-back">← BACK TO MENU</a>
   </div>
 </nav>
 
@@ -241,10 +241,10 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
       <div class="footer-brand-sub">PAIZ® CORP SUBSIDIARY · THE LEGEND OF LEGIONA</div>
     </div>
     <div class="footer-links">
-      <a href="/PaizCorp/PaizChicken/">← MENU</a>
-      <a href="https://faizzzlol.github.io/PaizCorp/">PAIZ® CORP</a>
-      <a href="https://faizzzlol.github.io/PaizCorp/PaizShop/">PAIZ SHOP</a>
-      <a href="https://discord.gg/wX5XaWgdXx" target="_blank">DISCORD</a>
+      <a href="/paizcorp/PaizChicken/">← MENU</a>
+      <a href="https://faizzzlol.github.io/paizcorp/">PAIZ® CORP</a>
+      <a href="https://faizzzlol.github.io/paizcorp/paizshop/">PAIZ SHOP</a>
+      <a href="https://discord.gg/wX5XaWgdXx" target="_blank" rel="noopener noreferrer">DISCORD</a>
     </div>
     <div class="footer-copy">© 2026 PAIZ CHICKEN™ · PAIZ® CORP SUBSIDIARY · THE LEGEND OF LEGIONA · FOUNDED BY FAIZ4224</div>
   </div>
@@ -333,7 +333,7 @@ function renderOrders() {
       <span class="empty-icon">🍗</span>
       <h3>${orders.length ? 'NO ORDERS MATCH' : 'NO ORDERS YET'}</h3>
       <p>${orders.length ? 'Try a different filter or search.' : 'Head to the menu and place your first order!'}</p>
-      ${!orders.length ? '<a href="/PaizCorp/PaizChicken/" class="empty-link">VIEW MENU</a>' : ''}
+      ${!orders.length ? '<a href="/paizcorp/PaizChicken/" class="empty-link">VIEW MENU</a>' : ''}
     </div>`;
     return;
   }

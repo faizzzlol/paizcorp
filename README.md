@@ -29,7 +29,7 @@ The national rail operator of The LoL. Runs 4 lines across Skyxion.
 | LRT / MRT | Metro Rail | ✅ Operational |
 | HSB Link | High-Speed Boat | ✅ Operational |
 
-**→** [faizzzlol.github.io/thelol/tlr/](https://faizzzlol.github.io/thelol/tlr/)
+**→** [faizzzlol.github.io/thelol/tlr/](https://thelegendoflegiona.github.io/tlrailways/)
 
 ---
 
@@ -52,8 +52,8 @@ The official Minecraft item store of The LoL. Buy items with Diamonds. Delivery 
 - Admin actions logged to a separate Discord webhook
 - All data stored via GitHub API — no backend required
 
-**→** [faizzzlol.github.io/PaizCorp/PaizShop/](https://faizzzlol.github.io/PaizCorp/PaizShop/)  
-**Admin →** [faizzzlol.github.io/PaizCorp/PaizShop/admin/](https://faizzzlol.github.io/PaizCorp/PaizShop/admin/)
+**→** [faizzzlol.github.io/PaizCorp/PaizShop/](https://faizzzlol.github.io/paizcorp/paizshop/)  
+**Admin →** [faizzzlol.github.io/PaizCorp/PaizShop/admin/](https://faizzzlol.github.io/paizcorp/paizshop/admin/)
 
 ---
 
@@ -65,14 +65,14 @@ The cinematic arm of Paiz® Corp. Currently producing **The LoL: The Movie** —
 **Key Figures:** Faiz4224 · Imii Kun · Dyno · UltraX2020  
 **Phases:** Formation → Expansion → Ideological Collapse → Equality Restored
 
-**→** [faizzzlol.github.io/PaizCorp/PaizProductions/thelolmovie](https://faizzzlol.github.io/PaizCorp/PaizProductions/thelolmovie)
+**→** [faizzzlol.github.io/PaizCorp/PaizProductions/thelolmovie](https://faizzzlol.github.io/paizcorp/PaizProductions/thelolmovie)
 
 ---
 
 ### 05 · Paiz Chicken — Food & Hospitality
 The LoL's virtual food and hospitality brand. Online ordering system for virtual fried chicken and Minecraft food items, with delivery fees calculated by distance within Skyxion.
 
-**→** [faizzzlol.github.io/PaizCorp/PaizChicken/](https://faizzzlol.github.io/PaizCorp/PaizChicken/)
+**→** [faizzzlol.github.io/PaizCorp/PaizChicken/](https://faizzzlol.github.io/paizcorp/PaizChicken/)
 
 ---
 
@@ -154,10 +154,10 @@ All product data lives in `PaizShop/products.json`. The admin panel reads and wr
 
 | | |
 |---|---|
-| 🌐 Paiz® Corp | [faizzzlol.github.io/PaizCorp](https://faizzzlol.github.io/PaizCorp/) |
-| 🛒 Paiz Shop | [faizzzlol.github.io/PaizCorp/PaizShop](https://faizzzlol.github.io/PaizCorp/PaizShop/) |
-| 🎬 The LoL Movie | [faizzzlol.github.io/PaizCorp/PaizProductions/thelolmovie](https://faizzzlol.github.io/PaizCorp/PaizProductions/thelolmovie) |
-| 🚂 TL Railways | [faizzzlol.github.io/thelol/tlr](https://faizzzlol.github.io/thelol/tlr/) |
+| 🌐 Paiz® Corp | [faizzzlol.github.io/PaizCorp](https://faizzzlol.github.io/paizcorp/) |
+| 🛒 Paiz Shop | [faizzzlol.github.io/PaizCorp/PaizShop](https://faizzzlol.github.io/paizcorp/paizshop/) |
+| 🎬 The LoL Movie | [faizzzlol.github.io/PaizCorp/PaizProductions/thelolmovie](https://faizzzlol.github.io/paizcorp/PaizProductions/thelolmovie) |
+| 🚂 TL Railways | [faizzzlol.github.io/thelol/tlr](https://thelegendoflegiona.github.io/tlrailways/) |
 | 🏛 The LoL | [faizzzlol.github.io/thelol](https://faizzzlol.github.io/thelol/) |
 | 💬 Discord | [discord.gg/TB4T8qwN4R](https://discord.gg/TB4T8qwN4R) |
 | ☕ Donate | [sociabuzz.com/faizgg/donate](https://sociabuzz.com/faizgg/donate) |
