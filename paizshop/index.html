@@ -520,6 +520,9 @@ const CFG = {
   CACHE_TTL:     30000
 };
 
+/* Escape text before putting it into HTML; ja() makes a safe JS string for onclick attributes. */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ja=s=>esc(JSON.stringify(String(s??'')));
 /* Item images live in assets/img/items/. Older data used img/..., so map it. */
 const imgPath = s => (s || '').replace(/^img\//, 'assets/img/items/');
 /* ─── STATE ───────────────────────────────────────── */
@@ -567,14 +570,10 @@ async function loadProducts() {
   initShop();
 }
 
+// No offline price list: a stale copy would show wrong prices. If the catalogue
+// can't load and nothing is cached, the shop shows its empty state instead.
 function getDefaults() {
-  return [
-    { id:'shulker_box',  name:'Shulker Box',    price:4, unit:'Diamond', stock:0, image:'assets/img/items/shulker_box.png',  category:'Storage',     listed:true, description:'Store and carry items in bulk.' },
-    { id:'mending',      name:'Mending I',       price:3, unit:'Diamond', stock:0, image:'assets/img/items/enchanted_book.gif', category:'Enchantment', listed:true, description:'Repair items using XP orbs.' },
-    { id:'unbreaking_iii',name:'Unbreaking III', price:2, unit:'Diamond', stock:0, image:'assets/img/items/enchanted_book.gif', category:'Enchantment', listed:true, description:'Increases item durability greatly.' },
-    { id:'nether_wart',  name:'Nether Wart',     price:3, unit:'Diamond', stock:0, image:'assets/img/items/nether_wart.png', category:'Farming',     listed:true, description:'Essential for potion brewing.' },
-    { id:'iron_ingot',   name:'Iron Ingot',       price:1, unit:'Diamond', stock:0, image:'assets/img/items/iron_ingot.png',  category:'Materials',   listed:true, description:'Versatile crafting material.' }
-  ];
+  return [];
 }
 
 function initShop() {
@@ -685,12 +684,12 @@ function getPriceBadge(p) {
     const cls   = diff < 0 ? 'price-drop' : 'price-up';
     const lbl   = diff < 0 ? Math.abs(diff) + '◆ cheaper' : diff + '◆ pricier';
     return `<div class="pc-price-wrap">
-      <div class="pc-price"><span class="pc-price-sym">◆</span>${p.price}</div>
-      <span class="pc-price-old">◆${ph.oldPrice}</span>
+      <div class="pc-price"><span class="pc-price-sym">◆</span>${esc(p.price)}</div>
+      <span class="pc-price-old">◆${esc(ph.oldPrice)}</span>
       <span class="${cls}">${arrow} ${lbl}</span>
     </div>`;
   }
-  return `<div class="pc-price-wrap"><div class="pc-price"><span class="pc-price-sym">◆</span>${p.price} <span style="font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:400;color:rgba(232,184,75,0.6)">${sym}</span></div></div>`;
+  return `<div class="pc-price-wrap"><div class="pc-price"><span class="pc-price-sym">◆</span>${esc(p.price)} <span style="font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:400;color:rgba(232,184,75,0.6)">${esc(sym)}</span></div></div>`;
 }
 
 /* ─── RENDER ──────────────────────────────────────── */
@@ -733,20 +732,20 @@ function render() {
     return `<div class="pc${out ? ' sold-out' : ''}">
       <div class="pc-img-area">
         <span class="pc-status-badge ${bCls}">${bTxt}</span>
-        ${p.category ? `<span class="pc-cat">${p.category}</span>` : ''}
+        ${p.category ? `<span class="pc-cat">${esc(p.category)}</span>` : ''}
         ${p.image
-          ? `<img class="pc-img" src="${imgPath(p.image)}" alt="${p.name}" loading="lazy"
+          ? `<img class="pc-img" src="${esc(imgPath(p.image))}" alt="${esc(p.name)}" loading="lazy"
                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
           : ''}
         <div class="pc-img-ph" style="${p.image ? 'display:none' : ''}">◆</div>
       </div>
       <div class="pc-body">
         <div class="pc-name">
-          ${p.name}
+          ${esc(p.name)}
           ${isBest ? '<span class="pc-best-badge">Best Seller</span>' : ''}
         </div>
         ${getPriceBadge(p)}
-        ${p.description ? `<div class="pc-desc">${p.description}</div>` : ''}
+        ${p.description ? `<div class="pc-desc">${esc(p.description)}</div>` : ''}
         <div class="pc-meta-row">
           <span class="pc-stock-txt">${out ? 'Out of stock' : `${p.stock} available`}</span>
           ${(p.sold || 0) > 0 ? `<span class="pc-sold-num">${p.sold} sold</span>` : ''}
@@ -754,13 +753,13 @@ function render() {
         <div class="qty-row">
           <span class="qty-lbl">Qty</span>
           <div class="qty-ctrl">
-            <button class="qty-b" onclick="chQty('q_${p.id}',-1)" ${out ? 'disabled' : ''}>−</button>
-            <input type="number" class="qty-n" id="q_${p.id}" value="1" min="1"
+            <button class="qty-b" onclick="chQty(${ja('q_'+p.id)},-1)" ${out ? 'disabled' : ''}>−</button>
+            <input type="number" class="qty-n" id="${esc('q_'+p.id)}" value="1" min="1"
                    max="${out ? 1 : p.stock}" ${out ? 'disabled' : ''}>
-            <button class="qty-b" onclick="chQty('q_${p.id}',1)"  ${out ? 'disabled' : ''}>+</button>
+            <button class="qty-b" onclick="chQty(${ja('q_'+p.id)},1)"  ${out ? 'disabled' : ''}>+</button>
           </div>
         </div>
-        <button class="add-btn" onclick="addToCart('${p.id}')" ${out ? 'disabled' : ''}>
+        <button class="add-btn" onclick="addToCart(${ja(p.id)})" ${out ? 'disabled' : ''}>
           ${out ? 'Sold Out' : 'Add to Cart'}
         </button>
       </div>
@@ -839,18 +838,18 @@ function renderCartItems() {
   el.innerHTML = cart.map(i => `
     <div class="cart-item">
       <div class="ci-thumb">
-        <img src="${imgPath(i.image)}" alt="${i.name}" onerror="this.style.display='none'">
+        <img src="${esc(imgPath(i.image))}" alt="${esc(i.name)}" onerror="this.style.display='none'">
       </div>
       <div class="ci-info">
-        <div class="ci-name">${i.name}</div>
+        <div class="ci-name">${esc(i.name)}</div>
         <div class="ci-price">◆ ${i.price} × ${i.qty} = ${i.price * i.qty}</div>
         <div class="ci-qty-row">
-          <button class="ci-qb" onclick="chCartQty('${i.id}',-1)">−</button>
+          <button class="ci-qb" onclick="chCartQty(${ja(i.id)},-1)">−</button>
           <span class="ci-qn">${i.qty}</span>
-          <button class="ci-qb" onclick="chCartQty('${i.id}',1)">+</button>
+          <button class="ci-qb" onclick="chCartQty(${ja(i.id)},1)">+</button>
         </div>
       </div>
-      <button class="ci-del" onclick="removeFromCart('${i.id}')" title="Remove">✕</button>
+      <button class="ci-del" onclick="removeFromCart(${ja(i.id)})" title="Remove">✕</button>
     </div>`).join('');
 }
 
@@ -871,7 +870,7 @@ function openCheckout() {
   if (!cart.length) return;
   closeCart();
   document.getElementById('os-rows').innerHTML = cart.map(i =>
-    `<div class="os-row"><span>${i.name} × ${i.qty}</span><span>◆ ${i.price * i.qty}</span></div>`
+    `<div class="os-row"><span>${esc(i.name)} × ${i.qty}</span><span>◆ ${i.price * i.qty}</span></div>`
   ).join('');
   document.getElementById('os-total').textContent = '◆ ' + cartTotal();
   document.getElementById('checkout-modal').classList.add('open');

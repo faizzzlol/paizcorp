@@ -559,7 +559,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
       </div>
       <div class="frow">
         <div class="fg"><label class="flabel">DELIVERY</label><select class="fselect" id="tm-delivery"><option value="Pickup">Pickup</option><option value="Delivery">Delivery</option></select></div>
-        <div class="fg"><label class="flabel">SERVER</label><input type="text" class="finput" id="tm-server" placeholder="Skyxion: Ragnarok" value="Skyxion: Ragnarok"></div>
+        <div class="fg"><label class="flabel">SERVER</label><input type="text" class="finput" id="tm-server" placeholder="Skyxion: Altaer" value="Skyxion: Altaer"></div>
       </div>
       <div class="fg"><label class="flabel">LOCATION</label><input type="text" class="finput" id="tm-location" placeholder="1 64 1"></div>
       <div class="fg">
@@ -591,6 +591,9 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
+/* Escape text before putting it into HTML; ja() makes a safe JS string for onclick attributes. */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ja=s=>esc(JSON.stringify(String(s??'')));
 const LS = { SESSION:'ps_admin_session', TOKEN:'ps_admin_token', REPO:'ps_admin_repo', PATH:'ps_admin_path', TXN:'ps_admin_txn_path', WEBHOOK:'ps_admin_webhook', LOG:'ps_admin_log' };
 
 let products=[],transactions=[],fileSha='',txnSha='',editingId=null,editingTxnId=null,txnFilter='all',rowCount=0;
@@ -664,7 +667,7 @@ async function dLog(action,desc,color){const c=cfg();if(!c.webhook)return;try{aw
 
 /* LOG */
 function addLog(a){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');log.unshift({action:a,ts:new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})});localStorage.setItem(LS.LOG,JSON.stringify(log.slice(0,30)));renderLog();}
-function renderLog(){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');const el=document.getElementById('log-list');if(!log.length){el.innerHTML='<div class="log-empty">No activity yet.</div>';return;}el.innerHTML=log.map(l=>`<div class="log-item"><div class="log-action">${l.action}</div><div class="log-time">${l.ts}</div></div>`).join('');}
+function renderLog(){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');const el=document.getElementById('log-list');if(!log.length){el.innerHTML='<div class="log-empty">No activity yet.</div>';return;}el.innerHTML=log.map(l=>`<div class="log-item"><div class="log-action">${esc(l.action)}</div><div class="log-time">${esc(l.ts)}</div></div>`).join('');}
 
 /* STATS */
 function updateStats(){
@@ -697,10 +700,10 @@ function renderTable(){
     const isBest=maxSold>0&&(p.sold||0)===maxSold;
     const sold=p.sold||0;
     return `<div class="prod-row ${p.listed?'status-listed':'status-unlisted'}">
-    <div class="pr-img">${p.image?`<img src="../${(p.image||'').replace(/^img\//,'assets/img/items/')}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="pr-img-ph" style="display:none">📦</span>`:`<span class="pr-img-ph">📦</span>`}</div>
-    <div class="pr-info"><div class="pr-name">${p.name}${isBest?'<span class="best-badge">👑 BEST SELLER</span>':''}</div><div class="pr-meta"><span class="pr-price">◆ ${p.price} ${p.unit||'Diamond'}</span>${p.category?`<span class="pr-cat">${p.category}</span>`:''}<span class="pr-status-tag ${p.listed?'tag-listed':'tag-unlisted'}">${p.listed?'LISTED':'HIDDEN'}</span><span class="pr-sold ${sold>0?'has-sales':''}">📦 ${sold} sold</span></div></div>
+    <div class="pr-img">${p.image?`<img src="../${esc((p.image||'').replace(/^img\//,'assets/img/items/'))}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="pr-img-ph" style="display:none">📦</span>`:`<span class="pr-img-ph">📦</span>`}</div>
+    <div class="pr-info"><div class="pr-name">${esc(p.name)}${isBest?'<span class="best-badge">👑 BEST SELLER</span>':''}</div><div class="pr-meta"><span class="pr-price">◆ ${esc(p.price)} ${esc(p.unit||'Diamond')}</span>${p.category?`<span class="pr-cat">${esc(p.category)}</span>`:''}<span class="pr-status-tag ${p.listed?'tag-listed':'tag-unlisted'}">${p.listed?'LISTED':'HIDDEN'}</span><span class="pr-sold ${sold>0?'has-sales':''}">📦 ${sold} sold</span></div></div>
     <div class="pr-stock-wrap"><span class="pr-stock-num ${p.stock<=0?'zero':''}">${p.stock}</span><span class="pr-stock-lbl">STOCK</span></div>
-    <div class="pr-actions"><button class="act-btn" title="Edit" onclick="openEditModal('${p.id}')">✏️</button><button class="act-btn" title="Stock" onclick="openSM('${p.id}')">📦</button><button class="act-btn" title="${p.listed?'Hide':'Show'}" onclick="toggleListed('${p.id}')">${p.listed?'👁':'🚫'}</button><button class="act-btn" title="Delete" onclick="confirmDel('${p.id}')">🗑</button></div>
+    <div class="pr-actions"><button class="act-btn" title="Edit" onclick="openEditModal(${ja(p.id)})">✏️</button><button class="act-btn" title="Stock" onclick="openSM(${ja(p.id)})">📦</button><button class="act-btn" title="${p.listed?'Hide':'Show'}" onclick="toggleListed(${ja(p.id)})">${p.listed?'👁':'🚫'}</button><button class="act-btn" title="Delete" onclick="confirmDel(${ja(p.id)})">🗑</button></div>
     </div>`;
   }).join('');
   renderBestSellers();
@@ -716,11 +719,11 @@ function renderTxns(){
   const badges={pending:['st-pending','⏳ PENDING'],confirmed:['st-confirmed','✅ CONFIRMED'],delivered:['st-delivered','📦 DELIVERED'],cancelled:['st-cancelled','❌ CANCELLED']};
   el.innerHTML=sorted.map(t=>{
     const [bc,bt]=badges[t.status]||badges.pending;
-    const items=(t.items||[]).map(i=>`${i.name}×${i.qty}`).join(' · ');
+    const items=(t.items||[]).map(i=>`${esc(i.name)}×${esc(i.qty)}`).join(' · ');
     return `<div class="txn-row s-${t.status}">
-    <div class="txn-info"><div class="txn-id-line">${t.id}&nbsp;<span class="st-badge ${bc}">${bt}</span></div><div class="txn-main-line"><span class="txn-ign">${t.ign||'—'}</span>${t.discord?`<span class="txn-discord">@${t.discord}</span>`:''}</div><div class="txn-sub-line"><span>${t.delivery||''}</span>${t.ts?`<span>${t.ts}</span>`:''} ${items?`<span>${items}</span>`:''}</div></div>
-    <div class="txn-total-wrap"><span class="txn-total-val">◆ ${t.total||0}</span><span class="txn-total-lbl">TOTAL</span></div>
-    <div class="txn-btns">${t.status==='pending'?`<button class="s-btn s-btn-confirm" onclick="setStatus('${t.id}','confirmed')">✅ CONFIRM</button>`:''}${t.status==='confirmed'?`<button class="s-btn s-btn-deliver" onclick="setStatus('${t.id}','delivered')">📦 DELIVERED</button>`:''}${t.status!=='cancelled'&&t.status!=='delivered'?`<button class="s-btn s-btn-cancel" onclick="setStatus('${t.id}','cancelled')">❌ CANCEL</button>`:''}${t.status!=='pending'?`<button class="s-btn s-btn-revert" onclick="setStatus('${t.id}','pending')">↩ REVERT</button>`:''}<button class="s-btn s-btn-sm" onclick="editTxn('${t.id}')">✏️ EDIT</button><button class="s-btn s-btn-sm" onclick="delTxn('${t.id}')">🗑 DELETE</button></div>
+    <div class="txn-info"><div class="txn-id-line">${esc(t.id)}&nbsp;<span class="st-badge ${bc}">${bt}</span></div><div class="txn-main-line"><span class="txn-ign">${esc(t.ign||'—')}</span>${t.discord?`<span class="txn-discord">@${esc(t.discord)}</span>`:''}</div><div class="txn-sub-line"><span>${esc(t.delivery||'')}</span>${t.ts?`<span>${esc(t.ts)}</span>`:''} ${items?`<span>${items}</span>`:''}</div></div>
+    <div class="txn-total-wrap"><span class="txn-total-val">◆ ${esc(t.total||0)}</span><span class="txn-total-lbl">TOTAL</span></div>
+    <div class="txn-btns">${t.status==='pending'?`<button class="s-btn s-btn-confirm" onclick="setStatus(${ja(t.id)},'confirmed')">✅ CONFIRM</button>`:''}${t.status==='confirmed'?`<button class="s-btn s-btn-deliver" onclick="setStatus(${ja(t.id)},'delivered')">📦 DELIVERED</button>`:''}${t.status!=='cancelled'&&t.status!=='delivered'?`<button class="s-btn s-btn-cancel" onclick="setStatus(${ja(t.id)},'cancelled')">❌ CANCEL</button>`:''}${t.status!=='pending'?`<button class="s-btn s-btn-revert" onclick="setStatus(${ja(t.id)},'pending')">↩ REVERT</button>`:''}<button class="s-btn s-btn-sm" onclick="editTxn(${ja(t.id)})">✏️ EDIT</button><button class="s-btn s-btn-sm" onclick="delTxn(${ja(t.id)})">🗑 DELETE</button></div>
     </div>`;
   }).join('');
 }
@@ -734,11 +737,13 @@ async function setStatus(id,ns){
   const t=transactions.find(x=>x.id===id);if(!t)return;
   const os=t.status;
   let stockChanged=false;
-  if(os==='pending'&&ns==='confirmed'){stockChanged=applyStockOp(t.items,-1);}
-  else if((os==='confirmed'||os==='delivered')&&(ns==='cancelled'||ns==='pending')){stockChanged=applyStockOp(t.items,+1);}
+  // Stock is taken when an order becomes confirmed/delivered and given back if it is cancelled or reverted.
+  const held=s=>s==='confirmed'||s==='delivered';
+  const stockDir=!held(os)&&held(ns)?-1:held(os)&&!held(ns)?+1:0;
+  if(stockDir)stockChanged=applyStockOp(t.items,stockDir);
   t.status=ns;t.statusUpdatedTs=new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'});
   const ok=await saveTxns(`[PaizShop] ${id} → ${ns}`);
-  if(!ok){t.status=os;if(stockChanged){applyStockOp(t.items,os==='pending'&&ns==='confirmed'?+1:-1);}renderTxns();return;}
+  if(!ok){t.status=os;if(stockChanged){applyStockOp(t.items,-stockDir);}renderTxns();return;}
   if(stockChanged){await saveProd(`[PaizShop] Stock/sales update from order ${id} (${ns})`);renderTable();}
   const note=stockChanged?'\n📦 Stock updated automatically':'';
   addLog(`${id}: ${os} → ${ns}${stockChanged?' + stock updated':''}`);
@@ -749,7 +754,7 @@ async function setStatus(id,ns){
 
 /* ADD/EDIT TXN */
 function openAddTxn(){openTxnModal();}
-function editTxn(id){const t=transactions.find(x=>x.id===id);if(!t)return;editingTxnId=id;document.getElementById('paste-section').style.display='none';document.getElementById('txn-modal-title').textContent='Edit Order';document.getElementById('tm-id').value=t.id;document.getElementById('tm-id').disabled=true;document.getElementById('tm-ign').value=t.ign||'';document.getElementById('tm-discord').value=t.discord||'';document.getElementById('tm-server').value=t.server||'Skyxion: Ragnarok';document.getElementById('tm-location').value=t.location||'';document.getElementById('tm-total').value=t.total||0;document.getElementById('tm-ts').value=t.ts||'';document.getElementById('tm-notes').value=t.notes||'';document.getElementById('tm-status').value=t.status||'pending';document.getElementById('tm-delivery').value=t.delivery||'Delivery';document.getElementById('ib-rows').innerHTML='';(t.items||[]).forEach(i=>addItemRow(i.name,i.qty,i.price));if(!(t.items||[]).length)addItemRow();document.getElementById('txn-modal').classList.add('open');}
+function editTxn(id){const t=transactions.find(x=>x.id===id);if(!t)return;editingTxnId=id;document.getElementById('paste-section').style.display='none';document.getElementById('txn-modal-title').textContent='Edit Order';document.getElementById('tm-id').value=t.id;document.getElementById('tm-id').disabled=true;document.getElementById('tm-ign').value=t.ign||'';document.getElementById('tm-discord').value=t.discord||'';document.getElementById('tm-server').value=t.server||'Skyxion: Altaer';document.getElementById('tm-location').value=t.location||'';document.getElementById('tm-total').value=t.total||0;document.getElementById('tm-ts').value=t.ts||'';document.getElementById('tm-notes').value=t.notes||'';document.getElementById('tm-status').value=t.status||'pending';document.getElementById('tm-delivery').value=t.delivery||'Delivery';document.getElementById('ib-rows').innerHTML='';(t.items||[]).forEach(i=>addItemRow(i.name,i.qty,i.price));if(!(t.items||[]).length)addItemRow();document.getElementById('txn-modal').classList.add('open');}
 function parseDiscordMsg(){
   const raw=document.getElementById('paste-input').value.trim();
   const status=document.getElementById('parse-status');
@@ -788,14 +793,14 @@ function parseDiscordMsg(){
   if(filled>=3){status.textContent='✅ Auto-filled '+filled+' fields!';status.style.color='var(--accent)';document.getElementById('paste-input').style.borderColor='rgba(220,38,38,0.4)';}
   else{status.textContent='⚠ Only found '+filled+' fields — check format';status.style.color='var(--gold)';}
 }
-function openTxnModal(){editingTxnId=null;document.getElementById('txn-modal-title').textContent='Add Order';document.getElementById('paste-input').value='';document.getElementById('parse-status').textContent='';document.getElementById('paste-input').style.borderColor='';['tm-id','tm-ign','tm-discord','tm-location','tm-total','tm-ts','tm-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('tm-status').value='pending';document.getElementById('tm-delivery').value='Pickup';document.getElementById('tm-server').value='Skyxion: Ragnarok';document.getElementById('ib-rows').innerHTML='';document.getElementById('paste-section').style.display='block';document.getElementById('txn-modal').classList.add('open');}
+function openTxnModal(){editingTxnId=null;document.getElementById('txn-modal-title').textContent='Add Order';document.getElementById('paste-input').value='';document.getElementById('parse-status').textContent='';document.getElementById('paste-input').style.borderColor='';['tm-id','tm-ign','tm-discord','tm-location','tm-total','tm-ts','tm-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('tm-status').value='pending';document.getElementById('tm-delivery').value='Pickup';document.getElementById('tm-server').value='Skyxion: Altaer';document.getElementById('ib-rows').innerHTML='';document.getElementById('paste-section').style.display='block';document.getElementById('txn-modal').classList.add('open');}
 function closeTxnModal(){document.getElementById('txn-modal').classList.remove('open');editingTxnId=null;}
-function addItemRow(name='',qty='',price=''){const id='ir'+(++rowCount);const d=document.createElement('div');d.className='ib-row';d.id=id;d.innerHTML=`<input type="text" class="ib-inp" placeholder="Item name" value="${name}"><input type="number" class="ib-inp" placeholder="Qty" value="${qty}" min="1"><input type="number" class="ib-inp" placeholder="◆ Price" value="${price}" min="0"><button class="ib-del" onclick="document.getElementById('${id}').remove()">✕</button>`;document.getElementById('ib-rows').appendChild(d);}
+function addItemRow(name='',qty='',price=''){const id='ir'+(++rowCount);const d=document.createElement('div');d.className='ib-row';d.id=id;d.innerHTML=`<input type="text" class="ib-inp" placeholder="Item name" value="${esc(name)}"><input type="number" class="ib-inp" placeholder="Qty" value="${esc(qty)}" min="1"><input type="number" class="ib-inp" placeholder="◆ Price" value="${esc(price)}" min="0"><button class="ib-del" onclick="document.getElementById('${id}').remove()">✕</button>`;document.getElementById('ib-rows').appendChild(d);}
 async function saveTxn(){
-  const id=document.getElementById('tm-id').value.trim().toUpperCase();const ign=document.getElementById('tm-ign').value.trim();
+  const id=document.getElementById('tm-id').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');const ign=document.getElementById('tm-ign').value.trim();
   if(!id||!ign){toast('Order ID and IGN required','err');return;}
   const items=[...document.getElementById('ib-rows').querySelectorAll('.ib-row')].map(r=>{const ins=r.querySelectorAll('input');const name=ins[0].value.trim();const qty=parseInt(ins[1].value)||1;const price=parseInt(ins[2].value)||0;return name?{name,qty,price}:null;}).filter(Boolean);
-  const obj={id,ign,discord:document.getElementById('tm-discord').value.trim(),status:document.getElementById('tm-status').value,delivery:document.getElementById('tm-delivery').value,server:document.getElementById('tm-server').value.trim()||'Skyxion: Ragnarok',location:document.getElementById('tm-location').value.trim(),total:parseInt(document.getElementById('tm-total').value)||0,ts:document.getElementById('tm-ts').value.trim(),notes:document.getElementById('tm-notes').value.trim(),items};
+  const obj={id,ign,discord:document.getElementById('tm-discord').value.trim(),status:document.getElementById('tm-status').value,delivery:document.getElementById('tm-delivery').value,server:document.getElementById('tm-server').value.trim()||'Skyxion: Altaer',location:document.getElementById('tm-location').value.trim(),total:parseInt(document.getElementById('tm-total').value)||0,ts:document.getElementById('tm-ts').value.trim(),notes:document.getElementById('tm-notes').value.trim(),items};
   const btn=document.getElementById('txn-save');const spin=document.getElementById('txn-spin');btn.disabled=true;spin.style.display='block';
   if(editingTxnId){const idx=transactions.findIndex(t=>t.id===editingTxnId);if(idx===-1){toast('Not found','err');btn.disabled=false;spin.style.display='none';return;}transactions[idx]={...transactions[idx],...obj};const ok=await saveTxns(`[PaizShop] Edit order: ${id}`);if(ok){addLog(`Edited: ${id}`);toast('Order updated!','ok');closeTxnModal();renderTxns();updateStats();}}
   else{if(transactions.find(t=>t.id===id)){toast('Order ID exists!','err');btn.disabled=false;spin.style.display='none';return;}transactions.push({...obj,createdAt:new Date().toISOString()});const ok=await saveTxns(`[PaizShop] Add order: ${id}`);if(ok){addLog(`Added order: ${id} (${ign})`);dLog('ORDER ADDED',`**${id}** — ${ign}\n◆ ${obj.total} Diamond(s)`,0x60a5fa);toast('Order added!','ok');closeTxnModal();renderTxns();updateStats();}}
@@ -825,7 +830,7 @@ function closeConfirm(){document.getElementById('confirm-modal').classList.remov
 async function execDel(){const id=_delId;const p=products.find(x=>x.id===id);if(!p){closeConfirm();return;}closeConfirm();products=products.filter(x=>x.id!==id);const ok=await saveProd(`[PaizShop] Delete: ${p.name}`);if(ok){addLog(`Deleted: ${p.name}`);dLog('DELETED',`**${p.name}**`,0xf87171);toast('Deleted!','info');renderTable();updateStats();}else{products.push(p);renderTable();}}
 
 /* BEST SELLERS */
-function renderBestSellers(){const el=document.getElementById('best-sellers-list');if(!el)return;const sorted=[...products].filter(p=>(p.sold||0)>0).sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0,5);if(!sorted.length){el.innerHTML='<div class="log-empty">No sales yet.</div>';return;}el.innerHTML=sorted.map((p,i)=>{const medal=i===0?'👑':i===1?'🥈':i===2?'🥉':`#${i+1}`;const pct=sorted[0].sold>0?Math.round(((p.sold||0)/sorted[0].sold)*100):0;return `<div style="background:var(--bg3);border:1px solid var(--border2);padding:8px 10px;margin-bottom:2px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:0.8rem;width:18px">${medal}</span><span style="font-size:0.82rem;color:var(--txt2)">${p.name}</span></div><span style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--accent)">${p.sold} sold</span></div><div style="height:3px;background:var(--bg4)"><div style="height:3px;background:${i===0?'var(--gold)':'var(--accent)'};width:${pct}%;transition:width 0.4s"></div></div></div>`;}).join('');}
+function renderBestSellers(){const el=document.getElementById('best-sellers-list');if(!el)return;const sorted=[...products].filter(p=>(p.sold||0)>0).sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0,5);if(!sorted.length){el.innerHTML='<div class="log-empty">No sales yet.</div>';return;}el.innerHTML=sorted.map((p,i)=>{const medal=i===0?'👑':i===1?'🥈':i===2?'🥉':`#${i+1}`;const pct=sorted[0].sold>0?Math.round(((p.sold||0)/sorted[0].sold)*100):0;return `<div style="background:var(--bg3);border:1px solid var(--border2);padding:8px 10px;margin-bottom:2px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:0.8rem;width:18px">${medal}</span><span style="font-size:0.82rem;color:var(--txt2)">${esc(p.name)}</span></div><span style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--accent)">${p.sold} sold</span></div><div style="height:3px;background:var(--bg4)"><div style="height:3px;background:${i===0?'var(--gold)':'var(--accent)'};width:${pct}%;transition:width 0.4s"></div></div></div>`;}).join('');}
 
 /* SAVING / TOAST */
 function showSaving(m){document.getElementById('saving-txt').textContent=m||'SAVING...';document.getElementById('saving-overlay').classList.add('show');}

@@ -9,6 +9,7 @@
  * The Worker also:
  *  - re-checks every item and price against the live products/menu JSON, so a
  *    customer cannot edit prices or totals in their browser,
+ *  - rejects items that are sold out or over the listed stock,
  *  - limits field lengths and quantities,
  *  - blocks @everyone / @here / role pings,
  *  - only accepts requests from the Paiz sites (CORS),
@@ -135,6 +136,9 @@ export default {
       const qty = Math.floor(Number(it.qty));
       if (!p) return json({ error: `Item no longer available: ${clean(it.id, 40)}` }, 409, origin);
       if (!(qty >= 1 && qty <= MAX_QTY)) return json({ error: 'Invalid quantity' }, 400, origin);
+      if (typeof p.stock === 'number' && qty > p.stock) {
+        return json({ error: p.stock > 0 ? `Only ${p.stock} ${clean(p.name, 60)} left` : `${clean(p.name, 60)} is sold out` }, 409, origin);
+      }
       const sub = p.price * qty;
       total += sub;
       lines.push(`**${clean(p.name, 60)}** ×${qty} = ◆ ${sub}`);
