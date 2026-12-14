@@ -42,6 +42,32 @@ the same layout:
 Shared files used by several subsidiaries go in the top-level `assets/`.
 Don't move `assets/js/pAIz-engine.js`: the gov site loads it from that URL.
 
+### pAIz (the AI assistant)
+
+`pAIz.html` is only the chat UI. Everything pAIz knows lives in
+`assets/js/pAIz-engine.js`, which `thelegendoflegiona/gov` also loads (in
+`gov/about/`), so keep the file path and the `window.PaizEngine` names stable.
+
+- **Add a topic:** add an object to `KB` with a unique `id`, a `cat`
+  (`all`, `history`, `gov`, `corp`, `fn`, `fnsmp`), `kw` (lower-case phrases
+  people would type, in EN and BM), `fup` (follow-up chips) and `r(bm)`
+  returning HTML (`bm` is true for Bahasa Melayu). Use the `A(url, label)`
+  helper for links so they open in a new tab.
+- **Add photos:** add to `IMG_KB` with `images` (full URLs) and an `era` caption.
+  Use the same i.ibb.co files as the Gallery site.
+- **Skills** (calculator, TL$/SC/KC converter, time, coin, dice, pick) are in
+  `SKILLS`. They run before the knowledge base.
+- **Live data:** Paiz Shop stock and Paiz Chicken menu answers read
+  `paizshop/data/products.json` and `paizchicken/data/menu.json` from
+  raw.githubusercontent.com, so editing those files updates pAIz too.
+- **FN Squad facts** come from the official V2 site,
+  [fnsquadofficial/v2](https://github.com/fnsquadofficial/v2) (`build.py` and
+  `content/reference.json`). When V2 changes (team, rules, links, FreakyNews),
+  update the `fn*` entries. The `faizzzlol/freakyniggas` site is the
+  original-era archive; FN SMP answers built from it are labelled as archive.
+- Quick check after editing: `node --check assets/js/pAIz-engine.js`, then
+  open `/paizcorp/pAIz` and try a few questions.
+
 Item `image` values in JSON are relative to the subsidiary folder, e.g.
 `"assets/img/items/iron_ingot.png"`. Old `img/...` values still work.
 
@@ -55,6 +81,7 @@ Item `image` values in JSON are relative to the subsidiary folder, e.g.
 | Government | https://thelegendoflegiona.github.io/gov/ |
 | ISC | https://thelegendoflegiona.github.io/isc/ |
 | TL Railways | https://thelegendoflegiona.github.io/tlrailways/ |
+| FN Squad (official) | https://fnsquadofficial.github.io/v2/ |
 
 The old `faizzzlol.github.io/thelol/gov/` and `/thelol/tlr/` paths are gone.
 Don't link to them.

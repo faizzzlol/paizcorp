@@ -2,6 +2,25 @@
 
 ## 2026-12
 
+### pAIz v6.0
+- pAIz now knows FN Squad: what it is, the four leaders, website history,
+  official links and socials, house rules, strikes and appeals, age and safety,
+  FreakyNews (labels, tips, latest stories), FN Wrapped, squad updates,
+  contact, privacy and the WhatsApp channel notice. Source: the official V2 site.
+- FN SMP answers follow the current V2 process (Discord whitelist). The April
+  2026 MineKeep details are still available but labelled as archive.
+- The LoL answers updated: 7 departments, Ministry of Transport, Public Works,
+  Kawaiisho rename, TL$ pegged to Skycoin, new legal document numbers,
+  Landen Accord and Neverland Town agreement, The LoL Pack, PaizProductions
+  slate, TL Railways' High-Speed Boat Link.
+- Restored the 17 gallery photo sets that a May 2026 edit had emptied, so
+  "show me …" works again.
+- Better matching (whole words, accents, plurals, typos), "did you mean"
+  suggestions, and new skills: calculator, TL$/SC/KC converter, Malaysia time
+  and date, coin flip, dice, random pick, jokes.
+- Paiz Shop and Paiz Chicken answers show live stock and prices.
+- The chat page escapes typed text in search and photo replies.
+
 ### Reorganised files
 - Same layout in every subsidiary: pages at the top, `assets/css`,
   `assets/img` (`assets/img/items` for products), `data/` for JSON.
