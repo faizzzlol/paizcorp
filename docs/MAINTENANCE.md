@@ -91,14 +91,17 @@ Don't link to them.
 - **Never** put a Discord webhook URL, a GitHub token or a password in any file
   in this repo. The repo and the site are public, and git history is forever.
 - Order webhooks live only as secrets in the `paiz-orders` Cloudflare Worker.
-- The admin panel signs in with the editor's own GitHub token, kept only in
-  their browser.
+- PaizShop's admin panel signs in with a Firebase (gov admin) account. Shop
+  data is protected by Firestore rules, see `docs/paizshop-firebase.md`.
 
 ## Adding a product or menu item
 
-Use the admin panel (`/paizcorp/paizshop/admin/`). It commits to
-`paizshop/data/products.json`. The order Worker reads that file to price orders, so a
-new product is orderable as soon as the commit lands (allow ~30 s cache).
+Use the admin panel (`/paizcorp/paizshop/admin/`). Products live in Firebase
+(`paizshop_products`), so changes show in the shop at once. Now and then use
+*Download products.json* in the admin panel and commit it to
+`paizshop/data/products.json`: that file is the backup the shop, pAIz and the
+Worker use if Firebase is unreachable. Setup and rules:
+`docs/paizshop-firebase.md`.
 
 PaizChicken's menu is `paizchicken/data/menu.json` (edit by hand).
 

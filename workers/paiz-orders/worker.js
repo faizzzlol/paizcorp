@@ -9,6 +9,9 @@
  * The Worker also:
  *  - re-checks every item and price against the live products/menu JSON, so a
  *    customer cannot edit prices or totals in their browser,
+ *  - rejects items that are sold out or over the listed stock,
+ *  - for PaizShop, reads the live catalogue from Firebase (products.json as backup)
+ *    and accepts the ID of an order the shop already saved in Firebase,
  *  - limits field lengths and quantities,
  *  - blocks @everyone / @here / role pings,
  *  - only accepts requests from the Paiz sites (CORS),
@@ -27,6 +30,10 @@ const SHOPS = {
     itemsLabel: '🛍 Items',
     color: 0xdc2626,
     catalogue: 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/data/products.json',
+    // Live catalogue in Firebase (public read). Used first; the JSON above is the backup.
+    firestore: 'paizshop_products',
+    // The shop saves orders to Firebase itself and only asks this Worker to ping Discord.
+    orderIdPattern: /^ORD-[A-Z0-9]{8}$/,
     secret: 'PAIZSHOP_WEBHOOK',
   },
   paizchicken: {
@@ -44,6 +51,39 @@ const ALLOWED_ORIGINS = [
   'https://faizzzlol.github.io',
   'https://thelegendoflegiona.github.io',
 ];
+
+const FIRESTORE = 'https://firestore.googleapis.com/v1/projects/the-legend-of-legiona-the-lol/databases/(default)/documents/';
+
+/** Turn a Firestore REST value into plain JS. */
+function fsValue(v) {
+  if (!v || typeof v !== 'object') return undefined;
+  if ('stringValue' in v) return v.stringValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('nullValue' in v) return null;
+  return undefined;
+}
+
+async function loadCatalogue(shop) {
+  if (shop.firestore) {
+    try {
+      const r = await fetch(FIRESTORE + shop.firestore + '?pageSize=300', { cf: { cacheTtl: 15 } });
+      if (r.ok) {
+        const data = await r.json();
+        const list = (data.documents || []).map(d => {
+          const o = { id: d.name.split('/').pop() };
+          for (const [k, v] of Object.entries(d.fields || {})) o[k] = fsValue(v);
+          return o;
+        });
+        if (list.length) return list;
+      }
+    } catch { /* fall through to the JSON backup */ }
+  }
+  const r = await fetch(shop.catalogue, { cf: { cacheTtl: 30 } });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
 
 const AVATAR = 'https://thelegendoflegiona.github.io/gov/assets/images/TheLoL.png';
 const MAX_LINES = 30;
@@ -118,11 +158,13 @@ export default {
     if (!items.length) return json({ error: 'Cart is empty' }, 400, origin);
 
     // Re-price everything from the official catalogue.
+    // Order already saved in Firebase by the shop page? Then this call is only a Discord ping.
+    const savedId = shop.orderIdPattern && typeof body.orderId === 'string' && shop.orderIdPattern.test(body.orderId)
+      ? body.orderId : null;
+
     let catalogue;
     try {
-      const r = await fetch(shop.catalogue, { cf: { cacheTtl: 30 } });
-      if (!r.ok) throw new Error(String(r.status));
-      catalogue = await r.json();
+      catalogue = await loadCatalogue(shop);
     } catch {
       return json({ error: 'Could not load catalogue, try again' }, 502, origin);
     }
@@ -135,12 +177,15 @@ export default {
       const qty = Math.floor(Number(it.qty));
       if (!p) return json({ error: `Item no longer available: ${clean(it.id, 40)}` }, 409, origin);
       if (!(qty >= 1 && qty <= MAX_QTY)) return json({ error: 'Invalid quantity' }, 400, origin);
+      if (!savedId && typeof p.stock === 'number' && qty > p.stock) {
+        return json({ error: p.stock > 0 ? `Only ${p.stock} ${clean(p.name, 60)} left` : `${clean(p.name, 60)} is sold out` }, 409, origin);
+      }
       const sub = p.price * qty;
       total += sub;
       lines.push(`**${clean(p.name, 60)}** ×${qty} = ◆ ${sub}`);
     }
 
-    const orderId = shop.prefix + now.toString(36).toUpperCase().slice(-6);
+    const orderId = savedId || shop.prefix + now.toString(36).toUpperCase().slice(-6);
     const ts = new Date(now).toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur' });
 
     const payload = {

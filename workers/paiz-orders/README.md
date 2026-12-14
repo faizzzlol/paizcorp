@@ -1,7 +1,11 @@
 # paiz-orders (Cloudflare Worker)
 
 Relays PaizShop and PaizChicken orders to Discord so the webhook URLs never
-appear in public page source. It also re-prices every order from the live
+appear in public page source.
+
+PaizShop saves its orders in Firebase itself (see `docs/paizshop-firebase.md`);
+for PaizShop this Worker is only the optional Discord ping, and it reads the
+live catalogue from Firebase. PaizChicken still uses it for the whole order. It also re-prices every order from the live
 `paizshop/data/products.json` / `paizchicken/data/menu.json`, so prices can't be edited in the
 browser.
 

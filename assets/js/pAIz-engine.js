@@ -939,16 +939,37 @@
   };
 
   /* ── LIVE DATA (Paiz Shop stock, Paiz Chicken menu) ──
-     Read from the same raw.githubusercontent.com JSON the shops use (CORS-enabled),
-     so prices and stock stay current without editing this file. */
+     Paiz Shop reads Firebase first (see LIVE_FIRESTORE), then the raw.githubusercontent.com
+     JSON the shops use as backup, so prices and stock stay current without editing this file. */
   const LIVE = { shop: null, chicken: null };
+  /* Paiz Shop's live catalogue is in Firebase (public read); products.json is its backup. */
+  const LIVE_FIRESTORE = {
+    shop: 'https://firestore.googleapis.com/v1/projects/the-legend-of-legiona-the-lol/databases/(default)/documents/paizshop_products?pageSize=300',
+  };
+  const fsVal = v => !v ? undefined : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? Number(v.integerValue)
+    : 'doubleValue' in v ? Number(v.doubleValue) : 'booleanValue' in v ? v.booleanValue : undefined;
+  function fromFirestore(d) {
+    return (d && d.documents || []).map(doc => {
+      const o = { id: doc.name.split('/').pop() };
+      for (const [k, v] of Object.entries(doc.fields || {})) o[k] = fsVal(v);
+      return o;
+    }).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  }
   function loadLive() {
     if (typeof fetch !== 'function') return;
+    const fromJson = key => fetch(LIVE_URLS[key], { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (Array.isArray(d)) LIVE[key] = d.filter(x => x && x.listed !== false); })
+      .catch(() => {});
     for (const key of Object.keys(LIVE_URLS)) {
-      fetch(LIVE_URLS[key], { cache: 'no-store' })
+      if (!LIVE_FIRESTORE[key]) { fromJson(key); continue; }
+      fetch(LIVE_FIRESTORE[key], { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
-        .then(d => { if (Array.isArray(d)) LIVE[key] = d.filter(x => x && x.listed !== false); })
-        .catch(() => {});
+        .then(d => {
+          const list = fromFirestore(d).filter(x => x.listed !== false);
+          if (list.length) LIVE[key] = list; else fromJson(key);
+        })
+        .catch(() => fromJson(key));
     }
   }
   loadLive();

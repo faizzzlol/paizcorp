@@ -1,0 +1,50 @@
+    // ─── PAIZ SHOP (faizzzlol/paizcorp → paizshop/) ───────────────────
+    // Shop admins = gov admins with role super-admin (or no role) or paizshop-admin.
+    function psIsAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', 'super-admin')
+             in ['super-admin', 'paizshop-admin'];
+    }
+    function psStr(d, k, min, max) {
+      return d.get(k, '') is string && d.get(k, '').size() >= min && d.get(k, '').size() <= max;
+    }
+    // What a customer's browser may write when placing an order.
+    function psValidNewOrder(id) {
+      let d = request.resource.data;
+      return id.matches('ORD-[A-Z0-9]{8}')
+        && d.keys().hasOnly(['ign', 'discord', 'delivery', 'server', 'location', 'notes',
+                             'items', 'total', 'status', 'source', 'createdAt'])
+        && d.keys().hasAll(['ign', 'discord', 'delivery', 'items', 'total', 'status', 'createdAt'])
+        && d.status == 'pending'
+        && d.get('source', 'web') == 'web'
+        && d.createdAt == request.time
+        && psStr(d, 'ign', 1, 32) && psStr(d, 'discord', 1, 40)
+        && d.delivery in ['Pickup', 'Delivery']
+        && psStr(d, 'server', 0, 60) && psStr(d, 'location', 0, 120) && psStr(d, 'notes', 0, 500)
+        && d.items is list && d.items.size() >= 1 && d.items.size() <= 30
+        && d.total is int && d.total >= 0 && d.total <= 1000000;
+    }
+
+    match /paizshop_products/{id} {
+      allow read: if true;
+      allow write: if psIsAdmin();
+    }
+    match /paizshop_orders/{id} {
+      allow create: if psValidNewOrder(id) || psIsAdmin();
+      allow read, update, delete: if psIsAdmin();
+    }
+    // One small public doc per order so customers can check status by Order ID.
+    // "get" only: nobody but admins can list every order.
+    match /paizshop_order_status/{id} {
+      allow get: if true;
+      allow list: if psIsAdmin();
+      allow create: if psIsAdmin()
+        || (request.resource.data.keys().hasOnly(['status', 'updatedAt'])
+            && request.resource.data.status == 'pending'
+            && request.resource.data.updatedAt == request.time
+            && existsAfter(/databases/$(database)/documents/paizshop_orders/$(id))
+            && !exists(/databases/$(database)/documents/paizshop_orders/$(id)));
+      allow update, delete: if psIsAdmin();
+    }
+    // ─── END PAIZ SHOP ────────────────────────────────────────────────
