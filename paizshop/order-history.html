@@ -168,7 +168,7 @@ main{ max-width:880px; margin:0 auto; padding:3rem 5% 2rem }
 
   <div class="toolbar">
     <div class="search-wrap">
-      <input type="text" id="search" placeholder="Search by IGN or Order ID…" oninput="renderOrders()">
+      <input type="text" id="search" placeholder="Search by IGN or Order ID… (press Enter on an Order ID to track it)" oninput="renderOrders()" onkeydown="if(event.key==='Enter')trackById(this.value)">
     </div>
     <div class="filter-group">
       <button class="f-btn active" data-filter="all"       onclick="setFilter(this)">All</button>
@@ -219,7 +219,10 @@ main{ max-width:880px; margin:0 auto; padding:3rem 5% 2rem }
 <div class="toast-wrap" id="toast-wrap"></div>
 
 <script>
-const TXN_URL = 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/data/transactions.json';
+/* Order status comes from Firebase (paizshop_order_status), one order at a time by ID. */
+let fbPromise=null;
+const firebase=()=>(fbPromise||=import('./assets/js/shop-firebase.js'));
+const fmtTime=d=>d?d.toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'}):'';
 /* Escape text before putting it into HTML; ja() makes a safe JS string for onclick attributes. */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ja=s=>esc(JSON.stringify(String(s??'')));
@@ -232,11 +235,30 @@ async function refreshStatus(){
   spin.style.display='block';btn.disabled=true;
   document.getElementById('last-checked').textContent='Fetching latest status…';
   try{
-    const r=await fetch(TXN_URL+'?t='+Date.now());
-    if(r.ok){const txns=await r.json();txnMap={};txns.forEach(t=>{txnMap[t.id]=t;});document.getElementById('last-checked').textContent='Last checked: '+new Date().toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur'});toast('Status updated!','ok');}
-    else{document.getElementById('last-checked').textContent='Status unavailable (GitHub error '+r.status+')';}
+    const fb=await firebase();
+    const results=await Promise.all(orders.map(o=>fb.getOrderStatus(o.id).then(st=>[o.id,st]).catch(()=>[o.id,null])));
+    txnMap={};
+    for(const [id,st] of results){if(st)txnMap[id]={status:st.status,statusUpdatedTs:fmtTime(st.updatedAt),note:st.note};}
+    document.getElementById('last-checked').textContent='Last checked: '+new Date().toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur'});
+    if(orders.length)toast('Status updated!','ok');
   }catch(e){document.getElementById('last-checked').textContent='Status unavailable — check your connection';}
   spin.style.display='none';btn.disabled=false;renderOrders();updateStats();
+}
+
+/* Track an order placed on another device: type its ID in the search box and press Enter. */
+async function trackById(raw){
+  const id=String(raw||'').trim().toUpperCase();
+  if(!/^ORD-[A-Z0-9]{6,8}$/.test(id))return false;
+  if(orders.some(o=>o.id===id))return true;
+  try{
+    const fb=await firebase();const st=await fb.getOrderStatus(id);
+    if(!st){toast('No order found with that ID','err');return true;}
+    orders.unshift({id,items:[],total:'?',ign:'',delivery:'',ts:'',lookedUp:true});
+    localStorage.setItem('ps_orders',JSON.stringify(orders.slice(0,50)));
+    txnMap[id]={status:st.status,statusUpdatedTs:fmtTime(st.updatedAt),note:st.note};
+    document.getElementById('search').value='';renderOrders();updateStats();toast('Order added to your history','ok');
+  }catch(e){toast('Could not look up that order','err');}
+  return true;
 }
 
 function getStatus(orderId){if(txnMap[orderId])return txnMap[orderId].status||'pending';return 'unknown';}
@@ -271,7 +293,7 @@ function renderOrders(){
     const status=getStatus(o.id);const badgeCls='sb-'+(status||'unknown');const badgeTxt=STATUS_LABELS[status]||STATUS_LABELS.unknown;const txn=txnMap[o.id];
     const items=(o.items||[]);const itemsHtml=items.length?`<div class="items-section"><div class="items-label">Items</div>${items.map(it=>`<div class="item-row"><span class="item-name">${esc(it.name)}</span><span class="item-qty">×${esc(it.qty)}</span><span class="item-price">◆ ${(it.price||0)*(it.qty||1)}</span></div>`).join('')}</div>`:'';
     const notesHtml=o.notes?`<div class="notes-box">${esc(o.notes)}</div>`:'';
-    const statusUpdated=txn?.statusUpdatedTs?`<span class="status-updated">Last updated: ${esc(txn.statusUpdatedTs)}</span>`:`<span class="status-updated">Awaiting shop owner to update</span>`;
+    const statusUpdated=(txn?.statusUpdatedTs?`<span class="status-updated">Last updated: ${esc(txn.statusUpdatedTs)}</span>`:`<span class="status-updated">Awaiting shop owner to update</span>`)+(txn?.note?`<span class="status-updated">Shop note: ${esc(txn.note)}</span>`:'');
     return`<div class="order-card oc-${status}" id="${esc('card-'+o.id)}"><div class="card-head" onclick="toggleCard(${ja(o.id)})"><div class="ch-left"><div class="ch-id">${esc(o.id)} <span class="status-badge ${badgeCls}">${badgeTxt}</span></div><div class="ch-name">${esc(o.ign||'—')}</div><div class="ch-meta">${esc(o.delivery||'')} ${o.ts?'· '+esc(o.ts):''}</div></div><div class="ch-price"><span class="ch-price-val">◆ ${esc(o.total||0)}</span><span class="ch-price-lbl">Total</span></div><span class="ch-chevron">▼</span></div>${buildTracker(status)}<div class="card-body"><div class="detail-grid"><div class="detail-cell"><div class="dc-key">Minecraft IGN</div><div class="dc-val">${esc(o.ign||'—')}</div></div><div class="detail-cell"><div class="dc-key">Delivery Type</div><div class="dc-val">${esc(o.delivery||'—')}</div></div><div class="detail-cell"><div class="dc-key">Server</div><div class="dc-val">${esc(o.server||'—')}</div></div><div class="detail-cell"><div class="dc-key">Location</div><div class="dc-val">${esc(o.location||'—')}</div></div></div>${itemsHtml}${notesHtml}<div class="card-footer">${statusUpdated}<button class="del-btn" onclick="deleteOrder(${ja(o.id)})">Delete</button></div></div></div>`;
   }).join('');
 }

@@ -94,9 +94,6 @@ nav{position:sticky;top:0;z-index:200;height:54px;display:flex;align-items:cente
 #setup-banner{display:none;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2)}
 #setup-banner .banner-txt{color:var(--gold)}
 #setup-banner .banner-btn{color:var(--gold);border-color:rgba(251,191,36,0.3);background:var(--gold-dim)}
-#token-banner{display:none;background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.25)}
-#token-banner .banner-txt{color:var(--red)}
-#token-banner .banner-btn{color:var(--red);border-color:rgba(248,113,113,0.3);background:var(--red-dim)}
 
 /* ── TABS ────────────────────────────────────────────── */
 .tabs-wrap{padding:0 4%;margin-top:1.5rem;border-bottom:1px solid var(--border)}
@@ -338,15 +335,19 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
     <h2>Admin Access</h2>
     <div class="login-sub">PAIZ SHOP MANAGER PANEL</div>
     <div class="login-group">
-      <label class="login-label">GITHUB TOKEN (PAT)</label>
+      <label class="login-label">ADMIN EMAIL</label>
+      <input type="email" class="login-input" id="login-email" placeholder="admin@email.com" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()">
+    </div>
+    <div class="login-group">
+      <label class="login-label">PASSWORD</label>
       <div style="position:relative">
-        <input type="password" class="login-input" id="login-pass" placeholder="github_pat_xxxx" onkeydown="if(event.key==='Enter')login()" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" style="padding-right:44px">
-        <button type="button" onclick="togglePassVis()" id="pass-eye" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--txt4);font-size:0.6rem;font-family:'Inter',sans-serif;letter-spacing:1px;padding:0;line-height:1" title="Show/hide password">SHOW</button>
+        <input type="password" class="login-input" id="login-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()" style="padding-right:44px">
+        <button type="button" onclick="togglePassVis()" id="pass-eye" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--txt4);font-size:0.6rem;font-family:'Inter',sans-serif;letter-spacing:1px">SHOW</button>
       </div>
     </div>
     <button class="login-btn" onclick="login()">ENTER PANEL</button>
-    <div class="login-error" id="login-err">⚠ Token rejected</div>
-    <div class="login-sub" style="margin:1rem 0 0;letter-spacing:1px;line-height:1.6">Sign in with a fine-grained GitHub token that has <b>Contents: Read &amp; Write</b> on the shop repo. Only people with write access to the repo can get in.</div>
+    <div class="login-error" id="login-err">⚠ Sign-in failed</div>
+    <div class="login-sub" style="margin:1rem 0 0;letter-spacing:1px;line-height:1.6">Sign in with your <b>The LoL government admin account</b>. Only accounts registered as admins (super-admin or paizshop-admin) can get in. <a href="#" onclick="forgotPass();return false" style="color:var(--accent)">Forgot password?</a></div>
     <div class="login-corp-note">
       <a href="/paizcorp/paizshop/">← Back to Paiz Shop</a>
       &nbsp;·&nbsp;
@@ -375,7 +376,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
     <div class="ah-left">
       <div class="ah-eyebrow">ADMIN · PAIZ SHOP · PAIZ® CORP</div>
       <div class="ah-title">Manager Panel</div>
-      <div class="ah-sub">Manage products, track orders, and update statuses. Syncs to GitHub.</div>
+      <div class="ah-sub">Manage products, track orders, and update statuses. Live from Firebase — new orders appear instantly.</div>
     </div>
     <div class="ah-stats">
       <div class="ah-stat"><span class="ahs-val" id="st-total" style="color:var(--blue)">—</span><span class="ahs-key">PRODUCTS</span></div>
@@ -386,14 +387,9 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
   </div>
 
   <div id="setup-banner" class="banner">
-    <span class="banner-icon">⚙️</span>
-    <span class="banner-txt">GitHub token or repo not configured. Fill in Config and click Save.</span>
-    <button class="banner-btn" onclick="scrollToConfig()">CONFIGURE →</button>
-  </div>
-  <div id="token-banner" class="banner">
-    <span class="banner-icon">🔑</span>
-    <span class="banner-txt"><strong>GitHub token expired (401).</strong> Generate a new Fine-grained PAT with Contents: Read &amp; Write. Paste it in Config.</span>
-    <button class="banner-btn" onclick="scrollToConfig()">UPDATE TOKEN →</button>
+    <span class="banner-icon">📦</span>
+    <span class="banner-txt">No products in Firebase yet. Import the current catalogue from products.json to get started.</span>
+    <button class="banner-btn" onclick="importProductsJson()">IMPORT PRODUCTS.JSON →</button>
   </div>
 
   <div class="tabs-wrap">
@@ -427,17 +423,17 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
           </div>
         </div>
         <div class="panel-box" id="config-panel">
-          <div class="panel-title">CONFIGURATION</div>
+          <div class="panel-title">ACCOUNT &amp; SETTINGS</div>
           <div class="token-status" id="token-status">
             <div class="ts-dot idle" id="ts-dot"></div>
             <span class="ts-txt" id="ts-txt">Not connected</span>
           </div>
-          <div class="cfg-group"><label class="cfg-label">GITHUB TOKEN (PAT)</label><input type="password" class="cfg-input" id="cfg-token" placeholder="github_pat_xxxx"><div class="cfg-hint">Needs <strong style="color:var(--gold)">Contents: Read &amp; Write</strong>. Browser only.</div></div>
-          <div class="cfg-group"><label class="cfg-label">GITHUB REPO</label><input type="text" class="cfg-input" id="cfg-repo" placeholder="faizzzlol/paizcorp"></div>
-          <div class="cfg-group"><label class="cfg-label">PRODUCTS.JSON PATH</label><input type="text" class="cfg-input" id="cfg-path" placeholder="paizshop/data/products.json"></div>
-          <div class="cfg-group"><label class="cfg-label">TRANSACTIONS.JSON PATH</label><input type="text" class="cfg-input" id="cfg-txn-path" placeholder="paizshop/data/transactions.json"></div>
-          <div class="cfg-group"><label class="cfg-label">DISCORD WEBHOOK (ADMIN LOG)</label><input type="text" class="cfg-input" id="cfg-webhook" placeholder="https://discord.com/api/webhooks/..."></div>
-          <button class="cfg-save-btn" onclick="saveConfig()">SAVE CONFIG &amp; RELOAD</button>
+          <div class="cfg-group"><label class="cfg-label">SIGNED IN AS</label><div class="cfg-hint" style="font-size:0.7rem;color:var(--txt2)"><span id="acct-email">—</span> · <strong style="color:var(--gold)" id="acct-role">—</strong></div></div>
+          <div class="cfg-group"><label class="cfg-label">DISCORD WEBHOOK (ADMIN LOG, OPTIONAL)</label><input type="password" class="cfg-input" id="cfg-webhook" placeholder="https://discord.com/api/webhooks/..."><div class="cfg-hint">Posts your admin actions to a staff channel. Stored in this browser only.</div></div>
+          <button class="cfg-save-btn" onclick="saveConfig()">SAVE SETTINGS</button>
+          <div class="cfg-group" style="margin-top:0.9rem"><label class="cfg-label">CATALOGUE BACKUP</label><div class="cfg-hint">The shop falls back to <code>paizshop/data/products.json</code> if Firebase is down. Download the live catalogue and commit it now and then.</div></div>
+          <button class="cfg-save-btn" style="background:var(--bg3);color:var(--txt2);border:1px solid var(--border)" onclick="exportProductsJson()">⬇ DOWNLOAD PRODUCTS.JSON</button>
+          <button class="cfg-save-btn" style="background:var(--bg3);color:var(--txt2);border:1px solid var(--border);margin-top:4px" onclick="importProductsJson()">⬆ IMPORT FROM PRODUCTS.JSON</button>
         </div>
         <div class="panel-box">
           <div class="panel-title">🏆 BEST SELLERS</div>
@@ -550,7 +546,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
       <div style="border-top:1px solid var(--border2);padding-top:1.2rem;margin-bottom:1rem;font-family:'Inter',sans-serif;font-size:0.44rem;letter-spacing:2px;color:var(--txt4)">OR FILL MANUALLY ↓</div>
       <input type="hidden" id="tm-edit-id">
       <div class="frow">
-        <div class="fg"><label class="flabel">ORDER ID <span class="req">*</span></label><input type="text" class="finput" id="tm-id" placeholder="ORD-IIVC4J"><div class="fhint">From the Discord notification</div></div>
+        <div class="fg"><label class="flabel">ORDER ID <span class="req">*</span></label><input type="text" class="finput" id="tm-id" placeholder="ORD-IIVC4J"><div class="fhint">Leave empty to make a new one</div></div>
         <div class="fg"><label class="flabel">STATUS</label><select class="fselect" id="tm-status"><option value="pending">⏳ Pending</option><option value="confirmed">✅ Confirmed</option><option value="delivered">📦 Delivered</option><option value="cancelled">❌ Cancelled</option></select></div>
       </div>
       <div class="frow">
@@ -594,85 +590,87 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.2re
 /* Escape text before putting it into HTML; ja() makes a safe JS string for onclick attributes. */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ja=s=>esc(JSON.stringify(String(s??'')));
-const LS = { SESSION:'ps_admin_session', TOKEN:'ps_admin_token', REPO:'ps_admin_repo', PATH:'ps_admin_path', TXN:'ps_admin_txn_path', WEBHOOK:'ps_admin_webhook', LOG:'ps_admin_log' };
+/* ═══════════════════════════════════════════════════════════
+   PAIZ SHOP ADMIN — runs on Firebase (same project as gov).
+   Sign in with a gov admin account (admins/{uid}, role super-admin
+   or paizshop-admin). Products and orders live in Firestore and
+   update live; stock moves inside a transaction when an order is
+   confirmed, delivered, cancelled or reverted.
+   ═══════════════════════════════════════════════════════════ */
+const LS = { WEBHOOK:'ps_admin_webhook', LOG:'ps_admin_log' };
+const OLD_KEYS = ['ps_admin_session','ps_admin_token','ps_admin_repo','ps_admin_path','ps_admin_txn_path'];
+OLD_KEYS.forEach(k=>localStorage.removeItem(k)); // GitHub token no longer used: wipe it from this browser
+const PRODUCTS_JSON = 'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/data/products.json';
 
-let products=[],transactions=[],fileSha='',txnSha='',editingId=null,editingTxnId=null,txnFilter='all',rowCount=0;
+let fb=null, admin=null, unsub=[];
+let products=[],transactions=[],editingId=null,editingTxnId=null,txnFilter='all',rowCount=0,_delId=null;
+let ordersSeen=null; // order IDs already on screen, to spot new ones
 
-/* LOGIN */
+const fmtTime=v=>{if(!v)return '';const d=v.toDate?v.toDate():new Date(v);return isNaN(d)?String(v):d.toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'});};
+const tsMillis=v=>v&&v.toMillis?v.toMillis():(v?new Date(v).getTime()||0:0);
+
+/* ── AUTH ─────────────────────────────────────────── */
 function togglePassVis(){const f=document.getElementById('login-pass');const btn=document.getElementById('pass-eye');if(f.type==='password'){f.type='text';btn.textContent='HIDE';}else{f.type='password';btn.textContent='SHOW';}}
-// Login = prove you can write to the shop repo. No password is stored in this page;
-// GitHub itself checks the token, so only real repo collaborators get in.
-async function verifyToken(tok){
-  const repo=localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp';
-  try{const r=await fetch(`https://api.github.com/repos/${repo}`,{headers:{Authorization:'token '+tok,Accept:'application/vnd.github+json'}});
-    if(!r.ok)return false;const d=await r.json();return !!(d.permissions&&d.permissions.push);}catch{return false;}
-}
-function showLoginErr(msg){const e=document.getElementById('login-err');e.textContent='⚠ '+msg;e.style.display='block';setTimeout(()=>e.style.display='none',3500);}
-function enterApp(){document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';initApp();}
-async function login(){const tok=document.getElementById('login-pass').value.trim();if(!tok){showLoginErr('Paste your GitHub token');return;}
+function showLoginErr(msg){const e=document.getElementById('login-err');e.textContent='⚠ '+msg;e.style.display='block';setTimeout(()=>e.style.display='none',4500);}
+function authMsg(code){return({'auth/invalid-credential':'Wrong email or password','auth/wrong-password':'Wrong email or password','auth/user-not-found':'Wrong email or password','auth/invalid-email':'That email address looks wrong','auth/too-many-requests':'Too many tries. Wait a minute and try again','auth/network-request-failed':'No connection to Firebase','auth/user-disabled':'This account is disabled'})[code]||('Sign-in failed ('+(code||'unknown')+')');}
+async function login(){
+  const email=document.getElementById('login-email').value.trim(),pass=document.getElementById('login-pass').value;
+  if(!email||!pass){showLoginErr('Enter your admin email and password');return;}
   const btn=document.querySelector('.login-btn');btn.disabled=true;btn.textContent='CHECKING...';
-  const ok=await verifyToken(tok);btn.disabled=false;btn.textContent='ENTER PANEL';
-  if(ok){localStorage.setItem(LS.TOKEN,tok);localStorage.setItem(LS.SESSION,'1');enterApp();}
-  else showLoginErr('Token rejected or has no write access');}
-function logout(){localStorage.removeItem(LS.SESSION);localStorage.removeItem(LS.TOKEN);location.reload();}
+  try{await fb.signIn(email,pass);/* onAuthStateChanged takes it from here */}
+  catch(e){showLoginErr(authMsg(e.code));}
+  finally{btn.disabled=false;btn.textContent='ENTER PANEL';}
+}
+async function forgotPass(){
+  const email=document.getElementById('login-email').value.trim();
+  if(!email){showLoginErr('Type your email first, then click Forgot password');return;}
+  try{await fb.sendPasswordResetEmail(fb.auth,email);toast('Reset email sent (if the account exists)','info');}catch(e){showLoginErr(authMsg(e.code));}
+}
+function logout(){unsub.forEach(u=>u());unsub=[];fb.signOut(fb.auth).finally(()=>location.reload());}
+function showLogin(){document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';}
+function enterApp(){document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';initApp();}
 
-/* TABS */
+/* ── TABS ─────────────────────────────────────────── */
 function switchTab(t){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));event.currentTarget.classList.add('active');document.getElementById('tab-'+t).classList.add('active');}
 
-/* INIT */
+/* ── INIT ─────────────────────────────────────────── */
 function initApp(){
-  document.getElementById('cfg-token').value    = localStorage.getItem(LS.TOKEN)||'';
-  document.getElementById('cfg-repo').value     = localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp';
-  document.getElementById('cfg-path').value     = localStorage.getItem(LS.PATH)||'paizshop/data/products.json';
-  document.getElementById('cfg-txn-path').value = localStorage.getItem(LS.TXN)||'paizshop/data/transactions.json';
-  document.getElementById('cfg-webhook').value  = localStorage.getItem(LS.WEBHOOK)||'';
-  const tok=localStorage.getItem(LS.TOKEN);
-  if(!tok){document.getElementById('setup-banner').style.display='flex';setTS('idle','No token');renderTable();renderTxns();renderLog();updateStats();return;}
-  loadProducts(); loadTransactions(); renderLog();
+  document.getElementById('acct-email').textContent=admin.email||admin.uid;
+  document.getElementById('acct-role').textContent=admin.role.toUpperCase();
+  document.getElementById('cfg-webhook').value=localStorage.getItem(LS.WEBHOOK)||'';
+  setTS('idle','Connecting…');renderLog();
+  unsub.push(fb.watchProducts(list=>{
+    products=list;setTS('ok','Live · '+products.length+' products');
+    document.getElementById('setup-banner').style.display=products.length?'none':'flex';
+    renderTable();renderBestSellers();renderTxns();updateStats();
+  },err=>{setTS('err',err.code||err.message);toast('Products: '+(err.code==='permission-denied'?'no permission — check Firestore rules':err.message),'err');}));
+  unsub.push(fb.watchOrders(list=>{
+    const fresh=ordersSeen?list.filter(o=>!ordersSeen.has(o.id)&&o.source!=='manual'):[];
+    ordersSeen=new Set(list.map(o=>o.id));
+    transactions=list;renderTxns();updateStats();
+    fresh.forEach(o=>{toast(`🛒 New order ${o.id} from ${o.ign}`,'ok');notifyNew(o);});
+  },err=>{toast('Orders: '+(err.code==='permission-denied'?'no permission — check Firestore rules':err.message),'err');document.getElementById('txn-list').innerHTML='<div class="txn-empty">COULD NOT LOAD ORDERS</div>';}));
+  if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
 }
-function saveConfig(){
-  localStorage.setItem(LS.TOKEN,  document.getElementById('cfg-token').value.trim());
-  localStorage.setItem(LS.REPO,   document.getElementById('cfg-repo').value.trim());
-  localStorage.setItem(LS.PATH,   document.getElementById('cfg-path').value.trim());
-  localStorage.setItem(LS.TXN,    document.getElementById('cfg-txn-path').value.trim());
-  localStorage.setItem(LS.WEBHOOK,document.getElementById('cfg-webhook').value.trim());
-  document.getElementById('setup-banner').style.display='none';
-  document.getElementById('token-banner').style.display='none';
-  document.getElementById('cfg-token').classList.remove('highlight');
-  setTS('idle','Testing...'); toast('Config saved!','ok');
-  setTimeout(()=>{loadProducts();loadTransactions();},300);
-}
-function scrollToConfig(){document.getElementById('config-panel').scrollIntoView({behavior:'smooth'});document.getElementById('cfg-token').focus();}
+function notifyNew(o){try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification('Paiz Shop: new order '+o.id,{body:`${o.ign} · ◆ ${o.total}`});}catch{}}
+function saveConfig(){localStorage.setItem(LS.WEBHOOK,document.getElementById('cfg-webhook').value.trim());toast('Saved','ok');}
 
-/* TOKEN STATUS */
+/* ── STATUS / UI HELPERS ──────────────────────────── */
 function setTS(state,msg){document.getElementById('ts-dot').className='ts-dot '+state;document.getElementById('ts-txt').textContent=msg;}
-function handle401(){setTS('err','401 — Token expired');document.getElementById('token-banner').style.display='flex';document.getElementById('cfg-token').classList.add('highlight');document.getElementById('cfg-token').value='';localStorage.removeItem(LS.TOKEN);toast('Token expired — update in Config','err');}
+function errText(e){return e&&e.code==='permission-denied'?'No permission (is your account a shop admin?)':(e&&e.message)||String(e);}
 
-/* GITHUB */
-/* Data files moved to paizshop/data/. Upgrade paths saved in this browser by older versions. */
-function migratePath(k,oldP,newP){if(localStorage.getItem(k)===oldP)localStorage.setItem(k,newP);}
-migratePath(LS.PATH,'paizshop/products.json','paizshop/data/products.json');
-migratePath(LS.TXN,'paizshop/transactions.json','paizshop/data/transactions.json');
-function cfg(){return{token:localStorage.getItem(LS.TOKEN)||'',repo:localStorage.getItem(LS.REPO)||'faizzzlol/paizcorp',path:localStorage.getItem(LS.PATH)||'paizshop/data/products.json',txnPath:localStorage.getItem(LS.TXN)||'paizshop/data/transactions.json',webhook:localStorage.getItem(LS.WEBHOOK)||''};}
-async function ghGet(path){const c=cfg();const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{headers:{Authorization:'token '+c.token,Accept:'application/vnd.github.v3+json'}});if(r.status===401){handle401();return null;}if(!r.ok)throw new Error('GH '+r.status);return r.json();}
-async function ghPut(path,data,sha,msg){const c=cfg();const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{method:'PUT',headers:{Authorization:'token '+c.token,Accept:'application/vnd.github.v3+json','Content-Type':'application/json'},body:JSON.stringify({message:msg,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)))),sha})});if(r.status===401){handle401();return null;}if(!r.ok){const e=await r.json();throw new Error(e.message||r.status);}return r.json();}
+/* ── DISCORD ADMIN LOG (optional, webhook kept in this browser only) ── */
+async function dLog(action,desc,color){const hook=localStorage.getItem(LS.WEBHOOK);if(!hook)return;try{await fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Paiz Shop Admin',avatar_url:'https://thelegendoflegiona.github.io/gov/assets/images/TheLoL.png',allowed_mentions:{parse:[]},embeds:[{title:'⚙️ '+action,color:color||0x60a5fa,description:desc,footer:{text:'Paiz Shop Admin · '+(admin&&admin.email||'')+' · '+new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})},timestamp:new Date().toISOString()}]})});}catch{}}
 
-async function loadProducts(){const c=cfg();showSaving('LOADING...');try{const d=await ghGet(c.path);if(!d){hideSaving();return;}fileSha=d.sha;products=JSON.parse(atob(d.content.replace(/\n/g,'')));setTS('ok','Connected · '+products.length+' products');document.getElementById('token-banner').style.display='none';document.getElementById('cfg-token').classList.remove('highlight');}catch(e){setTS('err',e.message);toast('Load failed: '+e.message,'err');}hideSaving();renderTable();renderBestSellers();updateStats();}
-async function loadTransactions(){const c=cfg();try{const d=await ghGet(c.txnPath);if(!d)return;txnSha=d.sha;transactions=JSON.parse(atob(d.content.replace(/\n/g,'')));}catch(e){transactions=[];if(!e.message.includes('404'))toast('transactions.json missing — upload it to your repo first','info');}renderTxns();updateStats();}
-async function saveProd(msg){const c=cfg();showSaving('SAVING...');try{const d=await ghPut(c.path,products,fileSha,msg);if(!d){hideSaving();return false;}fileSha=d.content.sha;hideSaving();return true;}catch(e){hideSaving();toast('Save failed: '+e.message,'err');return false;}}
-async function saveTxns(msg){const c=cfg();showSaving('SAVING...');try{const d=await ghPut(c.txnPath,transactions,txnSha,msg);if(!d){hideSaving();return false;}txnSha=d.content.sha;hideSaving();return true;}catch(e){hideSaving();toast('Save failed: '+e.message,'err');return false;}}
-
-/* DISCORD */
-async function dLog(action,desc,color){const c=cfg();if(!c.webhook)return;try{await fetch(c.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'Paiz Shop Admin',avatar_url:'https://thelegendoflegiona.github.io/gov/assets/images/TheLoL.png',embeds:[{title:'⚙️ '+action,color:color||0x60a5fa,description:desc,footer:{text:'Paiz Shop Admin · '+new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})},timestamp:new Date().toISOString()}]})});}catch{}}
-
-/* LOG */
+/* ── LOCAL ACTIVITY LOG ───────────────────────────── */
 function addLog(a){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');log.unshift({action:a,ts:new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})});localStorage.setItem(LS.LOG,JSON.stringify(log.slice(0,30)));renderLog();}
 function renderLog(){const log=JSON.parse(localStorage.getItem(LS.LOG)||'[]');const el=document.getElementById('log-list');if(!log.length){el.innerHTML='<div class="log-empty">No activity yet.</div>';return;}el.innerHTML=log.map(l=>`<div class="log-item"><div class="log-action">${esc(l.action)}</div><div class="log-time">${esc(l.ts)}</div></div>`).join('');}
 
-/* STATS */
+/* ── STATS ────────────────────────────────────────── */
 function updateStats(){
   const tot=products.length,listed=products.filter(p=>p.listed).length,inStock=products.filter(p=>p.listed&&p.stock>0).length;
-  const pen=transactions.filter(t=>t.status==='pending').length,conf=transactions.filter(t=>t.status==='confirmed').length,del=transactions.filter(t=>t.status==='delivered').length,can=transactions.filter(t=>t.status==='cancelled').length;
+  const n=s=>transactions.filter(t=>(t.status||'pending')===s).length;
+  const pen=n('pending'),conf=n('confirmed'),del=n('delivered'),can=n('cancelled');
   ['st-total','qs-total'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=tot;});
   ['st-listed','qs-listed'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=listed;});
   document.getElementById('qs-instock').textContent=inStock;
@@ -685,15 +683,15 @@ function updateStats(){
   document.getElementById('txn-delivered').textContent=del;
   document.getElementById('txn-cancelled').textContent=can;
   document.getElementById('badge-products').textContent=tot;
-  document.getElementById('badge-transactions').textContent=transactions.length;
+  document.getElementById('badge-transactions').textContent=pen||transactions.length;
 }
 
-/* PRODUCTS RENDER */
+/* ── PRODUCTS RENDER ──────────────────────────────── */
 function renderTable(){
   const q=(document.querySelector('.table-search')?.value||'').toLowerCase();
   const list=products.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.id||'').includes(q));
   const el=document.getElementById('prod-list');
-  if(!products.length)return;
+  if(!products.length){el.innerHTML=`<div style="padding:2rem;text-align:center;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:2px;color:var(--txt4)">NO PRODUCTS IN FIREBASE YET — USE “IMPORT PRODUCTS.JSON” OR “＋ ADD PRODUCT”</div>`;return;}
   if(!list.length){el.innerHTML=`<div style="padding:2rem;text-align:center;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:2px;color:var(--txt4)">NO PRODUCTS FOUND</div>`;return;}
   const maxSold=Math.max(...products.map(p=>p.sold||0),0);
   el.innerHTML=list.map(p=>{
@@ -701,60 +699,62 @@ function renderTable(){
     const sold=p.sold||0;
     return `<div class="prod-row ${p.listed?'status-listed':'status-unlisted'}">
     <div class="pr-img">${p.image?`<img src="../${esc((p.image||'').replace(/^img\//,'assets/img/items/'))}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="pr-img-ph" style="display:none">📦</span>`:`<span class="pr-img-ph">📦</span>`}</div>
-    <div class="pr-info"><div class="pr-name">${esc(p.name)}${isBest?'<span class="best-badge">👑 BEST SELLER</span>':''}</div><div class="pr-meta"><span class="pr-price">◆ ${esc(p.price)} ${esc(p.unit||'Diamond')}</span>${p.category?`<span class="pr-cat">${esc(p.category)}</span>`:''}<span class="pr-status-tag ${p.listed?'tag-listed':'tag-unlisted'}">${p.listed?'LISTED':'HIDDEN'}</span><span class="pr-sold ${sold>0?'has-sales':''}">📦 ${sold} sold</span></div></div>
-    <div class="pr-stock-wrap"><span class="pr-stock-num ${p.stock<=0?'zero':''}">${p.stock}</span><span class="pr-stock-lbl">STOCK</span></div>
+    <div class="pr-info"><div class="pr-name">${esc(p.name)}${isBest?'<span class="best-badge">👑 BEST SELLER</span>':''}</div><div class="pr-meta"><span class="pr-price">◆ ${esc(p.price)} ${esc(p.unit||'Diamond')}</span>${p.category?`<span class="pr-cat">${esc(p.category)}</span>`:''}<span class="pr-status-tag ${p.listed?'tag-listed':'tag-unlisted'}">${p.listed?'LISTED':'HIDDEN'}</span><span class="pr-sold ${sold>0?'has-sales':''}">📦 ${esc(sold)} sold</span></div></div>
+    <div class="pr-stock-wrap"><span class="pr-stock-num ${p.stock<=0?'zero':''}">${esc(p.stock)}</span><span class="pr-stock-lbl">STOCK</span></div>
     <div class="pr-actions"><button class="act-btn" title="Edit" onclick="openEditModal(${ja(p.id)})">✏️</button><button class="act-btn" title="Stock" onclick="openSM(${ja(p.id)})">📦</button><button class="act-btn" title="${p.listed?'Hide':'Show'}" onclick="toggleListed(${ja(p.id)})">${p.listed?'👁':'🚫'}</button><button class="act-btn" title="Delete" onclick="confirmDel(${ja(p.id)})">🗑</button></div>
     </div>`;
   }).join('');
-  renderBestSellers();
 }
+function renderBestSellers(){const el=document.getElementById('best-sellers-list');if(!el)return;const sorted=[...products].filter(p=>(p.sold||0)>0).sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0,5);if(!sorted.length){el.innerHTML='<div class="log-empty">No sales yet.</div>';return;}el.innerHTML=sorted.map((p,i)=>{const medal=i===0?'👑':i===1?'🥈':i===2?'🥉':`#${i+1}`;const pct=sorted[0].sold>0?Math.round(((p.sold||0)/sorted[0].sold)*100):0;return `<div style="background:var(--bg3);border:1px solid var(--border2);padding:8px 10px;margin-bottom:2px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:0.8rem;width:18px">${medal}</span><span style="font-size:0.82rem;color:var(--txt2)">${esc(p.name)}</span></div><span style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--accent)">${esc(p.sold)} sold</span></div><div style="height:3px;background:var(--bg4)"><div style="height:3px;background:${i===0?'var(--gold)':'var(--accent)'};width:${pct}%;transition:width 0.4s"></div></div></div>`;}).join('');}
 
-/* TRANSACTIONS RENDER */
+/* ── ORDERS RENDER ────────────────────────────────── */
 function setFilter(btn){document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');txnFilter=btn.dataset.filter;renderTxns();}
+/* Customers' browsers send the total, so check it against the current catalogue. */
+function priceCheck(t){
+  let expected=0;
+  for(const i of t.items||[]){const p=products.find(x=>x.id===i.id);if(!p)return null;expected+=p.price*(Number(i.qty)||0);}
+  return expected;
+}
 function renderTxns(){
-  const list=txnFilter==='all'?transactions:transactions.filter(t=>t.status===txnFilter);
+  const list=txnFilter==='all'?transactions:transactions.filter(t=>(t.status||'pending')===txnFilter);
   const el=document.getElementById('txn-list');
-  if(!list.length){el.innerHTML=`<div class="txn-empty">${transactions.length?'NO ORDERS MATCH THIS FILTER':'NO ORDERS YET\n\nWhen a customer places an order on Discord,\nclick "+ ADD ORDER" to register and track it here.'}</div>`;return;}
-  const sorted=[...list].sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+  if(!list.length){el.innerHTML=`<div class="txn-empty">${transactions.length?'NO ORDERS MATCH THIS FILTER':'NO ORDERS YET\n\nOrders placed in the shop appear here automatically.\nUse "+ ADD ORDER" for orders taken over Discord.'}</div>`;return;}
+  const sorted=[...list].sort((a,b)=>tsMillis(b.createdAt)-tsMillis(a.createdAt));
   const badges={pending:['st-pending','⏳ PENDING'],confirmed:['st-confirmed','✅ CONFIRMED'],delivered:['st-delivered','📦 DELIVERED'],cancelled:['st-cancelled','❌ CANCELLED']};
   el.innerHTML=sorted.map(t=>{
-    const [bc,bt]=badges[t.status]||badges.pending;
+    const st=t.status||'pending';
+    const [bc,bt]=badges[st]||badges.pending;
     const items=(t.items||[]).map(i=>`${esc(i.name)}×${esc(i.qty)}`).join(' · ');
-    return `<div class="txn-row s-${t.status}">
-    <div class="txn-info"><div class="txn-id-line">${esc(t.id)}&nbsp;<span class="st-badge ${bc}">${bt}</span></div><div class="txn-main-line"><span class="txn-ign">${esc(t.ign||'—')}</span>${t.discord?`<span class="txn-discord">@${esc(t.discord)}</span>`:''}</div><div class="txn-sub-line"><span>${esc(t.delivery||'')}</span>${t.ts?`<span>${esc(t.ts)}</span>`:''} ${items?`<span>${items}</span>`:''}</div></div>
+    const exp=t.source==='web'?priceCheck(t):undefined;
+    const warn=exp===null?`<span style="color:var(--gold)">⚠ item no longer in catalogue</span>`:(exp!==undefined&&exp!==t.total)?`<span style="color:var(--gold)">⚠ total ◆${esc(t.total)} but current prices give ◆${esc(exp)}</span>`:'';
+    const extra=[t.server,t.location].filter(Boolean).map(esc).join(' · ');
+    const id=ja(t.id);
+    return `<div class="txn-row s-${st}">
+    <div class="txn-info"><div class="txn-id-line">${esc(t.id)}&nbsp;<span class="st-badge ${bc}">${bt}</span>${t.source==='manual'?'&nbsp;<span style="font-size:0.5rem;color:var(--txt4)">MANUAL</span>':''}</div><div class="txn-main-line"><span class="txn-ign">${esc(t.ign||'—')}</span>${t.discord?`<span class="txn-discord">@${esc(t.discord)}</span>`:''}</div><div class="txn-sub-line"><span>${esc(t.delivery||'')}</span>${t.createdAt?`<span>${esc(fmtTime(t.createdAt))}</span>`:t.ts?`<span>${esc(t.ts)}</span>`:''} ${items?`<span>${items}</span>`:''}</div>${extra?`<div class="txn-sub-line"><span>📍 ${extra}</span></div>`:''}${t.notes?`<div class="txn-sub-line"><span>📝 ${esc(t.notes)}</span></div>`:''}${warn?`<div class="txn-sub-line">${warn}</div>`:''}</div>
     <div class="txn-total-wrap"><span class="txn-total-val">◆ ${esc(t.total||0)}</span><span class="txn-total-lbl">TOTAL</span></div>
-    <div class="txn-btns">${t.status==='pending'?`<button class="s-btn s-btn-confirm" onclick="setStatus(${ja(t.id)},'confirmed')">✅ CONFIRM</button>`:''}${t.status==='confirmed'?`<button class="s-btn s-btn-deliver" onclick="setStatus(${ja(t.id)},'delivered')">📦 DELIVERED</button>`:''}${t.status!=='cancelled'&&t.status!=='delivered'?`<button class="s-btn s-btn-cancel" onclick="setStatus(${ja(t.id)},'cancelled')">❌ CANCEL</button>`:''}${t.status!=='pending'?`<button class="s-btn s-btn-revert" onclick="setStatus(${ja(t.id)},'pending')">↩ REVERT</button>`:''}<button class="s-btn s-btn-sm" onclick="editTxn(${ja(t.id)})">✏️ EDIT</button><button class="s-btn s-btn-sm" onclick="delTxn(${ja(t.id)})">🗑 DELETE</button></div>
+    <div class="txn-btns">${st==='pending'?`<button class="s-btn s-btn-confirm" onclick="setStatus(${id},'confirmed')">✅ CONFIRM</button>`:''}${st==='confirmed'?`<button class="s-btn s-btn-deliver" onclick="setStatus(${id},'delivered')">📦 DELIVERED</button>`:''}${st!=='cancelled'&&st!=='delivered'?`<button class="s-btn s-btn-cancel" onclick="setStatus(${id},'cancelled')">❌ CANCEL</button>`:''}${st!=='pending'?`<button class="s-btn s-btn-revert" onclick="setStatus(${id},'pending')">↩ REVERT</button>`:''}<button class="s-btn s-btn-sm" onclick="editTxn(${id})">✏️ EDIT</button><button class="s-btn s-btn-sm" onclick="delTxn(${id})">🗑 DELETE</button></div>
     </div>`;
   }).join('');
 }
 
-/* STOCK HELPERS */
-function findProdByName(name){const n=name.trim().toLowerCase();return products.find(p=>p.name.toLowerCase()===n||p.id===n.replace(/\s+/g,'_'));}
-function applyStockOp(items,op){let changed=false;(items||[]).forEach(item=>{const p=findProdByName(item.name);if(p){const qty=item.qty||1;if(op===-1){p.stock=Math.max(0,p.stock-qty);p.sold=(p.sold||0)+qty;}else{p.stock=p.stock+qty;p.sold=Math.max(0,(p.sold||0)-qty);}changed=true;}});return changed;}
-
-/* TRANSACTION STATUS */
+/* ── ORDER STATUS (stock moves in the same transaction) ── */
 async function setStatus(id,ns){
   const t=transactions.find(x=>x.id===id);if(!t)return;
-  const os=t.status;
-  let stockChanged=false;
-  // Stock is taken when an order becomes confirmed/delivered and given back if it is cancelled or reverted.
-  const held=s=>s==='confirmed'||s==='delivered';
-  const stockDir=!held(os)&&held(ns)?-1:held(os)&&!held(ns)?+1:0;
-  if(stockDir)stockChanged=applyStockOp(t.items,stockDir);
-  t.status=ns;t.statusUpdatedTs=new Date().toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur'});
-  const ok=await saveTxns(`[PaizShop] ${id} → ${ns}`);
-  if(!ok){t.status=os;if(stockChanged){applyStockOp(t.items,-stockDir);}renderTxns();return;}
-  if(stockChanged){await saveProd(`[PaizShop] Stock/sales update from order ${id} (${ns})`);renderTable();}
-  const note=stockChanged?'\n📦 Stock updated automatically':'';
-  addLog(`${id}: ${os} → ${ns}${stockChanged?' + stock updated':''}`);
-  dLog('STATUS UPDATE',`**${id}** (${t.ign})\n${os} → **${ns}**\n◆ ${t.total}${note}`,ns==='delivered'?0xDC2626:ns==='confirmed'?0x60a5fa:ns==='cancelled'?0xf87171:0x6b7280);
-  toast(`${id} → ${ns}!${stockChanged?' Stock updated.':''}`,'ok');
-  renderTxns();updateStats();
+  let note;
+  if(ns==='cancelled'){note=prompt('Reason shown to the customer (optional):','');if(note===null)return;}
+  showSaving('UPDATING...');
+  try{
+    const r=await fb.setOrderStatus(id,ns,note);
+    addLog(`${id}: ${r.prev} → ${ns}${r.stockChanged?' + stock updated':''}`);
+    dLog('STATUS UPDATE',`**${id}** (${t.ign})\n${r.prev} → **${ns}**\n◆ ${t.total}${r.stockChanged?'\n📦 Stock updated automatically':''}${note?'\n📝 '+note:''}`,ns==='delivered'?0xDC2626:ns==='confirmed'?0x60a5fa:ns==='cancelled'?0xf87171:0x6b7280);
+    toast(`${id} → ${ns}!${r.stockChanged?' Stock updated.':''}`,'ok');
+  }catch(e){toast(errText(e),'err');}
+  hideSaving();
 }
 
-/* ADD/EDIT TXN */
+/* ── ADD / EDIT ORDER (manual) ────────────────────── */
 function openAddTxn(){openTxnModal();}
-function editTxn(id){const t=transactions.find(x=>x.id===id);if(!t)return;editingTxnId=id;document.getElementById('paste-section').style.display='none';document.getElementById('txn-modal-title').textContent='Edit Order';document.getElementById('tm-id').value=t.id;document.getElementById('tm-id').disabled=true;document.getElementById('tm-ign').value=t.ign||'';document.getElementById('tm-discord').value=t.discord||'';document.getElementById('tm-server').value=t.server||'Skyxion: Altaer';document.getElementById('tm-location').value=t.location||'';document.getElementById('tm-total').value=t.total||0;document.getElementById('tm-ts').value=t.ts||'';document.getElementById('tm-notes').value=t.notes||'';document.getElementById('tm-status').value=t.status||'pending';document.getElementById('tm-delivery').value=t.delivery||'Delivery';document.getElementById('ib-rows').innerHTML='';(t.items||[]).forEach(i=>addItemRow(i.name,i.qty,i.price));if(!(t.items||[]).length)addItemRow();document.getElementById('txn-modal').classList.add('open');}
+function editTxn(id){const t=transactions.find(x=>x.id===id);if(!t)return;editingTxnId=id;document.getElementById('paste-section').style.display='none';document.getElementById('txn-modal-title').textContent='Edit Order';document.getElementById('tm-id').value=t.id;document.getElementById('tm-id').disabled=true;document.getElementById('tm-ign').value=t.ign||'';document.getElementById('tm-discord').value=t.discord||'';document.getElementById('tm-server').value=t.server||'Skyxion: Altaer';document.getElementById('tm-location').value=t.location||'';document.getElementById('tm-total').value=t.total||0;document.getElementById('tm-ts').value=t.ts||fmtTime(t.createdAt);document.getElementById('tm-notes').value=t.notes||'';document.getElementById('tm-status').value=t.status||'pending';document.getElementById('tm-status').disabled=true;document.getElementById('tm-delivery').value=t.delivery||'Delivery';document.getElementById('ib-rows').innerHTML='';(t.items||[]).forEach(i=>addItemRow(i.name,i.qty,i.price));if(!(t.items||[]).length)addItemRow();document.getElementById('txn-modal').classList.add('open');}
 function parseDiscordMsg(){
   const raw=document.getElementById('paste-input').value.trim();
   const status=document.getElementById('parse-status');
@@ -793,51 +793,101 @@ function parseDiscordMsg(){
   if(filled>=3){status.textContent='✅ Auto-filled '+filled+' fields!';status.style.color='var(--accent)';document.getElementById('paste-input').style.borderColor='rgba(220,38,38,0.4)';}
   else{status.textContent='⚠ Only found '+filled+' fields — check format';status.style.color='var(--gold)';}
 }
-function openTxnModal(){editingTxnId=null;document.getElementById('txn-modal-title').textContent='Add Order';document.getElementById('paste-input').value='';document.getElementById('parse-status').textContent='';document.getElementById('paste-input').style.borderColor='';['tm-id','tm-ign','tm-discord','tm-location','tm-total','tm-ts','tm-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('tm-status').value='pending';document.getElementById('tm-delivery').value='Pickup';document.getElementById('tm-server').value='Skyxion: Altaer';document.getElementById('ib-rows').innerHTML='';document.getElementById('paste-section').style.display='block';document.getElementById('txn-modal').classList.add('open');}
+function openTxnModal(){editingTxnId=null;document.getElementById('txn-modal-title').textContent='Add Order';document.getElementById('paste-input').value='';document.getElementById('parse-status').textContent='';document.getElementById('paste-input').style.borderColor='';['tm-id','tm-ign','tm-discord','tm-location','tm-total','tm-ts','tm-notes'].forEach(id=>document.getElementById(id).value='');document.getElementById('tm-id').disabled=false;document.getElementById('tm-status').disabled=false;document.getElementById('tm-status').value='pending';document.getElementById('tm-delivery').value='Pickup';document.getElementById('tm-server').value='Skyxion: Altaer';document.getElementById('ib-rows').innerHTML='';document.getElementById('paste-section').style.display='block';document.getElementById('txn-modal').classList.add('open');}
 function closeTxnModal(){document.getElementById('txn-modal').classList.remove('open');editingTxnId=null;}
-function addItemRow(name='',qty='',price=''){const id='ir'+(++rowCount);const d=document.createElement('div');d.className='ib-row';d.id=id;d.innerHTML=`<input type="text" class="ib-inp" placeholder="Item name" value="${esc(name)}"><input type="number" class="ib-inp" placeholder="Qty" value="${esc(qty)}" min="1"><input type="number" class="ib-inp" placeholder="◆ Price" value="${esc(price)}" min="0"><button class="ib-del" onclick="document.getElementById('${id}').remove()">✕</button>`;document.getElementById('ib-rows').appendChild(d);}
+function addItemRow(name='',qty='',price=''){const id='ir'+(++rowCount);const d=document.createElement('div');d.className='ib-row';d.id=id;d.innerHTML=`<input type="text" class="ib-inp" placeholder="Item name" list="prod-names" value="${esc(name)}"><input type="number" class="ib-inp" placeholder="Qty" value="${esc(qty)}" min="1"><input type="number" class="ib-inp" placeholder="◆ Price" value="${esc(price)}" min="0"><button class="ib-del" onclick="document.getElementById('${id}').remove()">✕</button>`;document.getElementById('ib-rows').appendChild(d);refreshNameList();}
+function refreshNameList(){let dl=document.getElementById('prod-names');if(!dl){dl=document.createElement('datalist');dl.id='prod-names';document.body.appendChild(dl);}dl.innerHTML=products.map(p=>`<option value="${esc(p.name)}">`).join('');}
+function findProdByName(name){const n=name.trim().toLowerCase();return products.find(p=>p.name.toLowerCase()===n||p.id===n.replace(/\s+/g,'_'));}
 async function saveTxn(){
-  const id=document.getElementById('tm-id').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');const ign=document.getElementById('tm-ign').value.trim();
-  if(!id||!ign){toast('Order ID and IGN required','err');return;}
-  const items=[...document.getElementById('ib-rows').querySelectorAll('.ib-row')].map(r=>{const ins=r.querySelectorAll('input');const name=ins[0].value.trim();const qty=parseInt(ins[1].value)||1;const price=parseInt(ins[2].value)||0;return name?{name,qty,price}:null;}).filter(Boolean);
-  const obj={id,ign,discord:document.getElementById('tm-discord').value.trim(),status:document.getElementById('tm-status').value,delivery:document.getElementById('tm-delivery').value,server:document.getElementById('tm-server').value.trim()||'Skyxion: Altaer',location:document.getElementById('tm-location').value.trim(),total:parseInt(document.getElementById('tm-total').value)||0,ts:document.getElementById('tm-ts').value.trim(),notes:document.getElementById('tm-notes').value.trim(),items};
+  let id=document.getElementById('tm-id').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  const ign=document.getElementById('tm-ign').value.trim();
+  if(!ign){toast('IGN required','err');return;}
+  if(!editingTxnId&&!id)id=(await import('../assets/js/shop-firebase.js')).newOrderId();
+  if(!/^ORD-[A-Z0-9]{4,12}$/.test(id)){toast('Order ID must look like ORD-XXXXXX','err');return;}
+  const items=[...document.getElementById('ib-rows').querySelectorAll('.ib-row')].map(r=>{const ins=r.querySelectorAll('input');const name=ins[0].value.trim();const qty=parseInt(ins[1].value)||1;const price=parseInt(ins[2].value)||0;if(!name)return null;const p=findProdByName(name);return{id:p?p.id:'',name:p?p.name:name,qty,price};}).filter(Boolean);
+  const missing=items.filter(i=>!i.id).map(i=>i.name);
+  const total=parseInt(document.getElementById('tm-total').value)||items.reduce((s,i)=>s+i.price*i.qty,0);
+  const obj={ign,discord:document.getElementById('tm-discord').value.trim(),delivery:document.getElementById('tm-delivery').value,server:document.getElementById('tm-server').value.trim()||'Skyxion: Altaer',location:document.getElementById('tm-location').value.trim(),total,ts:document.getElementById('tm-ts').value.trim(),notes:document.getElementById('tm-notes').value.trim(),items};
+  const isNew=!editingTxnId;
+  if(isNew){if(transactions.find(t=>t.id===id)){toast('Order ID exists!','err');return;}obj.status='pending';}
   const btn=document.getElementById('txn-save');const spin=document.getElementById('txn-spin');btn.disabled=true;spin.style.display='block';
-  if(editingTxnId){const idx=transactions.findIndex(t=>t.id===editingTxnId);if(idx===-1){toast('Not found','err');btn.disabled=false;spin.style.display='none';return;}transactions[idx]={...transactions[idx],...obj};const ok=await saveTxns(`[PaizShop] Edit order: ${id}`);if(ok){addLog(`Edited: ${id}`);toast('Order updated!','ok');closeTxnModal();renderTxns();updateStats();}}
-  else{if(transactions.find(t=>t.id===id)){toast('Order ID exists!','err');btn.disabled=false;spin.style.display='none';return;}transactions.push({...obj,createdAt:new Date().toISOString()});const ok=await saveTxns(`[PaizShop] Add order: ${id}`);if(ok){addLog(`Added order: ${id} (${ign})`);dLog('ORDER ADDED',`**${id}** — ${ign}\n◆ ${obj.total} Diamond(s)`,0x60a5fa);toast('Order added!','ok');closeTxnModal();renderTxns();updateStats();}}
+  try{
+    await fb.saveOrderByAdmin(id,obj,isNew);
+    const wanted=isNew?document.getElementById('tm-status').value:null;
+    if(wanted&&wanted!=='pending')await fb.setOrderStatus(id,wanted); // moves stock if needed
+    addLog(`${isNew?'Added':'Edited'} order: ${id} (${ign})`);
+    if(isNew)dLog('ORDER ADDED',`**${id}** — ${ign}\n◆ ${total} Diamond(s)`,0x60a5fa);
+    toast(isNew?'Order added!':'Order updated!','ok');
+    if(missing.length)toast('Not in catalogue, stock not tracked: '+missing.join(', '),'info');
+    closeTxnModal();
+  }catch(e){toast(errText(e),'err');}
   btn.disabled=false;spin.style.display='none';
 }
-async function delTxn(id){if(!confirm(`Delete order ${id}?`))return;transactions=transactions.filter(t=>t.id!==id);const ok=await saveTxns(`[PaizShop] Delete order: ${id}`);if(ok){addLog(`Deleted: ${id}`);toast('Deleted','info');renderTxns();updateStats();}else{loadTransactions();}}
+async function delTxn(id){
+  const t=transactions.find(x=>x.id===id);if(!t)return;
+  const held=t.status==='confirmed'||t.status==='delivered';
+  if(!confirm(`Delete order ${id}?${held?'\n\nIt is '+t.status+', so its items will be put back in stock first.':''}`))return;
+  showSaving('DELETING...');
+  try{if(held)await fb.setOrderStatus(id,'cancelled');await fb.deleteOrder(id);addLog(`Deleted: ${id}`);toast('Deleted','info');}
+  catch(e){toast(errText(e),'err');}
+  hideSaving();
+}
 
-/* PRODUCT CRUD */
+/* ── PRODUCTS: ADD / EDIT / STOCK / LIST / DELETE ─── */
 function openAddModal(){editingId=null;document.getElementById('pm-title').textContent='Add Product';['pm-id','pm-name','pm-price','pm-category','pm-image','pm-desc'].forEach(id=>document.getElementById(id).value='');document.getElementById('pm-unit').value='Diamond';document.getElementById('pm-stock').value='0';document.getElementById('pm-listed').checked=true;document.getElementById('pm-id').disabled=false;document.getElementById('product-modal').classList.add('open');}
 function openEditModal(id){const p=products.find(x=>x.id===id);if(!p)return;editingId=id;document.getElementById('pm-title').textContent='Edit Product';document.getElementById('pm-id').value=p.id;document.getElementById('pm-name').value=p.name;document.getElementById('pm-price').value=p.price;document.getElementById('pm-unit').value=p.unit||'Diamond';document.getElementById('pm-stock').value=p.stock;document.getElementById('pm-category').value=p.category||'';document.getElementById('pm-image').value=p.image||'';document.getElementById('pm-desc').value=p.description||'';document.getElementById('pm-listed').checked=p.listed;document.getElementById('pm-id').disabled=true;document.getElementById('product-modal').classList.add('open');}
 function closePM(){document.getElementById('product-modal').classList.remove('open');editingId=null;}
 async function saveProduct(){
-  const id=document.getElementById('pm-id').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');const name=document.getElementById('pm-name').value.trim();const price=parseInt(document.getElementById('pm-price').value)||0;const unit=document.getElementById('pm-unit').value.trim()||'Diamond';const stock=parseInt(document.getElementById('pm-stock').value)||0;const cat=document.getElementById('pm-category').value.trim();const image=document.getElementById('pm-image').value.trim();const desc=document.getElementById('pm-desc').value.trim();const listed=document.getElementById('pm-listed').checked;
+  const id=editingId||document.getElementById('pm-id').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  const name=document.getElementById('pm-name').value.trim();
   if(!id||!name){toast('ID and Name required','err');return;}
+  if(!editingId&&products.find(p=>p.id===id)){toast('ID exists!','err');return;}
+  const prev=products.find(p=>p.id===id)||{};
+  const data={...prev,name,price:parseInt(document.getElementById('pm-price').value)||0,unit:document.getElementById('pm-unit').value.trim()||'Diamond',stock:parseInt(document.getElementById('pm-stock').value)||0,category:document.getElementById('pm-category').value.trim(),image:document.getElementById('pm-image').value.trim(),description:document.getElementById('pm-desc').value.trim(),listed:document.getElementById('pm-listed').checked};
+  delete data.id;delete data.updatedAt;
   const btn=document.getElementById('pm-save');const spin=document.getElementById('pm-spin');btn.disabled=true;spin.style.display='block';
-  if(editingId){const idx=products.findIndex(p=>p.id===editingId);if(idx===-1){toast('Not found','err');btn.disabled=false;spin.style.display='none';return;}products[idx]={...products[idx],name,price,unit,stock,category:cat,image,description:desc,listed};const ok=await saveProd(`[PaizShop] Edit: ${name}`);if(ok){addLog(`Edited: ${name}`);dLog('EDITED',`**${name}**`,0x60a5fa);toast('Updated!','ok');closePM();renderTable();updateStats();}}
-  else{if(products.find(p=>p.id===id)){toast('ID exists!','err');btn.disabled=false;spin.style.display='none';return;}products.push({id,name,price,unit,stock,category:cat,image,description:desc,listed});const ok=await saveProd(`[PaizShop] Add: ${name}`);if(ok){addLog(`Added: ${name}`);dLog('ADDED',`**${name}**`,0xDC2626);toast('Added!','ok');closePM();renderTable();updateStats();}}
+  try{await fb.saveProduct(id,data);addLog(`${editingId?'Edited':'Added'}: ${name}`);dLog(editingId?'EDITED':'ADDED',`**${name}** ◆${data.price} · stock ${data.stock}`,editingId?0x60a5fa:0xDC2626);toast(editingId?'Updated!':'Added!','ok');closePM();}
+  catch(e){toast(errText(e),'err');}
   btn.disabled=false;spin.style.display='none';
 }
 function openSM(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('sm-id').value=id;document.getElementById('sm-name').textContent=p.name.toUpperCase();const c=document.getElementById('sm-cur');c.textContent=p.stock;c.className='sc-val'+(p.stock<=0?' zero':'');document.getElementById('sm-val').value=p.stock;document.getElementById('stock-modal').classList.add('open');}
 function closeSM(){document.getElementById('stock-modal').classList.remove('open');}
-async function saveStock(){const id=document.getElementById('sm-id').value;const v=parseInt(document.getElementById('sm-val').value);if(isNaN(v)||v<0){toast('Invalid stock','err');return;}const p=products.find(x=>x.id===id);if(!p)return;const old=p.stock;p.stock=v;const ok=await saveProd(`[PaizShop] Stock: ${p.name}→${v}`);if(ok){addLog(`Stock: ${p.name} ${old}→${v}`);dLog('STOCK',`**${p.name}** ${old}→**${v}**`,0xfbbf24);toast('Stock updated!','ok');closeSM();renderTable();updateStats();}else{p.stock=old;}}
-async function toggleListed(id){const p=products.find(x=>x.id===id);if(!p)return;const was=p.listed;p.listed=!was;const ok=await saveProd(`[PaizShop] ${p.listed?'Listed':'Unlisted'}: ${p.name}`);if(ok){addLog(`${p.listed?'Listed':'Unlisted'}: ${p.name}`);dLog(p.listed?'LISTED':'UNLISTED',`**${p.name}**`,p.listed?0xDC2626:0x6b7280);toast(`${p.name} ${p.listed?'listed':'unlisted'}!`,'ok');renderTable();updateStats();}else{p.listed=was;}}
-let _delId=null;
-function confirmDel(id){const p=products.find(x=>x.id===id);if(!p)return;_delId=id;document.getElementById('cm-title').textContent=`Delete "${p.name}"?`;document.getElementById('cm-msg').textContent='Permanently removes from products.json on GitHub.';document.getElementById('cm-btn').onclick=execDel;document.getElementById('confirm-modal').classList.add('open');}
+async function saveStock(){const id=document.getElementById('sm-id').value;const v=parseInt(document.getElementById('sm-val').value);if(isNaN(v)||v<0){toast('Invalid stock','err');return;}const p=products.find(x=>x.id===id);if(!p)return;const old=p.stock;try{await fb.updateProduct(id,{stock:v});addLog(`Stock: ${p.name} ${old}→${v}`);dLog('STOCK',`**${p.name}** ${old}→**${v}**`,0xfbbf24);toast('Stock updated!','ok');closeSM();}catch(e){toast(errText(e),'err');}}
+async function toggleListed(id){const p=products.find(x=>x.id===id);if(!p)return;const now=!p.listed;try{await fb.updateProduct(id,{listed:now});addLog(`${now?'Listed':'Unlisted'}: ${p.name}`);dLog(now?'LISTED':'UNLISTED',`**${p.name}**`,now?0xDC2626:0x6b7280);toast(`${p.name} ${now?'listed':'unlisted'}!`,'ok');}catch(e){toast(errText(e),'err');}}
+function confirmDel(id){const p=products.find(x=>x.id===id);if(!p)return;_delId=id;document.getElementById('cm-title').textContent=`Delete "${p.name}"?`;document.getElementById('cm-msg').textContent='Permanently removes it from the shop database. Old orders keep their item names.';document.getElementById('cm-btn').onclick=execDel;document.getElementById('confirm-modal').classList.add('open');}
 function closeConfirm(){document.getElementById('confirm-modal').classList.remove('open');_delId=null;}
-async function execDel(){const id=_delId;const p=products.find(x=>x.id===id);if(!p){closeConfirm();return;}closeConfirm();products=products.filter(x=>x.id!==id);const ok=await saveProd(`[PaizShop] Delete: ${p.name}`);if(ok){addLog(`Deleted: ${p.name}`);dLog('DELETED',`**${p.name}**`,0xf87171);toast('Deleted!','info');renderTable();updateStats();}else{products.push(p);renderTable();}}
+async function execDel(){const id=_delId;const p=products.find(x=>x.id===id);closeConfirm();if(!p)return;try{await fb.deleteProduct(id);addLog(`Deleted: ${p.name}`);dLog('DELETED',`**${p.name}**`,0xf87171);toast('Deleted!','info');}catch(e){toast(errText(e),'err');}}
 
-/* BEST SELLERS */
-function renderBestSellers(){const el=document.getElementById('best-sellers-list');if(!el)return;const sorted=[...products].filter(p=>(p.sold||0)>0).sort((a,b)=>(b.sold||0)-(a.sold||0)).slice(0,5);if(!sorted.length){el.innerHTML='<div class="log-empty">No sales yet.</div>';return;}el.innerHTML=sorted.map((p,i)=>{const medal=i===0?'👑':i===1?'🥈':i===2?'🥉':`#${i+1}`;const pct=sorted[0].sold>0?Math.round(((p.sold||0)/sorted[0].sold)*100):0;return `<div style="background:var(--bg3);border:1px solid var(--border2);padding:8px 10px;margin-bottom:2px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:0.8rem;width:18px">${medal}</span><span style="font-size:0.82rem;color:var(--txt2)">${esc(p.name)}</span></div><span style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--accent)">${p.sold} sold</span></div><div style="height:3px;background:var(--bg4)"><div style="height:3px;background:${i===0?'var(--gold)':'var(--accent)'};width:${pct}%;transition:width 0.4s"></div></div></div>`;}).join('');}
+/* ── IMPORT / EXPORT ──────────────────────────────── */
+async function importProductsJson(){
+  if(!confirm('Copy every product from paizshop/data/products.json into Firebase?\nProducts that already exist in Firebase are left alone.'))return;
+  showSaving('IMPORTING...');
+  try{const r=await fetch(PRODUCTS_JSON+'?t='+Date.now());if(!r.ok)throw new Error('Could not download products.json ('+r.status+')');const n=await fb.importProducts(await r.json());addLog(`Imported ${n} products from products.json`);toast(n?`Imported ${n} products`:'Nothing new to import','ok');}
+  catch(e){toast(errText(e),'err');}
+  hideSaving();
+}
+/* Download the live catalogue as products.json, to commit as the offline backup. */
+function exportProductsJson(){
+  const out=[...products].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{const o={id:p.id};['name','price','unit','stock','image','category','listed','description','sold'].forEach(k=>{if(p[k]!==undefined)o[k]=p[k];});return o;});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)+'\n'],{type:'application/json'}));a.download='products.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
 
-/* SAVING / TOAST */
+/* ── OVERLAYS / TOAST ─────────────────────────────── */
 function showSaving(m){document.getElementById('saving-txt').textContent=m||'SAVING...';document.getElementById('saving-overlay').classList.add('show');}
 function hideSaving(){document.getElementById('saving-overlay').classList.remove('show');}
 function toast(msg,type='ok'){const wrap=document.getElementById('toast-wrap');const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=msg;wrap.appendChild(el);setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity 0.4s';setTimeout(()=>el.remove(),400);},3500);}
 
-(async()=>{const t=localStorage.getItem(LS.TOKEN);if(localStorage.getItem(LS.SESSION)&&t&&await verifyToken(t))enterApp();else localStorage.removeItem(LS.SESSION);})();
+/* ── BOOT ─────────────────────────────────────────── */
+(async()=>{
+  try{fb=await import('../assets/js/shop-firebase.js');}
+  catch(e){showLogin();showLoginErr('Could not load Firebase. Check your connection.');return;}
+  fb.onAuthStateChanged(fb.auth,async user=>{
+    if(!user){admin=null;showLogin();return;}
+    try{admin=await fb.getShopAdmin(user);}catch(e){admin=null;}
+    if(!admin){showLogin();showLoginErr('This account is not a Paiz Shop admin.');fb.signOut(fb.auth);return;}
+    enterApp();
+  });
+})();
 </script>
 </body>
 </html>

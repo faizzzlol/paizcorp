@@ -2,6 +2,22 @@
 
 ## 2026-12
 
+### PaizShop on Firebase
+- Products and orders moved to the gov Firebase project. Orders save
+  automatically; no more pasting Discord messages into the admin panel.
+- Stock updates live on the shop page. Confirming an order takes stock in a
+  transaction and refuses if there isn't enough; cancel/revert puts it back.
+- Customer data is private now: only shop admins can read orders. Customers
+  check status by Order ID, and can track an order from another device.
+- Admin sign-in uses gov admin accounts (role super-admin or paizshop-admin)
+  instead of a GitHub token. Cancel reasons are shown to the customer, and
+  orders whose total doesn't match current prices get a warning.
+- Setup steps and Firestore rules: `docs/paizshop-firebase.md`,
+  `docs/paizshop-firestore.rules`.
+- Fixes: shop/admin text is escaped before display, pending → delivered now
+  takes stock, one default server (Skyxion: Altaer), stale offline prices
+  removed, Worker rejects over-stock orders.
+
 ### pAIz v6.0
 - pAIz now knows FN Squad: what it is, the four leaders, website history,
   official links and socials, house rules, strikes and appeals, age and safety,

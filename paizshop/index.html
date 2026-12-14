@@ -404,12 +404,12 @@
       </div>
       <div class="fg">
         <label class="flabel">Minecraft IGN <span class="req">*</span></label>
-        <input type="text" class="finput" id="f-ign" placeholder="YourUsername">
+        <input type="text" class="finput" id="f-ign" maxlength="32" placeholder="YourUsername">
         <div class="fhint">Your exact in-game name (case-sensitive)</div>
       </div>
       <div class="fg">
         <label class="flabel">Discord Username <span class="req">*</span></label>
-        <input type="text" class="finput" id="f-discord" placeholder="username or user#0000">
+        <input type="text" class="finput" id="f-discord" maxlength="40" placeholder="username or user#0000">
         <div class="fhint">We'll contact you here to arrange payment</div>
       </div>
       <div class="frow">
@@ -423,16 +423,16 @@
         </div>
         <div class="fg">
           <label class="flabel">Server / World</label>
-          <input type="text" class="finput" id="f-server" placeholder="Skyxion: Altaer">
+          <input type="text" class="finput" id="f-server" maxlength="60" placeholder="Skyxion: Altaer">
         </div>
       </div>
       <div class="fg">
         <label class="flabel">Delivery Location</label>
-        <input type="text" class="finput" id="f-location" placeholder="Coords or area (delivery only)">
+        <input type="text" class="finput" id="f-location" maxlength="120" placeholder="Coords or area (delivery only)">
       </div>
       <div class="fg">
         <label class="flabel">Notes</label>
-        <textarea class="ftextarea" id="f-notes" placeholder="Special requests, preferred time, etc."></textarea>
+        <textarea class="ftextarea" id="f-notes" maxlength="500" placeholder="Special requests, preferred time, etc."></textarea>
       </div>
     </div>
     <div class="modal-ft">
@@ -451,7 +451,7 @@
       <span class="success-icon">✅</span>
       <h3 class="serif">Order Placed!</h3>
       <div class="order-id-chip" id="success-id">ORDER #——</div>
-      <p>Your order has been sent to our Discord. A staff member will contact you to arrange payment and delivery.</p>
+      <p>Your order has been received. Save your Order ID — you can follow its status on the <a href="/paizcorp/paizshop/order-history" style="color:inherit;text-decoration:underline">Order History</a> page. A staff member will contact you on Discord to arrange payment and delivery.</p>
       <button class="btn btn-primary" style="width:100%" onclick="closeSuccess()">Done</button>
     </div>
   </div>
@@ -513,12 +513,19 @@
 <script>
 /* ─── CONFIG ──────────────────────────────────────── */
 const CFG = {
-  // Orders go through the paiz-orders Cloudflare Worker (see workers/paiz-orders/README.md).
-  // The Discord webhook is stored there as a secret and never appears in this page.
+  // Optional Discord ping for new orders, through the paiz-orders Cloudflare Worker
+  // (see workers/paiz-orders/README.md). Orders are saved in Firebase either way;
+  // leave the placeholder until the Worker is deployed.
   ORDER_ENDPOINT: 'https://paiz-orders.YOUR-SUBDOMAIN.workers.dev',
+  // Backup catalogue, used only if Firebase can't be reached.
   PRODUCTS_URL:  'https://raw.githubusercontent.com/faizzzlol/paizcorp/main/paizshop/data/products.json',
-  CACHE_TTL:     30000
 };
+const notifyConfigured = () => !/YOUR-SUBDOMAIN/.test(CFG.ORDER_ENDPOINT);
+
+/* Firebase (shared with gov). Loaded lazily so a blocked CDN can't break the page. */
+let fbPromise = null;
+const firebase = () => (fbPromise ||= import('./assets/js/shop-firebase.js'));
+let liveMode = false;   // true once products come from Firebase
 
 /* Escape text before putting it into HTML; ja() makes a safe JS string for onclick attributes. */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -531,47 +538,77 @@ let cart        = JSON.parse(localStorage.getItem('ps_cart') || '[]');
 let activeCat   = 'All';
 let activeAvail = 'all';
 let activeSort  = 'default';
+let shopReady   = false;
 
 /* ─── LOAD ────────────────────────────────────────── */
-async function loadProducts() {
-  const cached   = localStorage.getItem('ps_products');
-  const cacheAge = Date.now() - parseInt(localStorage.getItem('ps_cache_t') || '0');
-  if (cached && cacheAge < CFG.CACHE_TTL) {
-    products = JSON.parse(cached);
-    return initShop();
-  }
-  try {
-    const r = await fetch(CFG.PRODUCTS_URL + '?t=' + Date.now());
-    if (!r.ok) throw new Error();
-    products = await r.json();
-    const prevRaw = localStorage.getItem('ps_products');
-    if (prevRaw) {
-      const prev    = JSON.parse(prevRaw);
+/* Remember price changes so cards can show "▼ cheaper" / "▲ pricier" for 3 days. */
+function trackPriceChanges(list) {
+  const prevRaw = localStorage.getItem('ps_products');
+  if (prevRaw) {
+    try {
       const prevMap = {};
-      prev.forEach(p => { prevMap[p.id] = { price: p.price }; });
-      const existing = JSON.parse(localStorage.getItem('ps_price_history') || '{}');
+      JSON.parse(prevRaw).forEach(p => { prevMap[p.id] = p.price; });
+      const hist = JSON.parse(localStorage.getItem('ps_price_history') || '{}');
       let changed = false;
-      products.forEach(p => {
-        const old = prevMap[p.id];
-        if (old && old.price !== p.price) {
-          existing[p.id] = { oldPrice: old.price, newPrice: p.price, ts: Date.now() };
+      list.forEach(p => {
+        if (p.id in prevMap && prevMap[p.id] !== p.price) {
+          hist[p.id] = { oldPrice: prevMap[p.id], newPrice: p.price, ts: Date.now() };
           changed = true;
         }
       });
-      if (changed) localStorage.setItem('ps_price_history', JSON.stringify(existing));
-    }
-    localStorage.setItem('ps_products', JSON.stringify(products));
-    localStorage.setItem('ps_cache_t', Date.now().toString());
-  } catch {
-    products = JSON.parse(cached || '[]');
-    if (!products.length) products = getDefaults();
-    toast('Could not refresh stock — showing cached data', 'err');
+      if (changed) localStorage.setItem('ps_price_history', JSON.stringify(hist));
+    } catch {}
   }
-  initShop();
+  localStorage.setItem('ps_products', JSON.stringify(list));
 }
 
-// No offline price list: a stale copy would show wrong prices. If the catalogue
-// can't load and nothing is cached, the shop shows its empty state instead.
+function applyProducts(list) {
+  trackPriceChanges(list);
+  products = list;
+  // Keep cart prices and quantities in line with the live catalogue.
+  cart = cart.filter(i => {
+    const p = products.find(x => x.id === i.id && x.listed !== false);
+    if (!p) return false;
+    i.price = p.price; i.name = p.name; i.image = p.image;
+    i.qty = Math.min(i.qty, Math.max(p.stock, 0));
+    return i.qty > 0;
+  });
+  saveCart();
+  if (!shopReady) { shopReady = true; initShop(); }
+  else { buildCatFilters(); render(); updateCartUI(); updateStats(); }
+}
+
+async function loadFromJson() {
+  try {
+    const r = await fetch(CFG.PRODUCTS_URL + '?t=' + Date.now());
+    if (!r.ok) throw new Error();
+    applyProducts(await r.json());
+  } catch {
+    const cached = localStorage.getItem('ps_products');
+    applyProducts(cached ? JSON.parse(cached) : getDefaults());
+    toast('Could not refresh stock — showing cached data', 'err');
+  }
+}
+
+/* Live stock from Firebase; falls back to products.json if Firebase is unreachable
+   or the catalogue hasn't been imported yet. */
+async function loadProducts() {
+  try {
+    const fb = await firebase();
+    fb.watchProducts(list => {
+      if (!list.length && !liveMode) return loadFromJson();
+      liveMode = true;
+      applyProducts(list);
+    }, err => {
+      console.warn('Firebase catalogue unavailable, using products.json', err);
+      if (!liveMode) loadFromJson();
+    });
+  } catch (err) {
+    console.warn('Firebase SDK failed to load, using products.json', err);
+    loadFromJson();
+  }
+}
+
 function getDefaults() {
   return [];
 }
@@ -886,36 +923,64 @@ async function submitOrder() {
   const notes    = document.getElementById('f-notes').value.trim();
 
   if (!ign || !discord || !delivery) { toast('Fill in all required fields', 'err'); return; }
+  if (ign.length > 32 || discord.length > 40 || location.length > 120 || notes.length > 500) {
+    toast('One of the fields is too long', 'err'); return;
+  }
+
+  // Re-check every line against the latest catalogue before sending.
+  for (const i of cart) {
+    const p = products.find(x => x.id === i.id && x.listed !== false);
+    if (!p) { toast(`${i.name} is no longer available`, 'err'); return; }
+    if (i.qty > p.stock) { toast(p.stock > 0 ? `Only ${p.stock} ${p.name} left` : `${p.name} is sold out`, 'err'); return; }
+    i.price = p.price;
+  }
+  const items = cart.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price }));
+  const total = cartTotal();
 
   const btn  = document.getElementById('submit-btn');
   const spin = document.getElementById('submit-spin');
   btn.disabled = true; spin.classList.add('show');
 
-  const payload = {
-    shop: 'paizshop',
-    ign, discord, delivery, server, location, notes,
-    items: cart.map(i => ({ id: i.id, qty: i.qty }))
-  };
-
   try {
-    const r = await fetch(CFG.ORDER_ENDPOINT, {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const res = await r.json().catch(() => ({}));
-    if (!r.ok || !res.ok) throw new Error(res.error || 'Order failed');
-    const orderId = res.orderId, total = res.total, ts = res.ts;
+    let orderId;
+    const ts = new Date().toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur' });
+    if (liveMode) {
+      // Saved straight to Firebase; the shop sees it instantly in the admin panel.
+      const fb = await firebase();
+      orderId = await fb.placeOrder({ ign, discord, delivery, server, location, notes, items, total });
+      if (notifyConfigured()) {
+        // Discord ping is a bonus: the order is already saved, so ignore failures here.
+        fetch(CFG.ORDER_ENDPOINT, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ shop: 'paizshop', orderId, ign, discord, delivery, server, location, notes,
+                                 items: items.map(i => ({ id: i.id, qty: i.qty })) }),
+        }).catch(() => {});
+      }
+    } else if (notifyConfigured()) {
+      // Firebase unreachable: fall back to the Discord-only Worker.
+      const r = await fetch(CFG.ORDER_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shop: 'paizshop', ign, discord, delivery, server, location, notes,
+                               items: items.map(i => ({ id: i.id, qty: i.qty })) }),
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.ok) throw new Error(res.error || 'Order failed');
+      orderId = res.orderId;
+    } else {
+      throw new Error('The order system is offline right now');
+    }
 
     const hist = JSON.parse(localStorage.getItem('ps_orders') || '[]');
-    hist.unshift({ id:orderId, items:[...cart], total, ign, discord, delivery, server, location, notes, ts });
+    hist.unshift({ id: orderId, items, total, ign, discord, delivery, server, location, notes, ts });
     localStorage.setItem('ps_orders', JSON.stringify(hist.slice(0, 50)));
 
     cart = []; saveCart(); updateCartUI(); closeCheckout();
     document.getElementById('success-id').textContent = orderId;
     document.getElementById('success-modal').classList.add('open');
   } catch (e) {
-    toast((e && e.message && e.message !== 'Failed to fetch' ? e.message + '. ' : 'Failed to send order. ') + 'DM us on Discord if this keeps happening.', 'err');
+    const msg = e && e.code === 'permission-denied' ? 'Order was rejected — check your details'
+              : e && e.message && e.message !== 'Failed to fetch' ? e.message : 'Failed to send order';
+    toast(msg + '. DM us on Discord if this keeps happening.', 'err');
   } finally {
     btn.disabled = false; spin.classList.remove('show');
   }
@@ -946,7 +1011,7 @@ function toast(msg, type = 'ok') {
 /* ─── CLEAR DATA ──────────────────────────────────── */
 function clearData() {
   if (!confirm('Clear cart, order history, and cached product data?')) return;
-  ['ps_cart','ps_orders','ps_products','ps_cache_t'].forEach(k => localStorage.removeItem(k));
+  ['ps_cart','ps_orders','ps_products','ps_cache_t','ps_price_history'].forEach(k => localStorage.removeItem(k));
   cart = []; updateCartUI(); toast('Data cleared', 'info');
 }
 
