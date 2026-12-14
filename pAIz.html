@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <!-- FIX 6: removed contradictory maximum-scale=1.0 + user-scalable=yes -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- FIX 1: v5.2 → v5.3 -->
-<title>pAIz v5.3 · Paiz Corp</title>
+<title>pAIz v6.0 · Paiz Corp</title>
 <link rel="icon" type="image/svg+xml" href="/paizcorp/assets/img/paizcorp-favicon.svg">
-<meta name="description" content="pAIz v5.3 — The Legend of Legiona's omniscient AI. Full ecosystem knowledge, slash commands, image preview, context memory. EN & BM.">
-<meta property="og:title" content="pAIz v5.3 · Paiz® Corp">
-<meta property="og:description" content="The LoL's omniscient AI — government, ISC, NIS, FN SMP, history, gallery. Ask in EN or BM.">
+<meta name="description" content="pAIz v6.0 — the Paiz® Corp AI. Knows The Legend of Legiona and FN Squad, previews gallery photos, does maths and TL$ conversions. EN & BM.">
+<meta property="og:title" content="pAIz v6.0 · Paiz® Corp">
+<meta property="og:description" content="The Paiz® Corp AI — The LoL government, ISC, NIS, history and gallery, plus FN Squad, FreakyNews and FN SMP. Ask in EN or BM.">
 <meta property="og:url" content="https://faizzzlol.github.io/paizcorp/pAIz">
 <meta name="theme-color" content="#0d0c0a">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -264,8 +263,8 @@ kbd{
     <a href="/paizcorp/paizproductions/">PAIZ PRODUCTIONS</a>
     <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
     <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
-    <a href="/freakyniggas/">FREAKY NIGGAS</a>
-    <a href="/freakyniggas/minecraft/fnsmp">FN SMP</a>
+    <a href="https://fnsquadofficial.github.io/v2/">FN SQUAD</a>
+    <a href="https://fnsquadofficial.github.io/v2/fn-smp/">FN SMP</a>
   </div>
   <div class="sn-r"><div class="sn-dot"></div><span class="sn-st">OMNISCIENT</span></div>
 </div>
@@ -275,9 +274,8 @@ kbd{
     <div class="tn-logo"><img src="/paizcorp/assets/img/paizcorp-favicon.svg" alt="PaizCorp"></div>
     <span class="tn-name">pAIz</span>
   </a>
-  <!-- FIX 1: v5.2 → v5.3 -->
-  <div class="tn-badge">v5.3 OMNISCIENT</div>
-  <span class="tn-version">BUILD 2026.05.13</span>
+  <div class="tn-badge">v6.0</div>
+  <span class="tn-version">BUILD 2026.12.14</span>
   <span class="lang-flag" id="langFlag">EN</span>
   <span class="search-mode-indicator" id="searchIndicator">SEARCH MODE</span>
   <div class="tn-r">
@@ -324,7 +322,7 @@ kbd{
 
 <script>
 /* ═══════════════════════════════════════════════════════════════
-   pAIz v5.3 — UI SHELL
+   pAIz v6.0 — UI SHELL
    KB / scoring / imgGrid / BM detection → PaizEngine.*
    This file: theme · lightbox · chips · chat DOM · processQuery
 ═══════════════════════════════════════════════════════════════ */
@@ -441,25 +439,26 @@ function buildWelcomeEl() {
   w.id = 'welcome';
   w.innerHTML = `
     <div class="wlogo">p</div>
-    <div class="wnew"><span class="wnew-dot"></span>v5.3 — OMNISCIENT · NIS + FN SMP</div>
-    <div class="wtitle">I am p<em>AI</em>z. I know everything.</div>
-    <p class="wsub">The LoL · Paiz® Corp · ISC · Freaky Niggas · FN SMP · Government · Legal · TLSRL · Citizenship — all indexed. Use <kbd>/</kbd> commands or just ask naturally. BM & EN.</p>
-    <p class="wbm">Taip <strong>/show tlcc</strong> atau <strong>/search fn smp</strong> — aku faham.</p>
+    <div class="wnew"><span class="wnew-dot"></span>v6.0 — FN SQUAD · THE LOL · SKILLS</div>
+    <div class="wtitle">I am p<em>AI</em>z. Ask me anything.</div>
+    <p class="wsub">FN Squad · FreakyNews · FN SMP · The LoL · Government · ISC · NIS · Legal · Paiz® Corp · TL Railways · Gallery — plus maths, TL$ conversions and the time. Use <kbd>/</kbd> commands or just ask naturally. BM & EN.</p>
+    <p class="wbm">Taip <strong>/fnsquad</strong>, <strong>/show tlcc</strong> atau <strong>tukar 50 kc ke tl$</strong> — aku faham.</p>
     <div class="wcat">
       <button class="wcat-btn on"         onclick="showCat('all',this)">ALL</button>
       <button class="wcat-btn"            onclick="showCat('history',this)">HISTORY</button>
       <button class="wcat-btn"            onclick="showCat('gov',this)">GOVERNMENT</button>
       <button class="wcat-btn"            onclick="showCat('corp',this)">PAIZ CORP</button>
-      <button class="wcat-btn"            onclick="showCat('fn',this)">FREAKY NIGGAS</button>
+      <button class="wcat-btn"            onclick="showCat('fn',this)">🖤 FN SQUAD</button>
       <button class="wcat-btn"            onclick="showCat('fnsmp',this)">⛏ FN SMP</button>
       <button class="wcat-btn nis-cat"    onclick="showCat('nis',this)">🪪 NIS</button>
       <button class="wcat-btn img-cat"    onclick="showCat('images',this)">📷 PHOTOS</button>
-      <button class="wcat-btn img-cat"    onclick="showCat('isc_img',this)">🔒 ISC FILES</button>
+      <button class="wcat-btn img-cat"    onclick="showCat('isc_img',this)">🔒 ISC</button>
+      <button class="wcat-btn"            onclick="showCat('skills',this)">🧮 SKILLS</button>
     </div>
     <div class="wchips" id="wchips"></div>
     <div class="cmd-hint-bar">
       <span class="cmd-hint">
-        <kbd>/search</kbd> · <kbd>/show</kbd> · <kbd>/gov</kbd> · <kbd>/isc</kbd> · <kbd>/nis</kbd> · <kbd>/fn</kbd> · <kbd>/fnsmp</kbd> · <kbd>/clear</kbd> · <kbd>/theme</kbd> · <kbd>/help</kbd>
+        <kbd>/search</kbd> · <kbd>/show</kbd> · <kbd>/fnsquad</kbd> · <kbd>/freakynews</kbd> · <kbd>/fnsmp</kbd> · <kbd>/gov</kbd> · <kbd>/isc</kbd> · <kbd>/nis</kbd> · <kbd>/calc</kbd> · <kbd>/time</kbd> · <kbd>/clear</kbd> · <kbd>/theme</kbd> · <kbd>/help</kbd>
       </span>
     </div>`;
   return w;
@@ -486,6 +485,7 @@ let   busy            = false;
 let lastContext = null;
 
 /* ── HELPERS ── */
+const esc = (t) => PaizEngine.escapeHTML(t);
 function ts()  { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
 function bot() { mw.scrollTo({ top: mw.scrollHeight, behavior: 'smooth' }); }
 
@@ -586,15 +586,26 @@ async function processQuery(t) {
     const cmd   = parts[0].toLowerCase();
     const arg   = parts.slice(1).join(' ').trim();
 
-    /* FIX 3: Added nis: 'nis_overview' to kbMap */
     const kbMap = {
-      gov:   'government',
-      isc:   'isc',
-      fn:    'fn_about',
-      help:  'help',
-      fnsmp: 'fnsmp_about',
-      nis:   'nis_overview',   // ← NEW
+      gov:        'government',
+      isc:        'isc',
+      fn:         'fn_about',
+      fnsquad:    'fn_about',
+      freakynews: 'freakynews',
+      wrapped:    'fn_wrapped',
+      help:       'help',
+      fnsmp:      'fnsmp_about',
+      nis:        'nis_overview',
+      links:      'nav',
     };
+
+    /* /calc and /time run through the engine's skills */
+    if (cmd === 'calc' || cmd === 'time') {
+      const sk = PaizEngine.runSkills(cmd === 'time' ? '/time' : 'calc ' + arg);
+      if (sk) { addBot(sk.entry.r(bm), sk.entry.fup || []); }
+      else    { addBot(bm ? 'Cuba macam ni: <kbd>/calc (3+4)*2</kbd>' : 'Try something like <kbd>/calc (3+4)*2</kbd>', ['/calc 64*9', '/time']); }
+      busy = false; cs.disabled = false; ci.focus(); return;
+    }
 
     if (kbMap[cmd]) {
       const e = PaizEngine.KB.find(x => x.id === kbMap[cmd]);
@@ -604,13 +615,13 @@ async function processQuery(t) {
     }
 
     if (cmd === 'search') {
-      const q = arg || (bm ? 'kerajaan' : 'government');
+      const q = arg || 'fn squad';
       searchIndicator.classList.add('show');
       const portalResults = PaizEngine.searchPortals(q);
       const kbResults     = PaizEngine.searchAllKB(q);
       let html = bm
-        ? `<strong>🔍 Mencari: "${q}"</strong><br><br>`
-        : `<strong>🔍 Searching: "${q}"</strong><br><br>`;
+        ? `<strong>🔍 Mencari: "${esc(q)}"</strong><br><br>`
+        : `<strong>🔍 Searching: "${esc(q)}"</strong><br><br>`;
       if (kbResults.length) {
         html += `<em style="font-size:.8rem;color:var(--faint)">${bm ? 'Daripada KB pAIz:' : 'From pAIz KB:'}</em><br>`;
         const first = kbResults[0];
@@ -618,10 +629,10 @@ async function processQuery(t) {
         else html += `${first.entry.r(bm)}<br><br>`;
       }
       if (portalResults.length) html += renderPortalResults(portalResults, bm);
-      if (!kbResults.length && !portalResults.length) html += PaizEngine.fallback(bm);
+      if (!kbResults.length && !portalResults.length) html += PaizEngine.fallback(bm, q);
       addBot(html, bm
-        ? ['/search fn smp', '/search government', '/search isc', '/search paiz corp']
-        : ['/search fn smp', '/search history',    '/search ISC', '/search Paiz Corp']);
+        ? ['/search fn squad', '/search kerajaan', '/search isc', '/search paiz corp']
+        : ['/search fn squad', '/search government', '/search ISC', '/search Paiz Corp']);
       setTimeout(() => searchIndicator.classList.remove('show'), 2000);
       busy = false; cs.disabled = false; ci.focus(); return;
     }
@@ -630,13 +641,13 @@ async function processQuery(t) {
       const q     = arg || 'neverland';
       const match = PaizEngine.bestMatch(q);
       if (match && match.type === 'image') {
-        addBot(match.entry.r(bm), ['Show founding photos', 'Show me the last day', 'Show ISC attack files'],
+        addBot(match.entry.r(bm), ['Show founding photos', 'Show me the last day', 'Show TLCC Twin Towers'],
           PaizEngine.imgGrid(match.entry.images, match.entry.era));
         lastContext = match.entry;
       } else {
         addBot(
-          bm ? `Tak jumpa gambar untuk "<em>${q}</em>". Cuba /show neverland atau /show tlcc.`
-             : `No images found for "<em>${q}</em>". Try /show neverland or /show tlcc.`,
+          bm ? `Tak jumpa gambar untuk "<em>${esc(q)}</em>". Cuba /show neverland atau /show tlcc.`
+             : `No images found for "<em>${esc(q)}</em>". Try /show neverland or /show tlcc.`,
           ['/show neverland', '/show tlcc', '/show tlsrl', '/show ender dragon']
         );
       }
@@ -657,8 +668,8 @@ async function processQuery(t) {
     const portalResults = PaizEngine.searchPortals(q);
     const kbResults     = PaizEngine.searchAllKB(q);
     let html = bm
-      ? `<strong>🔍 Mencari: "${q}"</strong><br><br>`
-      : `<strong>🔍 Searching for: "${q}"</strong><br><br>`;
+      ? `<strong>🔍 Mencari: "${esc(q)}"</strong><br><br>`
+      : `<strong>🔍 Searching for: "${esc(q)}"</strong><br><br>`;
     if (kbResults.length) {
       html += `<em style="font-size:.8rem;color:var(--faint)">${bm ? 'Jawapan daripada KB pAIz:' : 'From pAIz knowledge base:'}</em><br>`;
       const first = kbResults[0];
@@ -666,10 +677,10 @@ async function processQuery(t) {
       else html += `${first.entry.r(bm)}<br><br>`;
     }
     if (portalResults.length) html += renderPortalResults(portalResults, bm);
-    if (!kbResults.length && !portalResults.length) html += PaizEngine.fallback(bm);
+    if (!kbResults.length && !portalResults.length) html += PaizEngine.fallback(bm, q);
     addBot(html, bm
-      ? ['search fn smp', 'search government', 'search isc', 'search citizenship']
-      : ['search fn smp', 'search history',    'search ISC', 'search citizenship']);
+      ? ['search fn squad', 'search kerajaan', 'search isc', 'search kewarganegaraan']
+      : ['search fn squad', 'search history',  'search ISC', 'search citizenship']);
     setTimeout(() => searchIndicator.classList.remove('show'), 2000);
 
   /* ── SHOW INTENT ── */
@@ -677,7 +688,7 @@ async function processQuery(t) {
     const stripped = lower.replace(/^(show me|show|tunjuk|gambar|tengok|preview|lihat gambar|foto|photos? of|images? of|pic|pics)\s*/i, '').trim();
     const match    = PaizEngine.bestMatch(stripped);
     if (match && match.type === 'image') {
-      addBot(match.entry.r(bm), ['Show founding photos', 'Show me the last day', 'Show ISC attack files'],
+      addBot(match.entry.r(bm), ['Show founding photos', 'Show me the last day', 'Show TLCC Twin Towers'],
         PaizEngine.imgGrid(match.entry.images, match.entry.era));
       lastContext = match.entry;
     } else if (match && match.type === 'text') {
@@ -690,16 +701,17 @@ async function processQuery(t) {
           PaizEngine.imgGrid(imgMatch.entry.images, imgMatch.entry.era));
       } else {
         addBot(
-          bm ? `Tak jumpa gambar untuk "<em>${stripped}</em>". Tapi ni yang aku tahu:`
-             : `No photos found for "<em>${stripped}</em>". But here's what I know:`,
-          ['Show Neverland', 'Show The LoL City', 'Show TLSRL', 'Show last day']
+          (bm ? `Tak jumpa gambar untuk "<em>${esc(stripped)}</em>". Tapi ni yang aku tahu:<br><br>`
+              : `No photos found for "<em>${esc(stripped)}</em>". But here's what I know:<br><br>`) + match.entry.r(bm),
+          match.entry.fup || ['Show Neverland', 'Show The LoL City', 'Show TLSRL', 'Show last day']
         );
+        lastContext = match.entry;
       }
     } else {
       addBot(
         bm ? `Tak jumpa gambar untuk tu. Cuba <em>/show neverland</em>, <em>/show tlsrl</em>, atau <em>/show tlcc</em>.`
            : `Couldn't find photos for that. Try <em>/show neverland</em>, <em>/show tlsrl</em>, or <em>/show tlcc</em>.`,
-        ['/show neverland', '/show The LoL City', '/show TLSRL', '/show ISC files']
+        ['/show neverland', '/show The LoL City', '/show TLSRL', '/show TLCC']
       );
     }
 
@@ -723,9 +735,10 @@ async function processQuery(t) {
         lastContext = match.entry;
       }
     } else {
-      addBot(PaizEngine.fallback(bm), bm
-        ? ['Sejarah The LoL', 'Kerajaan', 'FN SMP', 'Show me photos']
-        : ['History of The LoL', 'Government', 'FN SMP', 'Show me photos']);
+      const ideas = PaizEngine.suggest(raw);
+      addBot(PaizEngine.fallback(bm, raw), ideas.length ? ideas : (bm
+        ? ['Apa tu FN Squad?', 'Sejarah The LoL', 'Kerajaan', 'Show me photos']
+        : ['What is FN Squad?', 'History of The LoL', 'Government', 'Show me photos']));
     }
   }
 
@@ -738,7 +751,7 @@ async function processQuery(t) {
 function sendMsg() { const t = ci.value.trim(); if (t) processQuery(t); }
 
 /* Strip decorative emoji from chip text before querying */
-function useChip(b) { processQuery(b.textContent.replace(/[📷⛏🔒🪪]/g, '').trim()); }
+function useChip(b) { processQuery(b.textContent.replace(/[📷⛏🔒🪪🖤🧮]/g, '').trim()); }
 
 /* FIX 4: clearChat uses buildWelcomeEl() — no more duplicated HTML */
 function clearChat() {
