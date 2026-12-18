@@ -5,7 +5,7 @@
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-faizzzlol.github.io%2Fpaizcorp-2a6647?style=flat-square)](https://faizzzlol.github.io/paizcorp/)
 [![The LoL](https://img.shields.io/badge/The%20LoL-Nation%20Home-161410?style=flat-square)](https://thelegendoflegiona.github.io/main/)
-[![Server](https://img.shields.io/badge/Server-Skyxion%3A%20Ragnarok-4a5540?style=flat-square)]()
+[![Server](https://img.shields.io/badge/Server-Skyxion%3A%20Alta%C3%ABr-4a5540?style=flat-square)]()
 
 ---
 
@@ -128,10 +128,10 @@ Paiz Shop runs on Firebase (the same project as the gov site). Setup, Firestore 
 
 ## About
 
-Paiz® Corp is a fictional national conglomerate within **The Legend of Legiona**, a Minecraft nation on the Skyxion: Ragnarok server. All products, services, and infrastructure exist within the Minecraft world.
+Paiz® Corp is a fictional national conglomerate within **The Legend of Legiona**, a Minecraft nation on the Skyxion: Altaër server (earlier era: Skyxion: Ragnarok). All products, services, and infrastructure exist within the Minecraft world.
 
 Founded and maintained by **Faiz4224**.
 
 ---
 
-*© 2026 Paiz® Corp — The Legend of Legiona — Skyxion: Ragnarok*
+*© 2026 Paiz® Corp — The Legend of Legiona — Skyxion: Altaër*

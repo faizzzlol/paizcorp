@@ -309,14 +309,14 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
 <div class="ticker">
   <div class="ticker-track" id="ticker-track">
     <span class="ticker-item">🍗 PAIZ CHICKEN<span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">SKYXION: RAGNAROK<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">SKYXION: ALTAËR<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">PAY WITH DIAMONDS<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">THE LEGEND OF LEGIONA<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">DELIVERY AVAILABLE<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">A PAIZ® CORP COMPANY<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">ORDERS VIA DISCORD<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">🍗 PAIZ CHICKEN<span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">SKYXION: RAGNAROK<span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">SKYXION: ALTAËR<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">PAY WITH DIAMONDS<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">THE LEGEND OF LEGIONA<span class="ticker-dot">✦</span></span>
     <span class="ticker-item">DELIVERY AVAILABLE<span class="ticker-dot">✦</span></span>
@@ -436,7 +436,7 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
             <option value="Delivery">Delivery</option>
           </select>
         </div>
-        <div class="fg"><label class="flabel">SERVER</label><input class="finput" id="f-server" value="Skyxion: Ragnarok"></div>
+        <div class="fg"><label class="flabel">SERVER</label><input class="finput" id="f-server" value="Skyxion: Altaër"></div>
       </div>
       <div class="fg"><label class="flabel">LOCATION / COORDS</label><input class="finput" id="f-location" placeholder="e.g. 7000 120 -7000 or Capital City"></div>
       <div class="fg"><label class="flabel">SPECIAL REQUESTS</label><textarea class="ftextarea" id="f-notes" placeholder="Any special requests? Extra crispy?"></textarea></div>
@@ -788,7 +788,7 @@ async function placeOrder() {
   const ign      = document.getElementById('f-ign').value.trim();
   const discord  = document.getElementById('f-discord').value.trim();
   const delivery = document.getElementById('f-delivery').value;
-  const server   = document.getElementById('f-server').value.trim() || 'Skyxion: Ragnarok';
+  const server   = document.getElementById('f-server').value.trim() || 'Skyxion: Altaër';
   const location = document.getElementById('f-location').value.trim();
   const notes    = document.getElementById('f-notes').value.trim();
   if (!ign || !discord || !delivery) { toast('Fill in all required fields', 'err'); return; }

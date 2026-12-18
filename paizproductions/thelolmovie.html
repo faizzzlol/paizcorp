@@ -151,7 +151,8 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .section-eyebrow{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:0.6rem}
 .section-eyebrow::before{content:'';width:20px;height:1px;background:var(--yellow)}
 .section-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:1px;margin-bottom:2.5rem}
-.cast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2)}
+.cast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2)}
+@media(max-width:1000px){.cast-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.cast-grid{grid-template-columns:1fr}}
 .cast-card{background:var(--bg);padding:2rem;position:relative;overflow:hidden;transition:background 0.2s}
 .cast-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--red),var(--yellow));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
@@ -285,7 +286,11 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
         <span class="cast-role">LEAD</span>
       </div>
       <div class="cast-item">
-        <span class="cast-name">LONELYDYNOZZ</span>
+        <span class="cast-name">DYNO</span>
+        <span class="cast-role">LEAD</span>
+      </div>
+      <div class="cast-item">
+        <span class="cast-name">ULTRAX2020</span>
         <span class="cast-role">LEAD</span>
       </div>
     </div>
@@ -409,9 +414,15 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       </div>
       <div class="cast-card">
         <span class="cc-num">03</span>
-        <div class="cc-ign">LONELYDYNOZZ</div>
+        <div class="cc-ign">DYNO</div>
+        <div class="cc-role">LEAD · LONELYDYNOZZ</div>
+        <p class="cc-desc">One of the players at the heart of the conflict. Their journey shapes the fate of Legiona.</p>
+      </div>
+      <div class="cast-card">
+        <span class="cc-num">04</span>
+        <div class="cc-ign">ULTRAX2020</div>
         <div class="cc-role">LEAD</div>
-        <p class="cc-desc">One of three players at the heart of the conflict. Their journey shapes the fate of Legiona.</p>
+        <p class="cc-desc">The LoL's 2nd President, elected in 2023. His presidency and the crisis that followed are a turning point in the story.</p>
       </div>
     </div>
   </div>
@@ -444,7 +455,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       <span class="nc-icon">🎭</span>
       <div class="nc-label">FORMAT</div>
       <div class="nc-title">ORIGINAL CAST</div>
-      <p class="nc-text">All three leads — Faiz4224, Imii Kun, and LonelyDynozz — are real players from the Skyxion: Ragnarok server.</p>
+      <p class="nc-text">All four leads — Faiz4224, Imii Kun, Dyno (LonelyDynozz), and UltraX2020 — are real players from The LoL, going back to the Skyxion: Ragnarok era.</p>
     </div>
   </div>
 </div>
