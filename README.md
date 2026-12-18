@@ -1,7 +1,7 @@
 # Paiz® Corp
 
 > **The national conglomerate of The Legend of Legiona.**  
-> Six companies. Three divisions. One vision.
+> Seven companies. Four divisions. One vision.
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-faizzzlol.github.io%2Fpaizcorp-2a6647?style=flat-square)](https://faizzzlol.github.io/paizcorp/)
 [![The LoL](https://img.shields.io/badge/The%20LoL-Nation%20Home-161410?style=flat-square)](https://thelegendoflegiona.github.io/main/)
@@ -11,7 +11,7 @@
 
 ## Overview
 
-Paiz® Corp is the national conglomerate of **The Legend of Legiona (The LoL)**, a sovereign Minecraft nation on Skyxion: Altaër. Founded and chaired by **Faiz4224**, it runs **six companies in three divisions**.
+Paiz® Corp is the national conglomerate of **The Legend of Legiona (The LoL)**, a sovereign Minecraft nation on Skyxion: Altaër. Founded and chaired by **Faiz4224**, it runs **seven companies in four divisions**.
 
 **Live site →** [faizzzlol.github.io/paizcorp](https://faizzzlol.github.io/paizcorp/)
 
@@ -29,6 +29,7 @@ The list of companies lives in [`data/group.json`](data/group.json). The group b
 | Consumer: Retail & Food | SUB-05 | **Paiz Chicken** | Food ordering with delivery and pickup across Skyxion | [paizcorp/paizchicken](https://faizzzlol.github.io/paizcorp/paizchicken/) |
 | Media & Technology | SUB-04 | **Paiz Productions** | Film studio: The LoL: The Movie, LoL Chronicles, ISC: Classified | [paizcorp/paizproductions](https://faizzzlol.github.io/paizcorp/paizproductions/) |
 | Media & Technology | SUB-06 | **pAIz** | The LoL's bilingual AI assistant (also used on the gov site) | [paizcorp/pAIz](https://faizzzlol.github.io/paizcorp/pAIz) |
+| Defence & Advanced Technology | SUB-07 | **Paiz Industries** | High tech, military grade: redstone systems, national defence, mil-spec equipment, aerospace | [paizcorp/paizindustries](https://faizzzlol.github.io/paizcorp/paizindustries/) |
 
 Naming: only the parent carries a mark (**Paiz® Corp**). Companies are written "Paiz" + space + name (Paiz Shop, not PaizShop) and every page says **"A Paiz® Corp company"**. FN Squad is an independent community and is not part of the group.
 
@@ -78,6 +79,9 @@ paizcorp/
 ├── paizproductions/            # SUB-04 Paiz Productions
 │   ├── index.html · thelolmovie.html
 │   └── assets/img/             # favicon.svg, thelolmovie-logo.png, thelolmovie-banner.png
+│
+├── paizindustries/             # SUB-07 Paiz Industries
+│   └── index.html
 │
 ├── docs/
 │   ├── MAINTENANCE.md          # URL rules, preview, how to edit

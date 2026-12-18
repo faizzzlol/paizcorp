@@ -28,7 +28,7 @@ GitHub Pages is case-sensitive. A wrong capital letter is a 404.
 
 ## Group structure
 
-Paiz® Corp has six companies in three divisions. The list lives in
+Paiz® Corp has seven companies in four divisions. The list lives in
 `data/group.json` (name, code, division, URL, status, colour).
 
 | Division | Companies |
@@ -36,6 +36,7 @@ Paiz® Corp has six companies in three divisions. The list lives in
 | Infrastructure & Transport | Paiz Construction (SUB-02), TL Railways (SUB-01) |
 | Consumer: Retail & Food | Paiz Shop (SUB-03), Paiz Chicken (SUB-05) |
 | Media & Technology | Paiz Productions (SUB-04), pAIz (SUB-06) |
+| Defence & Advanced Technology | Paiz Industries (SUB-07) |
 
 **Naming.** Only the parent has a mark: `Paiz® Corp`. Companies are "Paiz" +
 space + name (`Paiz Shop`, never `PaizShop` or `paizshop` in text people
@@ -57,7 +58,7 @@ other sites (gov, main) can load the script by its full URL.
 
 ## Folder layout
 
-Each company folder (`paizconstruction/`, `tlrailways/`, `paizshop/`, `paizchicken/`, `paizproductions/`) uses
+Each company folder (`paizconstruction/`, `paizindustries/`, `tlrailways/`, `paizshop/`, `paizchicken/`, `paizproductions/`) uses
 the same layout:
 
 | Put it in | What |
