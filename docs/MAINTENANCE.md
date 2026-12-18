@@ -135,8 +135,35 @@ Worker use if Firebase is unreachable. Setup and rules:
 
 PaizChicken's menu is `paizchicken/data/menu.json` (edit by hand).
 
+## Page checklist (every page)
+
+Every HTML page should have, in `<head>`:
+
+- `<title>` and `<meta name="description">` (one or two plain sentences).
+- Share-preview tags: `og:title`, `og:description`, `og:image`, `og:url`,
+  `twitter:card`. Company cards live in `assets/img/share/<company>.jpg`
+  (1200×630). Staff-only pages (admin, 404) get `<meta name="robots" content="noindex">`.
+- `<link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">` just
+  before `</head>`. It adds keyboard focus outlines and turns off animations
+  for people who set "reduce motion".
+- Exactly one `<h1>`.
+
+Readability rules (these were fixed site-wide in Dec 2026, keep them):
+
+- **No text smaller than `0.66rem` (about 10.5px).** Small mono labels look
+  stylish at 6–8px on a big monitor but can't be read on a phone.
+- **Faint text needs enough contrast.** Light text on a dark page: at least
+  `rgba(255,255,255,0.55)`. Dark text on a cream page: at least
+  `rgba(22,20,16,0.65)`. Lower values are fine for borders, not words.
+- **Check at 375px wide** (a phone). Nothing may stick out sideways; long nav
+  bars should hide extras or scroll on their own row.
+- Every form field has a `<label for="...">` or an `aria-label`.
+- Item pictures are 160×160 PNGs (Minecraft textures scaled with "nearest
+  neighbour") and shown with `image-rendering:pixelated`. Keep each under
+  100 KB; never commit multi-MB GIFs.
+
 ## Before publishing
 
-1. Click every link you touched on the local preview.
+1. Click every link you touched on the local preview, on a phone-width window too.
 2. Place a test order if you changed checkout code.
 3. Add a line to `docs/CHANGELOG.md`.

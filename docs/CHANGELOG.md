@@ -2,6 +2,27 @@
 
 ## 2026-12
 
+### Website polish: readability, phones, pictures, share previews
+- Text you could barely read is bigger: hundreds of 5–8px labels now start at
+  about 10.5px, and faint grey text has enough contrast (homepage contrast
+  problems went from 133 to 36, Paiz Productions from 47 to 0).
+- Phone headers fixed on Paiz Chicken, Paiz Construction, the TLSRL brief,
+  Paiz Productions, The LoL: The Movie and pAIz. No page scrolls sideways
+  at 375px any more.
+- Paiz Chicken's menu pictures were missing (404). All nine are back.
+- The enchanted book picture in Paiz Shop was a 12 MB GIF; it's now 45 KB.
+  The movie favicon was a 1.5 MB PNG; it's now 4 KB.
+- The LoL: The Movie poster now shows on Paiz Productions and behind the
+  trailer player. The trailer box says "Trailer coming soon" instead of a
+  note for developers; put the YouTube ID in `data-video-id` to switch it on.
+- Every page has a description and a share card for Discord / WhatsApp / X
+  (`assets/img/share/`). Admin and 404 pages are hidden from search engines.
+- New `assets/css/paiz-common.css` on every page: keyboard focus outlines and
+  "reduce motion" support.
+- Order forms: every field is linked to its label, quantity buttons are named
+  for screen readers.
+- Last old `faizzzlol.github.io/thelol` links now go to the main hub.
+
 ### Group reorganised into three divisions
 - Six companies in three divisions: Infrastructure & Transport (Paiz
   Construction, TL Railways), Consumer (Paiz Shop, Paiz Chicken), Media &

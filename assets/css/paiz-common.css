@@ -1,0 +1,21 @@
+/* Paiz® Corp shared accessibility rules.
+   Loaded by every page after its own styles. Keep this file small:
+   page design stays in each page; only cross-site behaviour lives here. */
+
+/* Show a clear outline for keyboard users (not on mouse clicks). */
+:focus-visible {
+  outline: 2px solid #d4a72c;
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* Respect the "reduce motion" setting on phones and computers. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
+}
