@@ -4,11 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paiz Construction — A Paiz® Corp Company</title>
+<meta name="theme-color" content="#7a5c1e">
+<link rel="canonical" href="https://faizzzlol.github.io/paizcorp/paizconstruction/">
 <link rel="icon" type="image/svg+xml" href="/paizcorp/assets/img/paizcorp-favicon.svg">
 <meta name="description" content="Paiz Construction — the national construction contractor of The Legend of Legiona and a Paiz® Corp company. Builder of TLSRL, the TLCC Twin Towers and the National Farm Complex.">
 <meta property="og:title" content="Paiz Construction — A Paiz® Corp Company">
 <meta property="og:description" content="The engineering and build arm of Paiz® Corp. TLSRL, TLCC Twin Towers, National Farm Complex, National Road Network.">
 <meta property="og:url" content="https://faizzzlol.github.io/paizcorp/paizconstruction/">
+<meta property="og:image" content="https://faizzzlol.github.io/paizcorp/assets/img/share/paizconstruction.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +30,7 @@
   --con:#7a5c1e;--con-lt:#a57d2c;--con-dim:rgba(122,92,30,0.08);
   --green:#2a6647;--green-lt:#34885d;
   --border:rgba(22,20,16,0.1);--border2:rgba(22,20,16,0.05);
-  --txt:#161410;--txt2:#3a3630;--muted:rgba(22,20,16,0.55);--faint:rgba(22,20,16,0.3);
+  --txt:#161410;--txt2:#3a3630;--muted:rgba(22,20,16,0.71);--faint:rgba(22,20,16,0.66);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -34,34 +40,34 @@ a{color:inherit}
 /* Group bar (filled from /paizcorp/data/group.json by group-bar.js) */
 .super-nav{background:var(--ink2);padding:0 5%;height:30px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);overflow-x:auto;scrollbar-width:none}
 .super-nav::-webkit-scrollbar{display:none}
-.sn-label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:rgba(255,255,255,0.3);flex-shrink:0;margin-right:16px}
+.sn-label{font-family:'DM Mono',monospace;font-size:0.735rem;letter-spacing:2px;color:rgba(255,255,255,0.61);flex-shrink:0;margin-right:16px}
 .sn-links{display:flex}
-.sn-links a{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-decoration:none;padding:0 10px;height:30px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,0.06);white-space:nowrap;flex-shrink:0;transition:color .2s}
+.sn-links a{font-family:'DM Mono',monospace;font-size:0.735rem;letter-spacing:1.5px;color:rgba(255,255,255,0.64);text-decoration:none;padding:0 10px;height:30px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,0.06);white-space:nowrap;flex-shrink:0;transition:color .2s}
 .sn-links a:hover{color:rgba(255,255,255,0.85)}
 .sn-links a.active{color:var(--con-lt)}
 
 nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:center;gap:16px;padding:0 5%;background:rgba(244,240,232,0.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--con);color:var(--cream);font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:1px}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--con);color:var(--cream);font-family:'DM Mono',monospace;font-size:0.765rem;font-weight:500;letter-spacing:1px}
 .brand-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;letter-spacing:-0.4px;line-height:1.1}
-.brand-sub{display:block;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:2px;color:var(--muted);font-weight:400}
+.brand-sub{display:block;font-family:'DM Mono',monospace;font-size:0.723rem;letter-spacing:2px;color:var(--muted);font-weight:400}
 .nav-links{display:flex;gap:2px;margin-left:12px}
-.nav-links a{padding:5px 12px;font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:1.5px;color:var(--muted);text-decoration:none}
+.nav-links a{padding:5px 12px;font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:1.5px;color:var(--muted);text-decoration:none}
 .nav-links a:hover{color:var(--con)}
 .nav-right{margin-left:auto}
-.pill{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;padding:7px 14px;background:var(--ink);color:var(--cream);text-decoration:none;transition:background .2s}
+.pill{font-family:'DM Mono',monospace;font-size:0.74rem;letter-spacing:1.5px;padding:7px 14px;background:var(--ink);color:var(--cream);text-decoration:none;transition:background .2s}
 .pill:hover{background:var(--con)}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 5%}
 .hero{padding:5.5rem 0 4rem;border-bottom:1px solid var(--border)}
-.eyebrow{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:3px;color:var(--con);margin-bottom:1rem}
+.eyebrow{font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:3px;color:var(--con);margin-bottom:1rem}
 h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.6rem);font-weight:900;letter-spacing:-1.5px;line-height:1.02;max-width:14ch}
 h1 em{font-style:italic;font-weight:400;color:var(--con)}
 .lead{margin-top:1.4rem;max-width:58ch;font-size:1.08rem;color:var(--txt2);font-weight:300}
 .stats{margin-top:2.6rem;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);background:var(--border2);gap:1px}
 .stat{background:var(--cream);padding:1.3rem 1.4rem}
 .stat b{display:block;font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--con);line-height:1.1}
-.stat span{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--muted)}
+.stat span{font-family:'DM Mono',monospace;font-size:0.735rem;letter-spacing:2px;color:var(--muted)}
 
 section{padding:4.5rem 0;border-bottom:1px solid var(--border)}
 h2{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;letter-spacing:-0.6px;margin-bottom:0.6rem}
@@ -72,34 +78,34 @@ h2 em{font-style:italic;font-weight:400;color:var(--con)}
 .proj{background:var(--cream);padding:2rem 2rem 1.8rem;display:flex;flex-direction:column;gap:0.6rem;position:relative}
 .proj::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--con);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
 .proj:hover::before{transform:scaleY(1)}
-.proj-code{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--con)}
+.proj-code{font-family:'DM Mono',monospace;font-size:0.735rem;letter-spacing:2px;color:var(--con)}
 .proj h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;letter-spacing:-0.4px;line-height:1.15}
 .proj h3 em{font-style:italic;font-weight:400}
 .proj p{color:var(--txt2);font-size:0.95rem;font-weight:300}
 .proj-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.3rem}
-.tag{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:1.5px;padding:3px 9px;border:1px solid var(--border);color:var(--muted)}
+.tag{font-family:'DM Mono',monospace;font-size:0.73rem;letter-spacing:1.5px;padding:3px 9px;border:1px solid var(--border);color:var(--muted)}
 .tag.live{border-color:rgba(42,102,71,0.3);color:var(--green)}
-.proj-link{margin-top:auto;padding-top:0.8rem;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--con);text-decoration:none}
+.proj-link{margin-top:auto;padding-top:0.8rem;font-family:'DM Mono',monospace;font-size:0.74rem;letter-spacing:2px;color:var(--con);text-decoration:none}
 .proj-link:hover{text-decoration:underline}
 
 .contract{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
 .sheet{border:1px solid var(--border);background:var(--cream2)}
 .row{display:flex;justify-content:space-between;gap:1rem;padding:0.85rem 1.2rem;border-bottom:1px solid var(--border2);font-size:0.92rem}
 .row:last-child{border-bottom:none}
-.row span:first-child{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--muted);padding-top:3px}
+.row span:first-child{font-family:'DM Mono',monospace;font-size:0.74rem;letter-spacing:2px;color:var(--muted);padding-top:3px}
 .row span:last-child{text-align:right;font-weight:500}
 
 .group{background:var(--ink);color:var(--cream);padding:3.5rem 0}
 .group .eyebrow{color:var(--con-lt)}
 .group h2{color:#fff}
-.group p{color:rgba(255,255,255,0.55);max-width:62ch}
+.group p{color:rgba(255,255,255,0.69);max-width:62ch}
 .group-links{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:10px}
-.group-links a{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;padding:8px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.75);text-decoration:none;transition:border-color .2s,color .2s}
+.group-links a{font-family:'DM Mono',monospace;font-size:0.74rem;letter-spacing:1.5px;padding:8px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.75);text-decoration:none;transition:border-color .2s,color .2s}
 .group-links a:hover{border-color:var(--con-lt);color:#fff}
 
 footer{background:var(--ink2);padding:1.6rem 0}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:rgba(255,255,255,0.35)}
-footer a{color:rgba(255,255,255,0.55);text-decoration:none}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:'DM Mono',monospace;font-size:0.735rem;letter-spacing:1.5px;color:rgba(255,255,255,0.62)}
+footer a{color:rgba(255,255,255,0.69);text-decoration:none}
 footer a:hover{color:#fff}
 
 @media (max-width:860px){
@@ -108,7 +114,14 @@ footer a:hover{color:#fff}
   .projects{grid-template-columns:1fr}
   .contract{grid-template-columns:1fr}
 }
+
+@media (max-width:560px){
+  nav{gap:10px}
+  .brand-sub{display:none}
+  .pill{white-space:nowrap;padding:7px 10px}
+}
 </style>
+<link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">
 </head>
 <body>
 

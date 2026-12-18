@@ -32,8 +32,8 @@
   /* Text */
   --txt:   #f3f1ec;
   --txt2:  rgba(243,241,236,0.72);
-  --txt3:  rgba(243,241,236,0.48);
-  --txt4:  rgba(243,241,236,0.28);
+  --txt3:  rgba(243,241,236,0.66);
+  --txt4:  rgba(243,241,236,0.6);
 }
 
 *{ margin:0; padding:0; box-sizing:border-box }

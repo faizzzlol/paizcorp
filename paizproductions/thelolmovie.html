@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The LoL: The Movie — Paiz Productions</title>
-<link rel="icon" type="image/png" href="/paizcorp/paizproductions/assets/img/thelolmovie-logo.png">
+<meta name="description" content="The LoL: The Movie, a Paiz Productions film starring Faiz4224, Imii Kun, Dyno and UltraX2020. Now in production.">
+<meta name="theme-color" content="#060407">
+<link rel="canonical" href="https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paiz® Corp">
+<meta property="og:title" content="The LoL: The Movie — Paiz Productions">
+<meta property="og:description" content="The LoL: The Movie, a Paiz Productions film starring Faiz4224, Imii Kun, Dyno and UltraX2020. Now in production.">
+<meta property="og:image" content="https://faizzzlol.github.io/paizcorp/paizproductions/assets/img/thelolmovie-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:url" content="https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/paizcorp/paizproductions/assets/img/thelolmovie-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -22,8 +34,8 @@
   --glow-y:rgba(245,197,24,0.2);
   --txt:#f5f0ea;
   --txt2:rgba(245,240,234,0.78);
-  --txt3:rgba(245,240,234,0.5);
-  --txt4:rgba(245,240,234,0.28);
+  --txt3:rgba(245,240,234,0.67);
+  --txt4:rgba(245,240,234,0.6);
   --border:rgba(245,240,234,0.07);
   --border2:rgba(245,240,234,0.04);
   --net-bg:#0d0d0d;
@@ -42,16 +54,16 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
   background:var(--net-bg);border-bottom:1px solid rgba(255,255,255,0.07);
   height:30px;display:flex;align-items:center;padding:0 3rem;gap:16px;overflow:hidden;
 }
-.nb-label{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:3px;color:rgba(245,240,234,0.22);white-space:nowrap;flex-shrink:0}
+.nb-label{font-family:'DM Mono',monospace;font-size:0.69rem;letter-spacing:3px;color:rgba(245,240,234,0.59);white-space:nowrap;flex-shrink:0}
 .nb-sep{width:1px;height:12px;background:rgba(255,255,255,0.1);flex-shrink:0}
 .nb-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;flex:1}
 .nb-links::-webkit-scrollbar{display:none}
-.nb-links a{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:1.8px;color:rgba(245,240,234,0.25);text-decoration:none;padding:0 10px;white-space:nowrap;transition:color 0.15s;border-right:1px solid rgba(255,255,255,0.06);line-height:30px}
+.nb-links a{font-family:'DM Mono',monospace;font-size:0.69rem;letter-spacing:1.8px;color:rgba(245,240,234,0.59);text-decoration:none;padding:0 10px;white-space:nowrap;transition:color 0.15s;border-right:1px solid rgba(255,255,255,0.06);line-height:30px}
 .nb-links a:first-child{border-left:1px solid rgba(255,255,255,0.06)}
-.nb-links a:hover{color:rgba(245,240,234,0.5)}
+.nb-links a:hover{color:rgba(245,240,234,0.67)}
 .nb-links a.nb-current{color:var(--yellow);background:rgba(245,197,24,0.06)}
 .nb-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
-.nb-status{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:1.5px;color:rgba(74,222,128,0.65);white-space:nowrap}
+.nb-status{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:1.5px;color:rgba(74,222,128,0.65);white-space:nowrap}
 .nb-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px rgba(74,222,128,0.7);animation:nbPulse 2s ease-in-out infinite}
 @keyframes nbPulse{0%,100%{opacity:1}50%{opacity:0.4}}
 
@@ -59,14 +71,14 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
 nav{position:fixed;top:30px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:56px;background:linear-gradient(to bottom,rgba(6,4,7,0.95),transparent);transition:background 0.3s}
 nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .nav-left{display:flex;align-items:center;gap:16px}
-.nav-back{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--txt3);font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:2px;transition:color 0.2s}
+.nav-back{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--txt3);font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:2px;transition:color 0.2s}
 .nav-back:hover{color:var(--yellow)}
 .nav-back svg{width:14px;height:14px;opacity:0.6}
 .nav-back-sep{width:1px;height:14px;background:rgba(245,240,234,0.12)}
-.nav-back-corp{display:flex;align-items:center;gap:6px;text-decoration:none;color:rgba(245,240,234,0.28);font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:2px;transition:color 0.2s}
+.nav-back-corp{display:flex;align-items:center;gap:6px;text-decoration:none;color:rgba(245,240,234,0.6);font-family:'DM Mono',monospace;font-size:0.69rem;letter-spacing:2px;transition:color 0.2s}
 .nav-back-corp:hover{color:var(--txt3)}
 .nav-title{font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:3px;color:var(--txt4)}
-.nav-pp{font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:2px;color:var(--red3)}
+.nav-pp{font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:2px;color:var(--red3)}
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
@@ -79,9 +91,9 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .hero-content{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5rem 5rem;max-width:1400px;margin:0 auto;width:100%}
 
 .film-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:1rem;width:fit-content}
-.badge-studio{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:3px;color:var(--txt4);border:1px solid var(--border);padding:4px 10px;background:rgba(6,4,7,0.6)}
+.badge-studio{font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:3px;color:var(--txt4);border:1px solid var(--border);padding:4px 10px;background:rgba(6,4,7,0.6)}
 .badge-dot{width:3px;height:3px;background:var(--red);border-radius:50%;flex-shrink:0}
-.badge-status{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:3px;color:var(--red3)}
+.badge-status{font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:3px;color:var(--red3)}
 
 .film-logo{margin-bottom:1.5rem;user-select:none}
 .fl-the{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,4vw,3rem);color:var(--yellow);letter-spacing:6px;display:block;text-shadow:0 2px 0 #7a5f00,-1px -1px 0 #1a0800,1px 1px 0 #1a0800;line-height:1;margin-left:4px}
@@ -92,7 +104,7 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .hero-cast{display:flex;gap:2.5rem;margin-bottom:2rem;flex-wrap:wrap}
 .cast-item{text-align:center}
 .cast-name{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:700;color:var(--yellow);letter-spacing:4px;display:block;text-shadow:0 0 20px rgba(245,197,24,0.5)}
-.cast-role{font-family:'DM Mono',monospace;font-size:0.36rem;letter-spacing:2px;color:var(--txt4);display:block;margin-top:2px}
+.cast-role{font-family:'DM Mono',monospace;font-size:0.675rem;letter-spacing:2px;color:var(--txt4);display:block;margin-top:2px}
 
 .hero-play{display:inline-flex;align-items:center;gap:14px;cursor:pointer;background:none;border:2px solid rgba(245,197,24,0.4);color:var(--yellow);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:4px;padding:14px 28px;transition:all 0.3s;width:fit-content;text-decoration:none}
 .hero-play:hover{background:rgba(245,197,24,0.1);border-color:var(--yellow);transform:scale(1.02)}
@@ -101,54 +113,55 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 
 .hero-meta-aside{position:absolute;right:5rem;bottom:5rem;z-index:3;display:flex;flex-direction:column;gap:1rem;text-align:right}
 .hma-item{display:flex;flex-direction:column;gap:2px}
-.hma-label{font-family:'DM Mono',monospace;font-size:0.36rem;letter-spacing:2.5px;color:var(--txt4)}
+.hma-label{font-family:'DM Mono',monospace;font-size:0.675rem;letter-spacing:2.5px;color:var(--txt4)}
 .hma-value{font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:700;color:var(--txt3);letter-spacing:1px}
 
 /* TRAILER */
 .trailer-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 5rem}
 .ts-inner{max-width:1100px;margin:0 auto}
 .ts-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
-.ts-eyebrow{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px}
+.ts-eyebrow{font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px}
 .ts-eyebrow::before{content:'';width:20px;height:1px;background:var(--yellow)}
 .ts-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--txt);letter-spacing:1px;line-height:1}
-.ts-sub{font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:2px;color:var(--txt4)}
+.ts-sub{font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:2px;color:var(--txt4)}
 
 .yt-wrapper{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--border);overflow:hidden}
 .yt-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
 .yt-placeholder{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(135deg,#100808,#1a0c04,#0a0610);cursor:pointer}
+.yt-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;filter:saturate(1.1) blur(1px)}
 .yt-placeholder-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(192,57,26,0.12) 0%,transparent 65%);pointer-events:none}
 .yt-play-btn{width:72px;height:72px;background:rgba(245,197,24,0.15);border:2px solid rgba(245,197,24,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s;position:relative;z-index:1}
 .yt-play-btn::after{content:'';width:0;height:0;border-style:solid;border-width:14px 0 14px 28px;border-color:transparent transparent transparent var(--yellow);margin-left:5px}
 .yt-placeholder:hover .yt-play-btn{background:rgba(245,197,24,0.25);transform:scale(1.05)}
 .yt-placeholder-text{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--yellow);position:relative;z-index:1}
-.yt-placeholder-sub{font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:2px;color:var(--txt4);position:relative;z-index:1}
+.yt-placeholder-sub{font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:2px;color:var(--txt4);position:relative;z-index:1}
 
 /* SYNOPSIS + DETAILS */
 .info-section{padding:5rem;max-width:1400px;margin:0 auto}
 .info-grid{display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:start}
 @media(max-width:900px){.info-grid{grid-template-columns:1fr}}
-.synopsis-label{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:1.2rem}
+.synopsis-label{font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:1.2rem}
 .synopsis-label::before{content:'';width:20px;height:1px;background:var(--yellow)}
 .synopsis-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);letter-spacing:1px;margin-bottom:1.5rem;line-height:0.95}
 .synopsis-text{font-size:1rem;color:var(--txt3);line-height:1.85;font-weight:400;max-width:560px}
 .synopsis-text+.synopsis-text{margin-top:1rem}
 .info-divider{width:40px;height:2px;background:linear-gradient(to right,var(--red),transparent);margin:2rem 0}
 .details-card{background:var(--bg2);border:1px solid var(--border);padding:2rem;position:sticky;top:100px}
-.dc-title{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:3px;color:var(--txt4);margin-bottom:1.2rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border)}
+.dc-title{font-family:'DM Mono',monospace;font-size:0.69rem;letter-spacing:3px;color:var(--txt4);margin-bottom:1.2rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border)}
 .dc-row{display:flex;align-items:baseline;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid var(--border2)}
 .dc-row:last-child{border-bottom:none}
-.dc-label{font-family:'DM Mono',monospace;font-size:0.38rem;letter-spacing:2px;color:var(--txt4)}
+.dc-label{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:2px;color:var(--txt4)}
 .dc-val{font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;font-weight:700;color:var(--txt2);text-align:right;letter-spacing:0.5px}
 .dc-val.yellow{color:var(--yellow)}
 .dc-val.red{color:var(--red3)}
-.status-prod{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:2px;color:var(--yellow);background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.25);padding:4px 10px;margin-top:1.5rem;width:100%;justify-content:center}
+.status-prod{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:2px;color:var(--yellow);background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.25);padding:4px 10px;margin-top:1.5rem;width:100%;justify-content:center}
 .sp-dot{width:6px;height:6px;background:var(--yellow);border-radius:50%;animation:spBlink 1.5s ease-in-out infinite;flex-shrink:0}
 @keyframes spBlink{0%,100%{opacity:1}50%{opacity:0.2}}
 
 /* CAST */
 .cast-section{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 5rem}
 .cs-inner{max-width:1400px;margin:0 auto}
-.section-eyebrow{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:0.6rem}
+.section-eyebrow{font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:0.6rem}
 .section-eyebrow::before{content:'';width:20px;height:1px;background:var(--yellow)}
 .section-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:1px;margin-bottom:2.5rem}
 .cast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2)}
@@ -158,9 +171,9 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .cast-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--red),var(--yellow));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
 .cast-card:hover{background:var(--bg2)}
 .cast-card:hover::after{transform:scaleX(1)}
-.cc-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(245,197,24,0.08);line-height:1;position:absolute;right:1.5rem;top:1rem;user-select:none}
+.cc-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(245,197,24,0.54);line-height:1;position:absolute;right:1.5rem;top:1rem;user-select:none}
 .cc-ign{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:var(--yellow);line-height:1;margin-bottom:4px}
-.cc-role{font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:2.5px;color:var(--red3);margin-bottom:0.8rem}
+.cc-role{font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:2.5px;color:var(--red3);margin-bottom:0.8rem}
 .cc-desc{font-size:0.85rem;color:var(--txt4);line-height:1.6;font-weight:400}
 
 /* PRODUCTION NOTES */
@@ -170,7 +183,7 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .note-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform 0.4s ease;transform-origin:left}
 .note-card:hover::before{transform:scaleX(1)}
 .nc-icon{font-size:1.5rem;margin-bottom:1rem;display:block}
-.nc-label{font-family:'DM Mono',monospace;font-size:0.38rem;letter-spacing:3px;color:var(--red3);margin-bottom:0.4rem}
+.nc-label{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:3px;color:var(--red3);margin-bottom:0.4rem}
 .nc-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1px;color:var(--txt);margin-bottom:0.5rem}
 .nc-text{font-size:0.82rem;color:var(--txt4);line-height:1.65;font-weight:400}
 
@@ -181,7 +194,7 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .fcta-the{font-size:1rem;color:var(--yellow);letter-spacing:5px;display:block}
 .fcta-lol{font-size:4rem;color:var(--red);letter-spacing:-2px;display:block;line-height:0.9;text-shadow:0 4px 0 #6b1a08}
 .fcta-movie{font-size:1rem;color:var(--yellow);letter-spacing:5px;display:block}
-.fcta-sub{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:3px;color:var(--txt4);margin:1.2rem 0 2rem;position:relative;z-index:1}
+.fcta-sub{font-family:'DM Mono',monospace;font-size:0.69rem;letter-spacing:3px;color:var(--txt4);margin:1.2rem 0 2rem;position:relative;z-index:1}
 .cta-btns{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
 .btn-red{background:var(--red);color:#fff;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:3px;padding:13px 28px;transition:all 0.2s;border:2px solid var(--red)}
 .btn-red:hover{background:var(--red2);transform:translateY(-2px)}
@@ -192,11 +205,11 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4rem 5rem;position:relative;z-index:2}
 .footer-inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:0.85rem;color:var(--txt3);letter-spacing:2px}
-.footer-brand-sub{font-family:'DM Mono',monospace;font-size:0.38rem;letter-spacing:2px;color:var(--txt4);margin-top:2px}
+.footer-brand-sub{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:2px;color:var(--txt4);margin-top:2px}
 .footer-links{display:flex;gap:3px;flex-wrap:wrap}
-.footer-links a{font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:1.5px;color:var(--txt4);text-decoration:none;padding:3px 8px;border:1px solid rgba(245,240,234,0.04);transition:all 0.2s}
+.footer-links a{font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:1.5px;color:var(--txt4);text-decoration:none;padding:3px 8px;border:1px solid rgba(245,240,234,0.04);transition:all 0.2s}
 .footer-links a:hover{color:var(--txt3);border-color:var(--border)}
-.footer-copy{width:100%;font-family:'DM Mono',monospace;font-size:0.39rem;letter-spacing:1.5px;color:var(--txt4);padding-top:0.8rem;border-top:1px solid rgba(245,240,234,0.04);margin-top:0.5rem}
+.footer-copy{width:100%;font-family:'DM Mono',monospace;font-size:0.682rem;letter-spacing:1.5px;color:var(--txt4);padding-top:0.8rem;border-top:1px solid rgba(245,240,234,0.04);margin-top:0.5rem}
 
 /* ANIMATIONS */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
@@ -214,7 +227,11 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
   .network-bar{display:none}
   nav{top:0}
 }
+
+@media(max-width:700px){ .nav-title,.nav-pp{display:none} }
+h1.film-logo{margin:0;font-size:inherit;font-weight:inherit}
 </style>
+<link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">
 </head>
 <body>
 
@@ -270,11 +287,11 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       <span class="badge-status">NOW IN PRODUCTION</span>
     </div>
 
-    <div class="film-logo">
+    <h1 class="film-logo" aria-label="The LoL: The Movie">
       <span class="fl-the">THE</span>
       <span class="fl-lol">LOL</span>
       <span class="fl-movie">THE MOVIE</span>
-    </div>
+    </h1>
 
     <div class="hero-cast">
       <div class="cast-item">
@@ -336,7 +353,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       <iframe
         id="yt-iframe"
         src="about:blank"
-        data-src="https://www.youtube.com/embed/YVpt6FxCWZc_HERE?autoplay=0&rel=0&color=white&modestbranding=1"
+        data-video-id=""
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen
         title="The LoL: The Movie — Official Trailer"
@@ -344,10 +361,11 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       </iframe>
 
       <div class="yt-placeholder" id="yt-placeholder" onclick="loadVideo()">
+        <img class="yt-poster" src="/paizcorp/paizproductions/assets/img/thelolmovie-banner.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
         <div class="yt-placeholder-bg"></div>
         <div class="yt-play-btn"></div>
         <div class="yt-placeholder-text">OFFICIAL TRAILER</div>
-        <div class="yt-placeholder-sub">UPDATE VIDEO ID IN HTML TO EMBED</div>
+        <div class="yt-placeholder-sub">TRAILER COMING SOON</div>
       </div>
     </div>
   </div>
@@ -470,7 +488,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
   <p class="fcta-sub">A PAIZ PRODUCTIONS ORIGINAL · THE LEGEND OF LEGIONA · 2026</p>
   <div class="cta-btns">
     <a href="https://discord.gg/wX5XaWgdXx" class="btn-red" target="_blank" rel="noopener noreferrer">JOIN THE LOL DISCORD</a>
-    <a href="https://faizzzlol.github.io/thelol/" class="btn-out" target="_blank" rel="noopener noreferrer">VISIT THE LOL</a>
+    <a href="https://thelegendoflegiona.github.io/main/" class="btn-out" target="_blank" rel="noopener noreferrer">VISIT THE LOL</a>
     <a href="/paizcorp/paizproductions/" class="btn-out">PAIZ PRODUCTIONS</a>
   </div>
 </div>
@@ -485,7 +503,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
     <div class="footer-links">
       <a href="/paizcorp/paizproductions/">← PAIZ PRODUCTIONS</a>
       <a href="https://faizzzlol.github.io/paizcorp/">PAIZ® CORP</a>
-      <a href="https://faizzzlol.github.io/thelol/">THE LOL</a>
+      <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
       <a href="https://discord.gg/wX5XaWgdXx" target="_blank" rel="noopener noreferrer">DISCORD</a>
     </div>
     <div class="footer-copy">© 2026 PAIZ PRODUCTIONS · A PAIZ® CORP COMPANY · THE LEGEND OF LEGIONA · FOUNDED BY FAIZ4224</div>
@@ -501,13 +519,14 @@ window.addEventListener('scroll', () => {
 function loadVideo() {
   const iframe = document.getElementById('yt-iframe');
   const placeholder = document.getElementById('yt-placeholder');
-  const src = iframe.dataset.src;
-  if (src && !src.includes('YOUR_VIDEO_ID_HERE')) {
-    iframe.src = src + '&autoplay=1';
+  /* Put the YouTube video ID (the part after watch?v=) in data-video-id. */
+  const id = (iframe.dataset.videoId || '').trim();
+  if (/^[\w-]{11}$/.test(id)) {
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
     iframe.style.display = 'block';
     placeholder.style.display = 'none';
   } else {
-    placeholder.querySelector('.yt-placeholder-sub').textContent = 'SET YOUR VIDEO ID IN THE HTML FIRST';
+    placeholder.querySelector('.yt-placeholder-sub').textContent = 'TRAILER COMING SOON · FOLLOW PAIZ PRODUCTIONS ON DISCORD';
   }
 }
 
