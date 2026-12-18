@@ -2,6 +2,18 @@
 
 ## 2026-12
 
+### Paiz Industries joins the group
+- New company: **Paiz Industries** (SUB-07), high tech and military grade, at
+  `/paizcorp/paizindustries/`. It opens a fourth division, Defence & Advanced
+  Technology. Four programmes: Redstone & Automation, National Defence Grid,
+  The Paiz Arsenal, Aerospace & Mobility, all tested to "mil-spec".
+- Added to `group.json`, so every group bar shows it. The homepage now says
+  seven companies in four divisions (ecosystem map, network status, Division
+  04, timeline, founder, footer).
+- pAIz knows it in EN and BM ("Paiz Industries", "military grade", "syarikat
+  pertahanan", "sub-07"), and lists it with the other companies.
+- Share card: `assets/img/share/paizindustries.jpg`.
+
 ### TL Railways redesigned
 - New look for both TL Railways pages, built like station signage: white
   panels, livery navy, signal yellow, Overpass type. Line colours only ever

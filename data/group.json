@@ -22,6 +22,11 @@
       "id": "media-tech",
       "name": "Media & Technology",
       "summary": "Tells The LoL's story and runs its AI."
+    },
+    {
+      "id": "defence-tech",
+      "name": "Defence & Advanced Technology",
+      "summary": "High-tech systems and military-grade equipment for the nation."
     }
   ],
   "companies": [
@@ -96,6 +101,18 @@
       "path": "/paizcorp/pAIz",
       "color": "#3d4a8a",
       "summary": "The LoL's bilingual AI assistant (v6.0), also used on the gov site."
+    },
+    {
+      "code": "SUB-07",
+      "id": "paizindustries",
+      "name": "Paiz Industries",
+      "short": "PI",
+      "division": "defence-tech",
+      "status": "in-development",
+      "url": "https://faizzzlol.github.io/paizcorp/paizindustries/",
+      "path": "/paizcorp/paizindustries/",
+      "color": "#3a4a58",
+      "summary": "High-tech and defence company: redstone systems, defence systems, military-grade equipment and aerospace."
     }
   ],
   "network": [

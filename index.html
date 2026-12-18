@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#161410">
 <link rel="canonical" href="https://faizzzlol.github.io/paizcorp/">
 <link rel="icon" type="image/svg+xml" href="/paizcorp/assets/img/paizcorp-favicon.svg">
-<meta name="description" content="Paiz® Corp — The national conglomerate of The Legend of Legiona. Railways, construction, retail, film, and food.">
+<meta name="description" content="Paiz® Corp — The national conglomerate of The Legend of Legiona. Railways, construction, retail, food, film, AI and defence technology.">
 <meta property="og:title" content="Paiz® Corp">
-<meta property="og:description" content="The national conglomerate of The Legend of Legiona. Six companies in three divisions. One vision.">
+<meta property="og:description" content="The national conglomerate of The Legend of Legiona. Seven companies in four divisions. One vision.">
 <meta property="og:url" content="https://faizzzlol.github.io/paizcorp/">
 <meta property="og:image" content="https://faizzzlol.github.io/paizcorp/assets/img/share/paizcorp.jpg">
 <meta property="og:image:width" content="1200">
@@ -49,6 +49,7 @@
   --chick: #8a3a10;
   --thelol:#8B1A1A;
   --ai:    #3d4a8a;
+  --ind:   #3a4a58;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -176,7 +177,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .eco-corp-link:hover{background:rgba(42,102,71,0.15);color:#5cb880}
 
 /* Subsidiary nodes */
-.eco-subs-wrap{padding-left:2rem;border-left:1px solid rgba(255,255,255,0.05);margin-left:26px;margin-top:2px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.eco-subs-wrap{padding-left:2rem;border-left:1px solid rgba(255,255,255,0.05);margin-left:26px;margin-top:2px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
 .eco-sub{padding:1.2rem 1.5rem;border:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:10px;transition:background 0.2s;text-decoration:none;position:relative}
 .eco-sub:hover{background:rgba(255,255,255,0.05)}
 .eco-sub-badge{font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:2px;padding:2px 7px;border:1px solid;align-self:flex-start}
@@ -186,6 +187,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .eco-sub.s4 .eco-sub-badge{color:var(--prod);border-color:rgba(92,26,74,0.3);background:rgba(92,26,74,0.06)}
 .eco-sub.s5 .eco-sub-badge{color:var(--chick);border-color:rgba(138,58,16,0.3);background:rgba(138,58,16,0.06)}
 .eco-sub.s6 .eco-sub-badge{color:#8d9be0;border-color:rgba(61,74,138,0.45);background:rgba(61,74,138,0.12)}
+.eco-sub.s7 .eco-sub-badge{color:#8fb0c8;border-color:rgba(143,176,200,0.4);background:rgba(58,74,88,0.18)}
 .eco-sub-name{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:900;color:rgba(255,255,255,0.9);letter-spacing:-0.2px;line-height:1.2}
 .eco-sub-name em{font-style:italic;font-weight:400}
 .eco-sub.s1 .eco-sub-name em{color:var(--tlr)}
@@ -194,6 +196,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .eco-sub.s4 .eco-sub-name em{color:var(--prod)}
 .eco-sub.s5 .eco-sub-name em{color:var(--chick)}
 .eco-sub.s6 .eco-sub-name em{color:#8d9be0}
+.eco-sub.s7 .eco-sub-name em{color:#8fb0c8}
 .eco-sub-desc{font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.7;font-weight:300;flex:1}
 .eco-sub-status{display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:1.5px;color:var(--green-lt);margin-top:auto}
 .eco-sub-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green-lt);animation:blink 2.2s infinite;flex-shrink:0}
@@ -258,6 +261,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.prod::before{background:var(--prod)}
 .sub.chick::before{background:var(--chick)}
 .sub.ai::before{background:var(--ai)}
+.sub.ind::before{background:var(--ind)}
 .sub-bg{position:absolute;bottom:-15px;right:10px;font-family:'Playfair Display',serif;font-size:7rem;font-weight:900;color:rgba(22,20,16,0.61);line-height:1;pointer-events:none}
 .sub-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:2px;padding:2px 8px;border:1px solid;margin-bottom:1.3rem;align-self:flex-start}
 .sub.tlr  .sub-badge{border-color:rgba(42,102,71,0.3);color:var(--tlr);background:rgba(42,102,71,0.06)}
@@ -266,6 +270,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.prod .sub-badge{border-color:rgba(92,26,74,0.3);color:var(--prod);background:rgba(92,26,74,0.06)}
 .sub.chick .sub-badge{border-color:rgba(138,58,16,0.3);color:var(--chick);background:rgba(138,58,16,0.06)}
 .sub.ai    .sub-badge{border-color:rgba(61,74,138,0.3);color:var(--ai);background:rgba(61,74,138,0.06)}
+.sub.ind   .sub-badge{border-color:rgba(58,74,88,0.3);color:var(--ind);background:rgba(58,74,88,0.06)}
 .sub h3{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:900;letter-spacing:-0.5px;color:var(--txt);margin-bottom:0.5rem;line-height:1.15}
 .sub h3 em{font-style:italic;font-weight:400}
 .sub.tlr  h3 em{color:var(--tlr)}
@@ -274,6 +279,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.prod h3 em{color:var(--prod)}
 .sub.chick h3 em{color:var(--chick)}
 .sub.ai    h3 em{color:var(--ai)}
+.sub.ind   h3 em{color:var(--ind)}
 .sub-desc{font-size:0.9rem;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:1.8rem;flex:1}
 .sub-stats{display:flex;gap:22px;padding-top:1.1rem;border-top:1px solid var(--border);margin-bottom:1.4rem}
 .ss-val{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;display:block;line-height:1}
@@ -283,6 +289,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.prod .ss-val{color:var(--prod)}
 .sub.chick .ss-val{color:var(--chick)}
 .sub.ai    .ss-val{color:var(--ai)}
+.sub.ind   .ss-val{color:var(--ind)}
 .ss-key{font-family:'DM Mono',monospace;font-size:0.695rem;letter-spacing:2px;color:var(--faint);display:block;margin-top:3px}
 .sub-link{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:0.725rem;letter-spacing:2px;text-decoration:none;border-bottom:1px solid;padding-bottom:2px;transition:gap 0.2s;align-self:flex-start;margin-top:auto}
 .sub.tlr  .sub-link{color:var(--tlr);border-color:rgba(42,102,71,0.3)}
@@ -291,6 +298,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.prod .sub-link{color:var(--prod);border-color:rgba(92,26,74,0.3)}
 .sub.chick .sub-link{color:var(--chick);border-color:rgba(138,58,16,0.3)}
 .sub.ai    .sub-link{color:var(--ai);border-color:rgba(61,74,138,0.3)}
+.sub.ind   .sub-link{color:var(--ind);border-color:rgba(58,74,88,0.3)}
 /* Divisions (group structure, see data/group.json) */
 .division{margin-bottom:2.2rem}
 .division:last-child{margin-bottom:0}
@@ -299,6 +307,8 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .div-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;letter-spacing:-0.3px;color:var(--txt)}
 .div-sum{font-size:0.88rem;color:var(--muted);font-weight:300}
 .subs-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border2);border:1px solid var(--border)}
+.subs-solo{grid-template-columns:1fr}
+.sub.ind .si-pill{border-color:rgba(58,74,88,0.25)}
 .sub-link:hover{gap:14px}
 .sub-children{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:4px}
 .sc-item{display:flex;align-items:center;gap:8px;text-decoration:none;padding:4px 0;transition:gap 0.15s}
@@ -470,6 +480,7 @@ footer{background:var(--ink)}
     <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
     <a href="/paizcorp/paizproductions/">PAIZ PRODUCTIONS</a>
     <a href="/paizcorp/pAIz">pAIz</a>
+    <a href="/paizcorp/paizindustries/">PAIZ INDUSTRIES</a>
     <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
     <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
     <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
@@ -513,8 +524,8 @@ footer{background:var(--ink)}
 <section class="hero">
   <div class="hero-left">
     <div class="h-eyebrow">NATIONAL CONGLOMERATE · EST. 2023</div>
-    <h1>Six <em>companies.</em><br>One <span class="stroke">Vision.</span></h1>
-    <p class="hero-sub">Paiz® Corp is the national conglomerate of The Legend of Legiona — organised in three divisions: Infrastructure &amp; Transport, Consumer, and Media &amp; Technology. Built to serve The LoL. Built to last.</p>
+    <h1>Seven <em>companies.</em><br>One <span class="stroke">Vision.</span></h1>
+    <p class="hero-sub">Paiz® Corp is the national conglomerate of The Legend of Legiona — organised in four divisions: Infrastructure &amp; Transport, Consumer, Media &amp; Technology, and Defence &amp; Advanced Technology. Built to serve The LoL. Built to last.</p>
     <div class="hero-ctas">
       <a href="#ecosystem" class="btn-ink">VIEW ECOSYSTEM</a>
       <a href="#subsidiaries" class="btn-ghost">OUR COMPANIES</a>
@@ -525,7 +536,7 @@ footer{background:var(--ink)}
     <div class="hero-panel">
       <div class="hp-label">PAIZ® CORP — AT A GLANCE</div>
       <div class="hp-grid">
-        <div class="hp-stat"><span class="hps-val"><em>6</em></span><span class="hps-key">COMPANIES · 3 DIVISIONS</span></div>
+        <div class="hp-stat"><span class="hps-val"><em>7</em></span><span class="hps-key">COMPANIES · 4 DIVISIONS</span></div>
         <div class="hp-stat"><span class="hps-val">6+</span><span class="hps-key">PROJECTS</span></div>
         <div class="hp-stat"><span class="hps-val">4,800+</span><span class="hps-key">BLOCKS · TLSRL</span></div>
         <div class="hp-stat"><span class="hps-val">2023</span><span class="hps-key">FOUNDED</span></div>
@@ -547,6 +558,7 @@ footer{background:var(--ink)}
   <span class="ti">ISC · INTERNAL SECURITY CONTROL<span class="td"></span></span>
   <span class="ti">◆ DIAMOND ECONOMY<span class="td"></span></span>
   <span class="ti">pAIz v6.0 · SUB-06<span class="td"></span></span>
+  <span class="ti">PAIZ INDUSTRIES · MILITARY GRADE<span class="td"></span></span>
   <span class="ti">TL RAILWAYS<span class="td"></span></span>
   <span class="ti">PAIZ CONSTRUCTION<span class="td"></span></span>
   <span class="ti">PAIZ SHOP<span class="td"></span></span>
@@ -558,6 +570,7 @@ footer{background:var(--ink)}
   <span class="ti">ISC · INTERNAL SECURITY CONTROL<span class="td"></span></span>
   <span class="ti">◆ DIAMOND ECONOMY<span class="td"></span></span>
   <span class="ti">pAIz v6.0 · SUB-06<span class="td"></span></span>
+  <span class="ti">PAIZ INDUSTRIES · MILITARY GRADE<span class="td"></span></span>
 </div></div>
 
 <!-- ECOSYSTEM MAP -->
@@ -592,10 +605,10 @@ footer{background:var(--ink)}
           <div class="eco-corp-icon">P®</div>
           <div class="eco-corp-body">
             <div class="eco-name">Paiz<sup style="font-size:0.5em">®</sup> <em>Corp</em></div>
-            <div class="eco-desc">NATIONAL CONGLOMERATE · 6 COMPANIES · 3 DIVISIONS · CURRENT PAGE</div>
+            <div class="eco-desc">NATIONAL CONGLOMERATE · 7 COMPANIES · 4 DIVISIONS · CURRENT PAGE</div>
           </div>
           <div class="eco-corp-stats">
-            <div><span class="ecs-val">6</span><span class="ecs-key">COMPANIES</span></div>
+            <div><span class="ecs-val">7</span><span class="ecs-key">COMPANIES</span></div>
             <div><span class="ecs-val">6+</span><span class="ecs-key">PROJECTS</span></div>
           </div>
           <span class="eco-corp-link">CURRENT PAGE</span>
@@ -603,7 +616,7 @@ footer{background:var(--ink)}
 
         <!-- SUBSIDIARY NODES -->
         <div class="eco-subs-wrap">
-          <!-- 3 columns = 3 divisions: Infrastructure | Consumer | Media & Tech -->
+          <!-- 4 columns = 4 divisions: Infrastructure | Consumer | Media & Tech | Defence & Tech -->
           <a href="/paizcorp/paizconstruction/" class="eco-sub s2">
             <span class="eco-sub-badge">SUB-02 · INFRASTRUCTURE</span>
             <div class="eco-sub-name">Paiz <em>Construction</em></div>
@@ -625,6 +638,14 @@ footer{background:var(--ink)}
             <div class="eco-sub-name">Paiz <em>Productions</em></div>
             <div class="eco-sub-desc">Official film studio. Producing The LoL Movie, LoL Chronicles, and ISC: Classified. Three productions total.</div>
             <div class="eco-sub-status wip">IN PRODUCTION</div>
+            <span class="eco-sub-arrow">→</span>
+          </a>
+
+          <a href="/paizcorp/paizindustries/" class="eco-sub s7">
+            <span class="eco-sub-badge">SUB-07 · DEFENCE &amp; TECH</span>
+            <div class="eco-sub-name">Paiz <em>Industries</em></div>
+            <div class="eco-sub-desc">High tech, military grade. Redstone systems, national defence, mil-spec equipment and aerospace for The LoL.</div>
+            <div class="eco-sub-status wip">IN DEVELOPMENT</div>
             <span class="eco-sub-arrow">→</span>
           </a>
 
@@ -743,6 +764,12 @@ footer{background:var(--ink)}
         <div class="ns-site-url">faizzzlol.github.io/paizcorp/pAIz</div>
         <div class="ns-site-status">LIVE</div>
       </a>
+      <a href="/paizcorp/paizindustries/" class="ns-site">
+        <div class="ns-site-id">SUB-007</div>
+        <div class="ns-site-name">Paiz Industries</div>
+        <div class="ns-site-url">faizzzlol.github.io/paizcorp/paizindustries/</div>
+        <div class="ns-site-status">LIVE</div>
+      </a>
     </div>
   </div>
 </div>
@@ -756,7 +783,7 @@ footer{background:var(--ink)}
   <div class="as-right">
     <div class="asr-body">
       <p><strong>Paiz® Corp</strong> is the national conglomerate of The Legend of Legiona — the single entity responsible for building, operating, and maintaining the infrastructure and culture that powers The LoL's national ambition.</p>
-      <p>Founded by <strong>Faiz4224</strong>, Paiz® Corp runs six companies in three divisions: Infrastructure &amp; Transport (Paiz Construction, TL Railways), Consumer (Paiz Shop, Paiz Chicken), and Media &amp; Technology (Paiz Productions, pAIz).</p>
+      <p>Founded by <strong>Faiz4224</strong>, Paiz® Corp runs seven companies in four divisions: Infrastructure &amp; Transport (Paiz Construction, TL Railways), Consumer (Paiz Shop, Paiz Chicken), Media &amp; Technology (Paiz Productions, pAIz), and Defence &amp; Advanced Technology (Paiz Industries).</p>
     </div>
     <div class="values">
       <div class="val-item"><span class="vi-num">01</span><div class="vi-text"><h4>Build with Ambition</h4><p>Every project is the most ambitious version of itself.</p></div></div>
@@ -774,7 +801,7 @@ footer{background:var(--ink)}
         <div class="eyebrow">OUR COMPANIES</div>
         <h2>The Paiz® Corp <em>Family.</em></h2>
       </div>
-      <div class="sh-right">6 COMPANIES<br>3 DIVISIONS</div>
+      <div class="sh-right">7 COMPANIES<br>4 DIVISIONS</div>
     </div>
 
     <div class="division reveal">
@@ -903,6 +930,34 @@ footer{background:var(--ink)}
       </div>
     </div>
 
+    <div class="division reveal">
+      <div class="div-head">
+        <span class="div-code">DIVISION 04</span>
+        <span class="div-name">Defence &amp; Advanced Technology</span>
+        <span class="div-sum">High-tech systems and military-grade equipment for the nation.</span>
+      </div>
+      <div class="subs-pair subs-solo stagger">
+        <div class="sub ind">
+          <div class="sub-bg">07</div>
+          <div class="sub-badge">SUBSIDIARY-07 · DEFENCE &amp; HIGH TECH</div>
+          <h3>Paiz <em>Industries</em></h3>
+          <p class="sub-desc">The high-technology and defence company of Paiz® Corp. Paiz Industries designs redstone systems and automation, defends The LoL's landmarks, and builds military-grade equipment tested to one standard: mil-spec. Founded in 2026, with four programmes in development.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">4</span><span class="ss-key">PROGRAMMES</span></div>
+            <div><span class="ss-val">MIL-SPEC</span><span class="ss-key">GRADE</span></div>
+            <div><span class="ss-val">2026</span><span class="ss-key">EST.</span></div>
+          </div>
+          <div class="sub-items">
+            <span class="si-pill">PI-01 Redstone &amp; Automation</span>
+            <span class="si-pill">PI-02 Defence Grid</span>
+            <span class="si-pill">PI-03 Paiz Arsenal</span>
+            <span class="si-pill">PI-04 Aerospace &amp; Mobility</span>
+          </div>
+          <a href="/paizcorp/paizindustries/" class="sub-link" style="margin-top:1.2rem">VISIT PAIZ INDUSTRIES →</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1025,6 +1080,13 @@ footer{background:var(--ink)}
           <p>Paiz® Corp regroups its companies into Infrastructure &amp; Transport, Consumer, and Media &amp; Technology. Paiz Construction gets its own home page, pAIz v6.0 becomes the sixth company (SUB-06), and every company now shares one group bar and one company list.</p>
         </div>
       </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <div class="tl-body">
+          <h4>Paiz Industries Founded</h4>
+          <p>Paiz® Corp opens a fourth division, Defence &amp; Advanced Technology, with Paiz Industries (SUB-07) as its first company: redstone systems, national defence, military-grade equipment and aerospace, all built to mil-spec.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1035,14 +1097,14 @@ footer{background:var(--ink)}
     <div class="fl-tag">FOUNDER & CHAIRMAN</div>
     <div class="fl-name">Faiz4224</div>
     <div class="fl-role">FOUNDER, PAIZ® CORP · FIRST PRESIDENT, THE LOL</div>
-    <div class="fl-quote">"Six companies. One mission. Everything we build, we build for The LoL."</div>
+    <div class="fl-quote">"Seven companies. One mission. Everything we build, we build for The LoL."</div>
   </div>
   <div class="f-right">
     <div class="fr-tag">ABOUT THE FOUNDER</div>
     <div class="fr-title">The mind behind <em>Paiz® Corp.</em></div>
     <div class="fr-body">
       <p><strong>Faiz4224</strong> founded Paiz® Corp as The LoL's answer to one question: how do you build a self-sufficient sovereign nation from nothing? The answer — a national conglomerate spanning every sector the nation needs.</p>
-      <p>As First President of The Legend of Legiona, Faiz4224 proposed the TLSRL railway, commissioned the TLCC Twin Towers, established TL Railways, launched Paiz Shop, greenlit The LoL Movie through Paiz Productions, opened Paiz Chicken, and built pAIz. Every company exists to serve The LoL's citizens.</p>
+      <p>As First President of The Legend of Legiona, Faiz4224 proposed the TLSRL railway, commissioned the TLCC Twin Towers, established TL Railways, launched Paiz Shop, greenlit The LoL Movie through Paiz Productions, opened Paiz Chicken, built pAIz, and founded Paiz Industries. Every company exists to serve The LoL's citizens.</p>
     </div>
   </div>
 </div>
@@ -1053,7 +1115,7 @@ footer{background:var(--ink)}
     <div>
       <div class="ft-brand">Paiz<span class="reg">®</span> Corp</div>
       <div class="ft-tag">NATIONAL CONGLOMERATE OF THE LEGEND OF LEGIONA</div>
-      <p class="ft-desc">Construction. Railways. Retail. Food. Film. AI. Building the infrastructure and culture of The LoL since 2023.</p>
+      <p class="ft-desc">Construction. Railways. Retail. Food. Film. AI. Defence tech. Building the infrastructure and culture of The LoL since 2023.</p>
     </div>
     <div class="ft-col">
       <h5>COMPANIES</h5>
@@ -1063,6 +1125,7 @@ footer{background:var(--ink)}
       <a href="/paizcorp/paizchicken/">Paiz Chicken</a>
       <a href="/paizcorp/paizproductions/">Paiz Productions</a>
       <a href="/paizcorp/pAIz">pAIz</a>
+      <a href="/paizcorp/paizindustries/">Paiz Industries</a>
     </div>
     <div class="ft-col">
       <h5>PRODUCTIONS</h5>
