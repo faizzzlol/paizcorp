@@ -2,6 +2,19 @@
 
 ## 2026-12
 
+### TL Railways redesigned
+- New look for both TL Railways pages, built like station signage: white
+  panels, livery navy, signal yellow, Overpass type. Line colours only ever
+  mean a line.
+- Home page: a live departure board (next trains in your local time), a
+  network map you can filter by line, the four lines with their stations,
+  the TLSRL drawn to scale, and a "Which train should I take?" guide.
+- TLSRL route documentation: to-scale Phase 1 strip, the interactive route
+  map recoloured as a dark control-room screen with bigger labels and a key,
+  layer buttons that tell screen readers whether they're on, sentence-case
+  segment table, station cards styled as platform name signs.
+- Both pages: 0 axe accessibility issues, no sideways scroll at 375px.
+
 ### TL Railways moved into Paiz Corp
 - TL Railways now lives at `/paizcorp/tlrailways/` with the other companies,
   and its TLSRL route documentation at `/paizcorp/tlrailways/tlsrl`.

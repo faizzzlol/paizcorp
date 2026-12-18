@@ -3,102 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TLSRL — The LoL–Spawn Railway Link · Route Documentation</title>
-<meta name="description" content="Full route documentation for TLSRL, The LoL–Spawn Railway Link — stations, segments, bridges, tunnels, and the interactive route map.">
-<meta property="og:title" content="TLSRL — The LoL–Spawn Railway Link">
-<meta property="og:description" content="Full route documentation for TLSRL — stations, segments, bridges, tunnels, and the interactive route map.">
+<title>TLSRL route documentation · TL Railways</title>
+<meta name="description" content="Route documentation for the TLSRL, The LoL–Spawn Railway Link: interactive route map, every segment with in-world block coordinates, stations, bridges and tunnels.">
+<meta name="theme-color" content="#12305a">
+<link rel="canonical" href="https://faizzzlol.github.io/paizcorp/tlrailways/tlsrl">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paiz® Corp">
+<meta property="og:title" content="TLSRL route documentation · TL Railways">
+<meta property="og:description" content="The LoL–Spawn Railway Link: route map, segments, stations, bridges and tunnels, measured in-world.">
 <meta property="og:url" content="https://faizzzlol.github.io/paizcorp/tlrailways/tlsrl">
 <meta property="og:image" content="https://faizzzlol.github.io/paizcorp/assets/img/share/tlsrl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Legend of Legiona">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TLSRL — The LoL–Spawn Railway Link">
-<meta name="twitter:description" content="Full route documentation for TLSRL — stations, segments, bridges, tunnels, and the interactive route map.">
+<meta name="twitter:title" content="TLSRL route documentation · TL Railways">
+<meta name="twitter:description" content="The LoL–Spawn Railway Link: route map, segments, stations, bridges and tunnels, measured in-world.">
 <meta name="twitter:image" content="https://faizzzlol.github.io/paizcorp/assets/img/share/tlsrl.jpg">
 <link rel="icon" type="image/png" href="/paizcorp/tlrailways/assets/img/TLSRL_LOGO.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/paizcorp/tlrailways/assets/css/tlsrl.css">
 <link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">
-</head>
 <script type="module" src="https://thelegendoflegiona.github.io/gov/assets/js/stats.js"></script>
+</head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-links">
-    <a href="/paizcorp/">PAIZ® CORP</a>
-    <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
-    <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
-    <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
-    <a href="/paizcorp/tlrailways/">TL RAILWAYS</a>
-    <a href="/paizcorp/tlrailways/tlsrl" class="here" aria-current="page">TLSRL</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Paiz® Corp group bar (rebuilt from data/group.json by group-bar.js) -->
+<div class="groupbar">
+  <div class="wrap groupbar-in">
+    <span class="groupbar-label">Paiz® Corp group</span>
+    <nav class="groupbar-links" aria-label="Paiz Corp companies" data-paiz-group-links data-current="tlrailways" data-current-class="is-here">
+      <a href="/paizcorp/">PAIZ® CORP</a>
+      <a href="/paizcorp/paizconstruction/">PAIZ CONSTRUCTION</a>
+      <a href="/paizcorp/tlrailways/" class="is-here">TL RAILWAYS</a>
+      <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
+      <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
+      <a href="/paizcorp/paizproductions/">PAIZ PRODUCTIONS</a>
+      <a href="/paizcorp/pAIz">pAIz</a>
+    </nav>
   </div>
 </div>
 
-<nav>
-  <a href="/paizcorp/tlrailways/tlsrl" class="nav-brand">
-    <div class="nav-mark"><img src="/paizcorp/tlrailways/assets/img/TLSRL_LOGO.png" alt="TLSRL Logo" class="nav-logo"></div>
-    <div><span class="nav-bname">TLSRL</span><span class="nav-bsub">ROUTE DOCUMENTATION</span></div>
-  </a>
-  <div class="nav-links">
-    <a href="#map" class="on">MAP</a>
-    <a href="#segments">SEGMENTS</a>
-    <a href="#stations">STATIONS</a>
-    <a href="#infrastructure">INFRASTRUCTURE</a>
+<header class="site-head">
+  <div class="wrap site-head-in">
+    <a class="brand" href="/paizcorp/tlrailways/">
+      <img src="/paizcorp/tlrailways/assets/img/tl-wordmark.png" alt="" width="356" height="136">
+      <span class="brand-text"><strong>TL Railways</strong><span>A Paiz® Corp company</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Route documentation">
+      <a href="#map">Map</a>
+      <a href="#segments">Segments</a>
+      <a href="#stations">Stations</a>
+      <a href="#infrastructure">Structures</a>
+      <a href="/paizcorp/tlrailways/" class="site-nav-strong">TL Railways home</a>
+    </nav>
   </div>
-  <div class="nav-right">
-    <div class="spill"><div class="spill-dot"></div> PHASE 01 ACTIVE</div>
-    <a href="/paizcorp/tlrailways/" class="nav-back">← SYSTEM PORTAL</a>
-  </div>
-</nav>
+</header>
 
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-eye">TLSRL // ALTAËR ERA // PHASE 01 PUBLIC</div>
-    <h1>The LoL–Spawn<br><em>Railway Link.</em></h1>
-    <p class="hero-sub">Full route documentation for the TLSRL arterial line across Skyxion. Measured block coordinates, segment analysis, station profiles, and infrastructure inventory.</p>
-    <div class="hero-chips">
-      <div class="chip chip-grn"><span>●</span> PHASE 01 ONLINE</div>
-      <div class="chip chip-grn">3 STATIONS · 2 SPURS</div>
-      <div class="chip chip-gold">PAIZ CORP LINKS MAPPED</div>
-    </div>
-  </div>
-</div>
+<main id="main">
 
-<div class="stats">
-  <div class="stats-inner">
-    <div class="stat"><span class="sv"><em>1,403</em></span><span class="sk">Blocks · Spawn → Malacca</span></div>
-    <div class="stat"><span class="sv">2,589</span><span class="sk">Blocks · Spawn → Valley</span></div>
-    <div class="stat"><span class="sv">9</span><span class="sk">Bridges on Main Line</span></div>
-    <div class="stat"><span class="sv">2</span><span class="sk">Tunnels · Phase 01</span></div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════════════
-     MAP SECTION
-════════════════════════════════════════ -->
-<section class="sec" id="map">
-  <div class="inner reveal">
-    <div class="sec-head">
+<!-- HERO: title + to-scale line diagram of Phase 1 -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <img class="hero-mark" src="/paizcorp/tlrailways/assets/img/tlsrl-mark.png" alt="TLSRL logo" width="349" height="268">
       <div>
-        <div class="eye">Interactive Route Map · Proportional Layout</div>
-        <h2>Route <em>Network Map.</em></h2>
+        <p class="crumb"><a href="/paizcorp/tlrailways/">TL Railways</a> <span aria-hidden="true">/</span> TLSRL</p>
+        <h1>TLSRL route documentation</h1>
+        <p class="hero-sub">The LoL–Spawn Railway Link, measured block by block in Skyxion: Altaër. This page covers Phase 1, the built section from Spawn Station west to Valley Station.</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>Phase 1 open, Phase 2 proposed</p>
       </div>
-      <div class="sec-meta">HOVER FEATURES FOR INFO<br>SCROLL / PINCH TO ZOOM · DRAG TO PAN</div>
+    </div>
+
+    <figure class="strip" aria-labelledby="strip-cap">
+      <div class="strip-track">
+        <ol class="strip-stops">
+          <li style="--at:0"><b>Spawn</b><span>0</span></li>
+          <li style="--at:54.2"><b>Malacca</b><span>1,403</span></li>
+          <li style="--at:100" class="is-end"><b>Valley</b><span>2,589</span></li>
+        </ol>
+      </div>
+      <figcaption id="strip-cap">Phase 1 drawn to scale. Distance from Spawn Station along the track, in blocks.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="facts" aria-label="Phase 1 in numbers">
+  <dl class="wrap facts-list">
+    <div><dt>Spawn to Malacca</dt><dd>1,403 <small>blocks</small></dd></div>
+    <div><dt>Spawn to Valley</dt><dd>2,589 <small>blocks</small></dd></div>
+    <div><dt>Bridges on the main line</dt><dd>9</dd></div>
+    <div><dt>Tunnels</dt><dd>2</dd></div>
+  </dl>
+</section>
+
+<!-- MAP -->
+<section class="section" id="map">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <h2>Route map</h2>
+      <p>Drawn from in-world coordinates. Hover or tap a station, bridge or tunnel for details. Scroll or pinch to zoom, drag to move.</p>
     </div>
 
     <div class="map-shell">
-      <!-- Layer toggles toolbar -->
-      <div class="map-toolbar">
-        <span class="map-toolbar-label">LAYERS</span>
-        <button class="layer-btn on" data-layer="main">MAIN LINE</button>
-        <button class="layer-btn on" data-layer="bridges">BRIDGES</button>
-        <button class="layer-btn on" data-layer="tunnels">TUNNELS</button>
-        <button class="layer-btn on" data-layer="water">WATER</button>
-        <button class="layer-btn on" data-layer="spurs">SPURS</button>
-        <button class="layer-btn on" data-layer="planned">PHASE 02</button>
-        <button class="layer-btn on" data-layer="landmarks">LANDMARKS</button>
+      <div class="map-toolbar" role="group" aria-label="Map layers">
+        <span class="map-toolbar-label">Show</span>
+        <button class="layer-btn on" data-layer="main" aria-pressed="true">Main line</button>
+        <button class="layer-btn on" data-layer="bridges" aria-pressed="true">Bridges</button>
+        <button class="layer-btn on" data-layer="tunnels" aria-pressed="true">Tunnels</button>
+        <button class="layer-btn on" data-layer="water" aria-pressed="true">Water</button>
+        <button class="layer-btn on" data-layer="spurs" aria-pressed="true">Spurs</button>
+        <button class="layer-btn on" data-layer="planned" aria-pressed="true">Phase 2</button>
+        <button class="layer-btn on" data-layer="landmarks" aria-pressed="true">Landmarks</button>
       </div>
 
       <!-- Map area -->
@@ -110,13 +129,15 @@
             svgY = 60 + (mcZ  −  79.5) × 0.5263
           Anchor check: Spawn(1002,135) · Malacca(479,401) · Valley(148,695)
         -->
-        <svg id="route-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760">
+        <svg id="route-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="route-svg-t route-svg-d">
+          <title id="route-svg-t">TLSRL Phase 1 route map</title>
+          <desc id="route-svg-d">The main line runs west from Spawn Station through Tunnel 1, over an unnamed river and strait, across the ocean bridge complex, south to Malacca Station, over The LoL River three times, and west into the Valley Tunnel where Valley Station sits. The private Paiz Corp spur leaves north near Spawn, the Malacca Port spur leaves west near Malacca, and Phase 2 is proposed east of Spawn.</desc>
           <defs>
             <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse">
-              <path d="M50,0L0,0 0,50" fill="none" stroke="rgba(52,160,106,0.03)" stroke-width="0.5"/>
+              <path d="M50,0L0,0 0,50" fill="none" stroke="rgba(63,208,143,0.03)" stroke-width="0.5"/>
             </pattern>
             <pattern id="g2" width="250" height="250" patternUnits="userSpaceOnUse">
-              <path d="M250,0L0,0 0,250" fill="none" stroke="rgba(52,160,106,0.065)" stroke-width="1"/>
+              <path d="M250,0L0,0 0,250" fill="none" stroke="rgba(63,208,143,0.065)" stroke-width="1"/>
             </pattern>
             <filter id="f-glow">
               <feGaussianBlur stdDeviation="4" result="b"/>
@@ -127,19 +148,19 @@
               <feComposite in="SourceGraphic" in2="b" operator="over"/>
             </filter>
             <marker id="arw" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <polygon points="0 0,8 3,0 6" fill="rgba(52,160,106,0.4)"/>
+              <polygon points="0 0,8 3,0 6" fill="rgba(63,208,143,0.4)"/>
             </marker>
             <clipPath id="clip"><rect width="1400" height="760"/></clipPath>
           </defs>
 
-          <rect width="1400" height="760" fill="#07080b"/>
+          <rect width="1400" height="760" fill="#0b2140"/>
           <rect width="1400" height="760" fill="url(#g1)"/>
           <rect width="1400" height="760" fill="url(#g2)"/>
 
           <!-- Subtle reference vertical lines at each station X -->
-          <line x1="1002" y1="0" x2="1002" y2="760" stroke="rgba(52,160,106,0.04)" stroke-width="1" stroke-dasharray="3,8"/>
-          <line x1="479"  y1="0" x2="479"  y2="760" stroke="rgba(52,160,106,0.04)" stroke-width="1" stroke-dasharray="3,8"/>
-          <line x1="148"  y1="0" x2="148"  y2="760" stroke="rgba(52,160,106,0.03)" stroke-width="1" stroke-dasharray="3,8"/>
+          <line x1="1002" y1="0" x2="1002" y2="760" stroke="rgba(63,208,143,0.04)" stroke-width="1" stroke-dasharray="3,8"/>
+          <line x1="479"  y1="0" x2="479"  y2="760" stroke="rgba(63,208,143,0.04)" stroke-width="1" stroke-dasharray="3,8"/>
+          <line x1="148"  y1="0" x2="148"  y2="760" stroke="rgba(63,208,143,0.03)" stroke-width="1" stroke-dasharray="3,8"/>
 
           <g id="map-g" clip-path="url(#clip)">
 
@@ -148,30 +169,30 @@
             ────────────────────────────── -->
             <g id="layer-water">
               <!-- Unnamed River (Z≈222, rail E-W, river N-S) -->
-              <rect x="911" y="118" width="28" height="34" rx="3" fill="rgba(65,130,230,0.14)"/>
+              <rect x="911" y="118" width="28" height="34" rx="3" fill="rgba(110,162,255,0.14)"/>
               <!-- Unnamed Strait (Z≈290, wide body) -->
-              <rect x="721" y="154" width="134" height="34" rx="3" fill="rgba(65,130,230,0.09)"/>
+              <rect x="721" y="154" width="134" height="34" rx="3" fill="rgba(110,162,255,0.09)"/>
               <!-- Ocean flanking the bridge complex -->
-              <rect x="566" y="183" width="54" height="157" rx="4" fill="rgba(65,130,230,0.07)"/>
+              <rect x="566" y="183" width="54" height="157" rx="4" fill="rgba(110,162,255,0.07)"/>
               <!-- Malacca River 1 (Z=671-688) -->
-              <rect x="462" y="369" width="34" height="14" rx="2" fill="rgba(65,130,230,0.16)"/>
+              <rect x="462" y="369" width="34" height="14" rx="2" fill="rgba(110,162,255,0.16)"/>
               <!-- Malacca River 2 (Z=780-808) -->
-              <rect x="462" y="426" width="34" height="21" rx="2" fill="rgba(65,130,230,0.16)"/>
+              <rect x="462" y="426" width="34" height="21" rx="2" fill="rgba(110,162,255,0.16)"/>
               <!-- The LoL River 1 (Z=933-1038, large) -->
-              <rect x="462" y="507" width="34" height="59" rx="2" fill="rgba(65,130,230,0.18)"/>
+              <rect x="462" y="507" width="34" height="59" rx="2" fill="rgba(110,162,255,0.18)"/>
               <!-- LoL River 2 (west crossing, Z=1182) -->
-              <rect x="432" y="629" width="37" height="24" rx="2" fill="rgba(65,130,230,0.16)"/>
+              <rect x="432" y="629" width="37" height="24" rx="2" fill="rgba(110,162,255,0.16)"/>
               <!-- LoL River 3 (Z=1249-1309) -->
-              <rect x="337" y="672" width="24" height="38" rx="2" fill="rgba(65,130,230,0.16)"/>
+              <rect x="337" y="672" width="24" height="38" rx="2" fill="rgba(110,162,255,0.16)"/>
               <!-- Paiz Corp spur strait (Z=131-159) -->
-              <rect x="936" y="83" width="26" height="22" rx="2" fill="rgba(65,130,230,0.10)"/>
+              <rect x="936" y="83" width="26" height="22" rx="2" fill="rgba(110,162,255,0.10)"/>
               <!-- Port spur small river -->
-              <rect x="454" y="333" width="12" height="19" rx="2" fill="rgba(65,130,230,0.11)"/>
+              <rect x="454" y="333" width="12" height="19" rx="2" fill="rgba(110,162,255,0.11)"/>
               <!-- Water labels (subtle) -->
-              <text x="925" y="113" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="rgba(80,140,230,0.4)" letter-spacing="1">RIVER</text>
-              <text x="788" y="150" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="rgba(80,140,230,0.35)" letter-spacing="1">UNNAMED STRAIT</text>
-              <text x="575" y="265" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(80,140,230,0.3)" letter-spacing="1" writing-mode="tb">OCEAN</text>
-              <text x="447" y="540" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="rgba(80,140,230,0.4)" letter-spacing="1">THE LOL RIVER</text>
+              <text x="925" y="113" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(140,185,255,0.75)">River</text>
+              <text x="788" y="150" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(140,185,255,0.75)">Unnamed strait</text>
+              <text x="575" y="265" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(140,185,255,0.75)" writing-mode="tb">Ocean</text>
+              <text x="447" y="540" text-anchor="end" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(140,185,255,0.75)">The LoL River</text>
             </g>
 
             <!-- ──────────────────────────────
@@ -179,12 +200,12 @@
             ────────────────────────────── -->
             <g id="layer-planned">
               <path d="M1002,135 L1162,135 L1162,120 L1360,120"
-                    stroke="rgba(52,160,106,0.3)" stroke-width="2" stroke-dasharray="10,6"
+                    stroke="rgba(63,208,143,0.3)" stroke-width="2" stroke-dasharray="10,6"
                     fill="none" marker-end="url(#arw)"/>
               <!-- Bridge on Phase 02 -->
               <path d="M1039,135 L1070,135" stroke="rgba(100,170,255,0.28)" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <text x="1090" y="112" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(52,160,106,0.32)" letter-spacing="1">PHASE 02 — PROPOSED</text>
-              <text x="1356" y="112" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(52,160,106,0.25)" letter-spacing="0.5">→ MANSION (~X:−1817)</text>
+              <text x="1090" y="112" font-family="Overpass Mono,monospace" font-size="10.5" fill="rgba(63,208,143,0.75)">Phase 2, proposed</text>
+              <text x="1356" y="112" text-anchor="end" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">to Mansion (~X:−1817)</text>
               <!-- Invisible wide hit area for tooltip -->
               <path class="feat-hover" data-feat="ph2"
                     d="M1002,125 L1162,125 L1162,112 L1360,112 L1360,130 L1162,130 L1162,147 L1002,147 Z"
@@ -196,28 +217,28 @@
             ────────────────────────────── -->
             <g id="layer-spurs">
               <!-- Paiz Corp spur (gold dotted, going north) X=34.5: svgX=949 -->
-              <path d="M949,135 L949,60" stroke="#c9a84c" stroke-width="2.5" stroke-dasharray="3,5" fill="none" opacity="0.8"/>
+              <path d="M949,135 L949,60" stroke="#ffd21f" stroke-width="2.5" stroke-dasharray="3,5" fill="none" opacity="0.8"/>
               <!-- Paiz Corp spur bridge -->
               <path d="M949,104 L949,84" stroke="rgba(150,205,255,0.4)" stroke-width="4" stroke-linecap="round" fill="none"/>
               <!-- TLSRL border tick -->
-              <line x1="942" y1="62" x2="956" y2="62" stroke="rgba(201,168,76,0.45)" stroke-width="1.5"/>
-              <text x="960" y="66" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(201,168,76,0.4)" letter-spacing="0.5">TLSRL BORDER</text>
+              <line x1="942" y1="62" x2="956" y2="62" stroke="rgba(255,210,31,0.45)" stroke-width="1.5"/>
+              <text x="960" y="66" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(255,210,31,0.75)">TLSRL border</text>
 
               <!-- Malacca Port Spurline (blue dashed, west) -->
               <!-- Path: (479,362)→(479,360)→(473,360)→(473,343)→(326,343) -->
               <path d="M479,362 L479,359 L473,359 L473,343 L326,343"
-                    stroke="#4182e6" stroke-width="2.5" stroke-dasharray="7,4" fill="none" opacity="0.85"/>
+                    stroke="#6ea2ff" stroke-width="2.5" stroke-dasharray="7,4" fill="none" opacity="0.85"/>
               <path d="M461,343 L458,343" stroke="rgba(150,205,255,0.5)" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <circle cx="326" cy="343" r="4" fill="none" stroke="#4182e6" stroke-width="1.5" opacity="0.6"/>
-              <text x="322" y="335" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="rgba(65,130,230,0.55)" letter-spacing="0.5">PORT END (U/C)</text>
+              <circle cx="326" cy="343" r="4" fill="none" stroke="#6ea2ff" stroke-width="1.5" opacity="0.6"/>
+              <text x="322" y="335" text-anchor="end" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(110,162,255,0.75)">Port end (being built)</text>
 
               <!-- Paiz Corp interchange marker -->
-              <circle cx="949" cy="135" r="6" fill="#07080b" stroke="#c9a84c" stroke-width="2"/>
-              <circle cx="949" cy="135" r="2.5" fill="#c9a84c" opacity="0.8"/>
+              <circle cx="949" cy="135" r="6" fill="#0b2140" stroke="#ffd21f" stroke-width="2"/>
+              <circle cx="949" cy="135" r="2.5" fill="#ffd21f" opacity="0.8"/>
 
               <!-- Port spur interchange marker -->
-              <circle cx="479" cy="362" r="6" fill="#07080b" stroke="#4182e6" stroke-width="2"/>
-              <circle cx="479" cy="362" r="2.5" fill="#4182e6" opacity="0.8"/>
+              <circle cx="479" cy="362" r="6" fill="#0b2140" stroke="#6ea2ff" stroke-width="2"/>
+              <circle cx="479" cy="362" r="2.5" fill="#6ea2ff" opacity="0.8"/>
 
               <!-- Hover hit areas for spurs -->
               <path class="feat-hover" data-feat="paiz-spur"
@@ -234,11 +255,11 @@
             <g id="layer-main">
               <!-- Glow -->
               <path d="M1002,135 L913,135 L913,171 L726,171 L642,171 L642,183 L629,183 L629,188 L613,188 L613,252 L600,252 L600,333 L600,352 L551,352 L551,355 L485,355 L485,362 L479,362 L479,641 L433,641 L433,671 L349,671 L349,710 L273,710 L273,702 L243,702 L243,695 L80,695"
-                    stroke="rgba(52,160,106,0.12)" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    stroke="rgba(63,208,143,0.12)" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               <!-- Solid track -->
               <path id="main-path"
                     d="M1002,135 L913,135 L913,171 L726,171 L642,171 L642,183 L629,183 L629,188 L613,188 L613,252 L600,252 L600,333 L600,352 L551,352 L551,355 L485,355 L485,362 L479,362 L479,641 L433,641 L433,671 L349,671 L349,710 L273,710 L273,702 L243,702 L243,695 L80,695"
-                    stroke="#34a06a" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    stroke="#3fd08f" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
 
             <!-- ──────────────────────────────
@@ -276,21 +297,21 @@
             ────────────────────────────── -->
             <g id="layer-tunnels">
               <!-- Tunnel #01 -->
-              <path d="M975,135 L950,135" stroke="#0b0d12" stroke-width="7.5" fill="none" stroke-linecap="round"/>
-              <path d="M975,135 L950,135" stroke="rgba(52,160,106,0.42)" stroke-width="3" stroke-dasharray="4,3" fill="none"/>
-              <rect x="971" y="130" width="5" height="10" rx="1" fill="#34a06a" opacity="0.5"/>
-              <rect x="949" y="130" width="5" height="10" rx="1" fill="#34a06a" opacity="0.5"/>
+              <path d="M975,135 L950,135" stroke="#06142a" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+              <path d="M975,135 L950,135" stroke="rgba(63,208,143,0.42)" stroke-width="3" stroke-dasharray="4,3" fill="none"/>
+              <rect x="971" y="130" width="5" height="10" rx="1" fill="#3fd08f" opacity="0.5"/>
+              <rect x="949" y="130" width="5" height="10" rx="1" fill="#3fd08f" opacity="0.5"/>
               <path class="feat-hover" data-feat="tun-01" d="M949,127 L980,127 L980,143 L949,143 Z" fill="transparent" style="cursor:pointer"/>
 
               <!-- Valley Tunnel -->
-              <path d="M197,695 L80,695" stroke="#0b0d12" stroke-width="7.5" fill="none" stroke-linecap="round"/>
-              <path d="M197,695 L80,695" stroke="rgba(52,160,106,0.42)" stroke-width="3" stroke-dasharray="4,3" fill="none"/>
-              <rect x="193" y="690" width="5" height="10" rx="1" fill="#34a06a" opacity="0.5"/>
+              <path d="M197,695 L80,695" stroke="#06142a" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+              <path d="M197,695 L80,695" stroke="rgba(63,208,143,0.42)" stroke-width="3" stroke-dasharray="4,3" fill="none"/>
+              <rect x="193" y="690" width="5" height="10" rx="1" fill="#3fd08f" opacity="0.5"/>
               <path class="feat-hover" data-feat="tun-valley" d="M80,687 L202,687 L202,703 L80,703 Z" fill="transparent" style="cursor:pointer"/>
 
               <!-- Tunnel labels -->
-              <text x="963" y="124" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(52,160,106,0.38)" letter-spacing="0.5">TUNNEL #01</text>
-              <text x="139" y="683" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(52,160,106,0.35)" letter-spacing="0.5">VALLEY TUNNEL</text>
+              <text x="975" y="152" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">Tunnel 1</text>
+              <text x="139" y="716" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">Valley Tunnel</text>
             </g>
 
             <!-- ──────────────────────────────
@@ -298,22 +319,22 @@
             ────────────────────────────── -->
             <g id="layer-landmarks">
               <!-- Phase 1 border -->
-              <line x1="80" y1="685" x2="80" y2="706" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
-              <text x="85" y="702" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(201,168,76,0.4)" letter-spacing="0.5">PH.1 BORDER</text>
+              <line x1="80" y1="685" x2="80" y2="706" stroke="rgba(255,210,31,0.5)" stroke-width="1.5"/>
+              <text x="84" y="738" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(255,210,31,0.75)">Phase 1 border</text>
 
               <!-- Culverts -->
-              <rect x="399" y="667" width="10" height="8" rx="1" fill="none" stroke="rgba(232,234,240,0.18)" stroke-width="1"/>
-              <rect x="289" y="706" width="8" height="8" rx="1" fill="none" stroke="rgba(232,234,240,0.18)" stroke-width="1"/>
+              <rect x="399" y="667" width="10" height="8" rx="1" fill="none" stroke="rgba(220,230,245,0.18)" stroke-width="1"/>
+              <rect x="289" y="706" width="8" height="8" rx="1" fill="none" stroke="rgba(220,230,245,0.18)" stroke-width="1"/>
 
               <!-- LoL Fall landmark -->
               <!-- X=-916.5,Z=1188.5 → svgX=396, svgY=60+1109*0.5263=643 -->
-              <circle class="feat-hover" data-feat="lol-fall" cx="396" cy="643" r="5" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.5)" stroke-width="1" style="cursor:pointer"/>
-              <text x="389" y="638" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(201,168,76,0.45)" letter-spacing="0.5">LOL FALL</text>
+              <circle class="feat-hover" data-feat="lol-fall" cx="396" cy="643" r="5" fill="rgba(255,210,31,0.2)" stroke="rgba(255,210,31,0.5)" stroke-width="1" style="cursor:pointer"/>
+              <text x="389" y="638" text-anchor="end" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(255,210,31,0.75)">LoL Fall</text>
 
               <!-- Cherry Blossom Biome National Park -->
               <!-- X=-699.5,Z=1176.5 → svgX=522, svgY=60+1097*0.5263=637 -->
               <circle class="feat-hover" data-feat="cherry" cx="522" cy="637" r="5" fill="rgba(255,140,190,0.2)" stroke="rgba(255,140,190,0.5)" stroke-width="1" style="cursor:pointer"/>
-              <text x="529" y="641" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(255,140,190,0.45)" letter-spacing="0.5">CHERRY BLOSSOM PARK</text>
+              <text x="529" y="641" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(255,140,190,0.75)">Cherry Blossom Park</text>
             </g>
 
             <!-- ──────────────────────────────
@@ -324,85 +345,93 @@
               <!-- SPAWN STATION  (1002, 135) -->
               <g class="stn-group" id="stn-spawn" data-stn="spawn" style="cursor:pointer">
                 <!-- Pulse ring -->
-                <circle cx="1002" cy="135" r="14" fill="rgba(52,160,106,0.15)" class="stn-ring-grn"/>
+                <circle cx="1002" cy="135" r="14" fill="rgba(63,208,143,0.15)" class="stn-ring-grn"/>
                 <!-- Outer ring -->
-                <circle cx="1002" cy="135" r="10" fill="#07080b" stroke="#34a06a" stroke-width="2.5"/>
+                <circle cx="1002" cy="135" r="10" fill="#0b2140" stroke="#3fd08f" stroke-width="2.5"/>
                 <!-- Inner dot -->
-                <circle cx="1002" cy="135" r="4.5" fill="#34a06a"/>
+                <circle cx="1002" cy="135" r="4.5" fill="#3fd08f"/>
                 <!-- Label -->
-                <text x="1002" y="116" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#e8eaf0" letter-spacing="0.5">SPAWN STA.</text>
-                <text x="1002" y="106" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#34a06a" letter-spacing="0.5">X:125 · Z:222</text>
+                <text x="1002" y="116" text-anchor="middle" font-family="Overpass,sans-serif" font-size="16" font-weight="800" fill="#ffffff">Spawn</text>
+                <text x="1002" y="98" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="#3fd08f">X:125 · Z:222</text>
               </g>
 
               <!-- MALACCA STATION  (479, 401) -->
               <g class="stn-group" id="stn-malacca" data-stn="malacca" style="cursor:pointer">
-                <circle cx="479" cy="401" r="14" fill="rgba(52,160,106,0.15)" class="stn-ring-grn"/>
-                <circle cx="479" cy="401" r="10" fill="#07080b" stroke="#34a06a" stroke-width="2.5"/>
-                <circle cx="479" cy="401" r="4.5" fill="#34a06a"/>
+                <circle cx="479" cy="401" r="14" fill="rgba(63,208,143,0.15)" class="stn-ring-grn"/>
+                <circle cx="479" cy="401" r="10" fill="#0b2140" stroke="#3fd08f" stroke-width="2.5"/>
+                <circle cx="479" cy="401" r="4.5" fill="#3fd08f"/>
                 <!-- Label right side -->
-                <text x="495" y="397" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#e8eaf0" letter-spacing="0.5">MALACCA STA.</text>
-                <text x="495" y="410" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#34a06a" letter-spacing="0.5">X:−773 · Z:726</text>
+                <text x="495" y="397" font-family="Overpass,sans-serif" font-size="16" font-weight="800" fill="#ffffff">Malacca</text>
+                <text x="495" y="414" font-family="Overpass Mono,monospace" font-size="10" fill="#3fd08f">X:−773 · Z:726</text>
               </g>
 
               <!-- VALLEY STATION  (148, 695) — inside tunnel, gold -->
               <g class="stn-group" id="stn-valley" data-stn="valley" style="cursor:pointer">
-                <circle cx="148" cy="695" r="14" fill="rgba(201,168,76,0.15)" class="stn-ring-gold"/>
-                <circle cx="148" cy="695" r="10" fill="#07080b" stroke="#c9a84c" stroke-width="2.5"/>
-                <circle cx="148" cy="695" r="4.5" fill="#c9a84c"/>
-                <text x="148" y="675" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" fill="#e8eaf0" letter-spacing="0.5">VALLEY STA.</text>
-                <text x="148" y="665" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#c9a84c" letter-spacing="0.5">X:−1343 · Z:1285</text>
-                <text x="148" y="655" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(232,234,240,0.28)" letter-spacing="1">[ IN TUNNEL ]</text>
+                <circle cx="148" cy="695" r="14" fill="rgba(255,210,31,0.15)" class="stn-ring-gold"/>
+                <circle cx="148" cy="695" r="10" fill="#0b2140" stroke="#ffd21f" stroke-width="2.5"/>
+                <circle cx="148" cy="695" r="4.5" fill="#ffd21f"/>
+                <text x="148" y="675" text-anchor="middle" font-family="Overpass,sans-serif" font-size="16" font-weight="800" fill="#ffffff">Valley</text>
+                <text x="148" y="657" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="#ffd21f">X:−1343 · Z:1285</text>
+                <text x="148" y="643" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(220,230,245,0.75)">in tunnel</text>
               </g>
 
               <!-- Spur labels below interchange markers (not in spurs layer so they're always visible) -->
-              <text x="944" y="152" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(201,168,76,0.5)" letter-spacing="0.5">PAIZ CORP INT.</text>
-              <text x="466" y="357" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(65,130,230,0.5)" letter-spacing="0.5">PORT INT.</text>
+              <text x="944" y="168" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(255,210,31,0.75)">Paiz Corp interchange</text>
+              <text x="466" y="357" text-anchor="end" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(110,162,255,0.75)">Port interchange</text>
             </g>
 
             <!-- ──────────────────────────────
                  COMPASS ROSE (static overlay, always visible)
             ────────────────────────────── -->
-            <g transform="translate(1345,95)" opacity="0.9" style="pointer-events:none">
-              <circle cx="0" cy="0" r="25" fill="rgba(7,8,11,0.88)" stroke="rgba(52,160,106,0.2)" stroke-width="1"/>
-              <line x1="0" y1="-20" x2="0" y2="20" stroke="rgba(52,160,106,0.2)" stroke-width="1"/>
-              <line x1="-20" y1="0" x2="20" y2="0" stroke="rgba(52,160,106,0.2)" stroke-width="1"/>
-              <polygon points="0,-18 4,-6 0,-10 -4,-6" fill="#34a06a"/>
-              <polygon points="0,18 4,6 0,10 -4,6" fill="rgba(52,160,106,0.3)"/>
-              <text x="0" y="-30" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-weight="600" fill="#34a06a">N</text>
-              <text x="0" y="40" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(52,160,106,0.5)">S</text>
-              <text x="-30" y="4" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(52,160,106,0.5)">W</text>
-              <text x="28" y="4" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(52,160,106,0.5)">E</text>
+            <g transform="translate(1345,300)" opacity="0.9" style="pointer-events:none">
+              <circle cx="0" cy="0" r="25" fill="rgba(7,8,11,0.88)" stroke="rgba(63,208,143,0.2)" stroke-width="1"/>
+              <line x1="0" y1="-20" x2="0" y2="20" stroke="rgba(63,208,143,0.2)" stroke-width="1"/>
+              <line x1="-20" y1="0" x2="20" y2="0" stroke="rgba(63,208,143,0.2)" stroke-width="1"/>
+              <polygon points="0,-18 4,-6 0,-10 -4,-6" fill="#3fd08f"/>
+              <polygon points="0,18 4,6 0,10 -4,6" fill="rgba(63,208,143,0.3)"/>
+              <text x="0" y="-30" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="12" font-weight="600" fill="#3fd08f">N</text>
+              <text x="0" y="40" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10.5" fill="rgba(63,208,143,0.75)">S</text>
+              <text x="-30" y="4" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10.5" fill="rgba(63,208,143,0.75)">W</text>
+              <text x="28" y="4" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10.5" fill="rgba(63,208,143,0.75)">E</text>
             </g>
 
             <!-- SCALE BAR (~250 blocks ≈ 145px) -->
-            <g transform="translate(95,738)" style="pointer-events:none">
-              <line x1="0" y1="0" x2="145" y2="0" stroke="rgba(232,234,240,0.3)" stroke-width="1.5"/>
-              <line x1="0" y1="-5" x2="0" y2="5" stroke="rgba(232,234,240,0.3)" stroke-width="1.5"/>
-              <line x1="72" y1="-3" x2="72" y2="3" stroke="rgba(232,234,240,0.18)" stroke-width="1"/>
-              <line x1="145" y1="-5" x2="145" y2="5" stroke="rgba(232,234,240,0.3)" stroke-width="1.5"/>
-              <text x="72" y="-9" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(232,234,240,0.38)">≈ 250 BLOCKS</text>
+            <g transform="translate(1100,735)" style="pointer-events:none">
+              <line x1="0" y1="0" x2="145" y2="0" stroke="rgba(220,230,245,0.3)" stroke-width="1.5"/>
+              <line x1="0" y1="-5" x2="0" y2="5" stroke="rgba(220,230,245,0.3)" stroke-width="1.5"/>
+              <line x1="72" y1="-3" x2="72" y2="3" stroke="rgba(220,230,245,0.18)" stroke-width="1"/>
+              <line x1="145" y1="-5" x2="145" y2="5" stroke="rgba(220,230,245,0.3)" stroke-width="1.5"/>
+              <text x="72" y="-9" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10.5" fill="rgba(220,230,245,0.75)">≈ 250 blocks</text>
             </g>
 
             <!-- Coordinate axis X labels at bottom -->
-            <text x="85" y="752" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(52,160,106,0.2)" letter-spacing="0.5">X:−1460</text>
-            <text x="481" y="752" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(52,160,106,0.2)" letter-spacing="0.5">X:−773</text>
-            <text x="1002" y="752" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="rgba(52,160,106,0.2)" letter-spacing="0.5">X:+125</text>
-            <text x="1360" y="752" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="rgba(52,160,106,0.15)" letter-spacing="0.5">SEED: 118695183337216084 · ALTAËR ERA · SKYXION</text>
+            <text x="85" y="752" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">X:−1460</text>
+            <text x="481" y="752" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">X:−773</text>
+            <text x="1002" y="752" text-anchor="middle" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">X:+125</text>
+            <text x="1360" y="752" text-anchor="end" font-family="Overpass Mono,monospace" font-size="10" fill="rgba(63,208,143,0.75)">Skyxion: Altaër</text>
 
           </g><!-- /map-g -->
         </svg>
 
         <!-- Floating zoom controls (inside map, bottom-right) -->
         <div class="map-zoom-ctrl">
-          <button class="zoom-btn" id="zoom-in" title="Zoom in">+</button>
-          <button class="zoom-btn" id="zoom-out" title="Zoom out">−</button>
-          <button class="zoom-btn" id="zoom-reset" title="Reset view" style="font-size:0.76rem">↺</button>
+          <button class="zoom-btn" id="zoom-in" aria-label="Zoom in">+</button>
+          <button class="zoom-btn" id="zoom-out" aria-label="Zoom out">−</button>
+          <button class="zoom-btn zoom-reset" id="zoom-reset" aria-label="Reset view">↺</button>
         </div>
 
         <!-- Drag hint (fades after first drag) -->
-        <div class="map-drag-hint" id="drag-hint">SCROLL TO ZOOM · DRAG TO PAN</div>
+        <div class="map-drag-hint" id="drag-hint">Scroll to zoom, drag to move</div>
 
       </div><!-- /map-canvas -->
+      <ul class="map-legend" aria-label="Map key">
+        <li><span class="lg lg-main"></span>Main line</li>
+        <li><span class="lg lg-bridge"></span>Bridge</li>
+        <li><span class="lg lg-tunnel"></span>Tunnel</li>
+        <li><span class="lg lg-paiz"></span>Paiz Corp private spur</li>
+        <li><span class="lg lg-port"></span>Malacca Port spur</li>
+        <li><span class="lg lg-plan"></span>Phase 2, proposed</li>
+      </ul>
     </div><!-- /map-shell -->
   </div>
 </section>
@@ -415,45 +444,45 @@
 </div>
 
 <!-- SEGMENTS -->
-<section class="sec sec-alt" id="segments">
-  <div class="inner reveal">
-    <div class="sec-head">
-      <div><div class="eye">Structural Matrix Logs</div><h2>Segment <em>Blueprints.</em></h2></div>
-      <div class="sec-meta">ALL COORDINATES VERIFIED IN-WORLD</div>
+<section class="section section-alt" id="segments">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <h2>Segments</h2>
+      <p>Every stretch of track from Spawn westward, with start and end block coordinates (X, Z). All coordinates were checked in-world.</p>
     </div>
     <div class="seg-scroll" tabindex="0" role="region" aria-label="Segment table (scrolls sideways on small screens)">
     <table class="seg-table">
       <thead>
         <tr>
-          <th>ID</th><th>From (X, Z)</th><th>To (X, Z)</th><th>Dir</th><th>Type / Notes</th>
+          <th scope="col">ID</th><th scope="col">From (X, Z)</th><th scope="col">To (X, Z)</th><th scope="col">Heading</th><th scope="col">What is there</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="seg-group-hdr"><td colspan="5">PHASE 01 — SPAWN TO MALACCA</td></tr>
+        <tr class="seg-group-hdr"><td colspan="5">Phase 1: Spawn to the strait</td></tr>
         <tr><td>S01</td><td class="coord">125.5, 222.5</td><td class="coord">78.5, 222.5</td><td class="dir-w">W</td><td><span class="note-badge badge-station">Spawn Station #01 head</span></td></tr>
-        <tr><td>S02</td><td class="coord">78.5, 222.5</td><td class="coord">36.5, 222.5</td><td class="dir-w">W</td><td><span class="note-badge badge-tunnel">Tunnel #01</span> · Paiz Corp interchange at X:34.5 west end</td></tr>
-        <tr><td>S03</td><td class="coord">11.5, 222.5</td><td class="coord">−24.5, 222.5</td><td class="dir-w">W</td><td>Bridge · Unnamed River crossing</td></tr>
+        <tr><td>S02</td><td class="coord">78.5, 222.5</td><td class="coord">36.5, 222.5</td><td class="dir-w">W</td><td><span class="note-badge badge-tunnel">Tunnel 1</span> Paiz Corp interchange at X:34.5 west end</td></tr>
+        <tr><td>S03</td><td class="coord">11.5, 222.5</td><td class="coord">−24.5, 222.5</td><td class="dir-w">W</td><td>Bridge, Unnamed River crossing</td></tr>
         <tr><td>S04</td><td class="coord">−27.5, 222.5</td><td class="coord">−27.5, 290.5</td><td class="dir-s">S</td><td>Grade climb Y:70→80 over 68 Z-blocks</td></tr>
-        <tr><td>S05</td><td class="coord">−133.5, 290.5</td><td class="coord">−348.5, 288.5</td><td class="dir-w">W</td><td>Bridge · Unnamed Strait viaduct · 215 blocks</td></tr>
-        <tr class="seg-group-hdr"><td colspan="5">OCEAN CROSSING COMPLEX</td></tr>
-        <tr><td>S06</td><td class="coord">−530.5, 323.5</td><td class="coord">−543.5, 443.5</td><td class="dir-s">S/W</td><td>Bridge legs 1–2 · Ocean crossing begins · 120 blocks S</td></tr>
-        <tr><td>S07</td><td class="coord">−543.5, 443.5</td><td class="coord">−565.5, 598.5</td><td class="dir-s">S/W</td><td>Bridge legs 3–4 · 155 blocks south · Ocean crossing ends</td></tr>
-        <tr class="seg-group-hdr"><td colspan="5">POST-OCEAN TO MALACCA</td></tr>
-        <tr><td>S08</td><td class="coord">−773.5, 671.5</td><td class="coord">−773.5, 688.5</td><td class="dir-s">S</td><td>Bridge · Malacca River #1</td></tr>
-        <tr><td>S09</td><td class="coord">−773.5, 726.5</td><td class="coord">—</td><td class="dir-s">—</td><td><span class="note-badge badge-station">Malacca Station · Y:67</span></td></tr>
-        <tr><td>S10</td><td class="coord">−773.5, 780.5</td><td class="coord">−773.5, 808.5</td><td class="dir-s">S</td><td>Bridge · Malacca River #2 · Y:68</td></tr>
-        <tr class="seg-group-hdr"><td colspan="5">MALACCA TO VALLEY</td></tr>
-        <tr><td>S11</td><td class="coord">−773.5, 933.5</td><td class="coord">−773.5, 1038.5</td><td class="dir-s">S</td><td>Bridge · The LoL River · 105 blocks</td></tr>
-        <tr><td>S12</td><td class="coord">−798.5, 1182.5</td><td class="coord">−847.5, 1182.5</td><td class="dir-w">W</td><td>Bridge · The LoL River (2nd crossing)</td></tr>
-        <tr><td>S13</td><td class="coord">−895.5, 1240.5</td><td class="coord">−904.5, 1240.5</td><td class="dir-w">W</td><td>Culvert · The LoL Hill Fall waterfall</td></tr>
-        <tr><td>S14</td><td class="coord">−998.5, 1249.5</td><td class="coord">−998.5, 1309.5</td><td class="dir-s">S</td><td>Bridge · The LoL River (3rd crossing) · 60 blocks</td></tr>
-        <tr><td>S15</td><td class="coord">−1094.5, 1314.5</td><td class="coord">−1096.5, 1314.5</td><td class="dir-w">W</td><td>Culvert · pedestrian/mob passage under track</td></tr>
-        <tr><td>S16</td><td class="coord">−1259.5, 1286.5</td><td class="coord">−1460.5, 1286.5</td><td class="dir-w">W</td><td><span class="note-badge badge-tunnel">Valley Tunnel</span> · Valley Stn at X:−1343.5</td></tr>
-        <tr class="seg-group-hdr"><td colspan="5">SPUR LINES</td></tr>
-        <tr><td>P01</td><td class="coord">34.5, 222.5</td><td class="coord">34.5, 79.5</td><td class="dir-n">N</td><td><span class="note-badge badge-private">Paiz Corp Private Rail</span> · bridge Z:131–159 · border at Z:79.5</td></tr>
-        <tr><td>SP1</td><td class="coord">−773.5, 653.5</td><td class="coord">−1037.5, 617.5</td><td class="dir-w">W</td><td><span class="note-badge badge-spur">Malacca Port Spurline</span> · Under construction · river bridge + culvert</td></tr>
-        <tr class="seg-group-hdr"><td colspan="5">PHASE 02 — PROPOSED</td></tr>
-        <tr><td>F01</td><td class="coord">125.5, 222.5</td><td class="coord">741.5, 193.5</td><td class="dir-e">E</td><td><span class="note-badge badge-planned">Proposed</span> · Bridge at X:188–242 · Final dest: Mansion (~X:−1817)</td></tr>
+        <tr><td>S05</td><td class="coord">−133.5, 290.5</td><td class="coord">−348.5, 288.5</td><td class="dir-w">W</td><td>Bridge, Unnamed Strait viaduct, 215 blocks</td></tr>
+        <tr class="seg-group-hdr"><td colspan="5">Ocean crossing</td></tr>
+        <tr><td>S06</td><td class="coord">−530.5, 323.5</td><td class="coord">−543.5, 443.5</td><td class="dir-s">S/W</td><td>Bridge legs 1–2, Ocean crossing begins, 120 blocks S</td></tr>
+        <tr><td>S07</td><td class="coord">−543.5, 443.5</td><td class="coord">−565.5, 598.5</td><td class="dir-s">S/W</td><td>Bridge legs 3–4, 155 blocks south, Ocean crossing ends</td></tr>
+        <tr class="seg-group-hdr"><td colspan="5">Ocean to Malacca</td></tr>
+        <tr><td>S08</td><td class="coord">−773.5, 671.5</td><td class="coord">−773.5, 688.5</td><td class="dir-s">S</td><td>Bridge, Malacca River #1</td></tr>
+        <tr><td>S09</td><td class="coord">−773.5, 726.5</td><td class="coord">—</td><td class="dir-s">—</td><td><span class="note-badge badge-station">Malacca Station, Y:67</span></td></tr>
+        <tr><td>S10</td><td class="coord">−773.5, 780.5</td><td class="coord">−773.5, 808.5</td><td class="dir-s">S</td><td>Bridge, Malacca River #2, Y:68</td></tr>
+        <tr class="seg-group-hdr"><td colspan="5">Malacca to Valley</td></tr>
+        <tr><td>S11</td><td class="coord">−773.5, 933.5</td><td class="coord">−773.5, 1038.5</td><td class="dir-s">S</td><td>Bridge, The LoL River, 105 blocks</td></tr>
+        <tr><td>S12</td><td class="coord">−798.5, 1182.5</td><td class="coord">−847.5, 1182.5</td><td class="dir-w">W</td><td>Bridge, The LoL River (2nd crossing)</td></tr>
+        <tr><td>S13</td><td class="coord">−895.5, 1240.5</td><td class="coord">−904.5, 1240.5</td><td class="dir-w">W</td><td>Culvert, The LoL Hill Fall waterfall</td></tr>
+        <tr><td>S14</td><td class="coord">−998.5, 1249.5</td><td class="coord">−998.5, 1309.5</td><td class="dir-s">S</td><td>Bridge, The LoL River (3rd crossing), 60 blocks</td></tr>
+        <tr><td>S15</td><td class="coord">−1094.5, 1314.5</td><td class="coord">−1096.5, 1314.5</td><td class="dir-w">W</td><td>Culvert, pedestrian/mob passage under track</td></tr>
+        <tr><td>S16</td><td class="coord">−1259.5, 1286.5</td><td class="coord">−1460.5, 1286.5</td><td class="dir-w">W</td><td><span class="note-badge badge-tunnel">Valley Tunnel</span> Valley Stn at X:−1343.5</td></tr>
+        <tr class="seg-group-hdr"><td colspan="5">Spur lines</td></tr>
+        <tr><td>P01</td><td class="coord">34.5, 222.5</td><td class="coord">34.5, 79.5</td><td class="dir-n">N</td><td><span class="note-badge badge-private">Paiz Corp Private Rail</span> bridge Z:131–159, border at Z:79.5</td></tr>
+        <tr><td>SP1</td><td class="coord">−773.5, 653.5</td><td class="coord">−1037.5, 617.5</td><td class="dir-w">W</td><td><span class="note-badge badge-spur">Malacca Port Spurline</span> Under construction, river bridge + culvert</td></tr>
+        <tr class="seg-group-hdr"><td colspan="5">Phase 2, proposed</td></tr>
+        <tr><td>F01</td><td class="coord">125.5, 222.5</td><td class="coord">741.5, 193.5</td><td class="dir-e">E</td><td><span class="note-badge badge-planned">Proposed</span> Bridge at X:188–242, Final dest: Mansion (~X:−1817)</td></tr>
       </tbody>
     </table>
     </div>
@@ -461,44 +490,45 @@
 </section>
 
 <!-- STATIONS -->
-<section class="sec" id="stations">
-  <div class="inner reveal">
-    <div class="sec-head">
-      <div><div class="eye">Primary Terminals · Phase 01</div><h2>Station <em>Profiles.</em></h2></div>
+<section class="section" id="stations">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <h2>Stations</h2>
+      <p>Three stations are open on Phase 1. Coordinates are where you stand on the platform.</p>
     </div>
     <div class="stations">
       <div class="stn">
-        <div class="stn-bg">SPN</div>
-        <div class="stn-id">STATION-01 // EASTERN TERMINUS</div>
-        <h3><em>Spawn</em> Station</h3>
-        <div class="stn-coord">◉ X: 125.5 · Y: 70 · Z: 222.5</div>
-        <p>Eastern anchor of the TLSRL. Positioned at the central spawn coordinates, with Tunnel #01 immediately to the west and the Paiz Corp private spur interchange at X: 34.5.</p>
+        <div class="stn-bg" aria-hidden="true">SPN</div>
+        <p class="stn-id">Station 1, eastern end</p>
+        <h3>Spawn Station</h3>
+        <p class="stn-coord">X 125.5 · Y 70 · Z 222.5</p>
+        <p>Eastern anchor of the TLSRL. Positioned at the central spawn coordinates, with Tunnel 1 immediately to the west and the Paiz Corp private spur interchange at X: 34.5.</p>
         <div class="stn-facts">
           <div class="stn-fact"><span class="sf-k">Elevation</span><span class="sf-v">Y: 70</span></div>
           <div class="stn-fact"><span class="sf-k">Interchange</span><span class="sf-v">Paiz Corp (X:34.5)</span></div>
-          <div class="stn-fact"><span class="sf-k">Tunnel West</span><span class="sf-v">Tunnel #01</span></div>
-          <div class="stn-fact"><span class="sf-k">Phase 02</span><span class="sf-v">East ext. planned</span></div>
+          <div class="stn-fact"><span class="sf-k">Tunnel to the west</span><span class="sf-v">Tunnel 1</span></div>
+          <div class="stn-fact"><span class="sf-k">Phase 2</span><span class="sf-v">Eastward extension planned</span></div>
         </div>
       </div>
-      <div class="stn">
-        <div class="stn-bg">MCK</div>
-        <div class="stn-id">STATION-02 // MID-ROUTE HUB</div>
-        <h3><em>Malacca</em> Station</h3>
-        <div class="stn-coord">◉ X: −773.5 · Y: 67 · Z: 726.5</div>
+      <div class="stn stn-mid">
+        <div class="stn-bg" aria-hidden="true">MCK</div>
+        <p class="stn-id">Station 2, mid-route hub</p>
+        <h3>Malacca Station</h3>
+        <p class="stn-coord">X −773.5 · Y 67 · Z 726.5</p>
         <p>Primary mid-route node situated between two Malacca River bridge crossings. Junction point for the Malacca Port Spurline, currently under construction.</p>
         <div class="stn-facts">
           <div class="stn-fact"><span class="sf-k">Elevation</span><span class="sf-v">Y: 67</span></div>
-          <div class="stn-fact"><span class="sf-k">Spur</span><span class="sf-v">Port Spurline (U/C)</span></div>
+          <div class="stn-fact"><span class="sf-k">Spur</span><span class="sf-v">Port spur (being built)</span></div>
           <div class="stn-fact"><span class="sf-k">From Spawn</span><span class="sf-v">~1,403 blocks</span></div>
-          <div class="stn-fact"><span class="sf-k">Bridges nearby</span><span class="sf-v">Malacca R. ×2</span></div>
+          <div class="stn-fact"><span class="sf-k">Bridges nearby</span><span class="sf-v">Malacca River, twice</span></div>
         </div>
       </div>
-      <div class="stn">
-        <div class="stn-bg">VLY</div>
-        <div class="stn-id">STATION-03 // WESTERN TERMINUS</div>
-        <h3><em>Valley</em> Station</h3>
-        <div class="stn-coord">◉ X: −1,343.5 · Y: 68 · Z: 1,285.5</div>
-        <p>Phase 01 western terminus, embedded inside the Valley Tunnel (X:−1259 to −1460). Located 84 blocks east of the Phase 01 border, preceded by a 4-turn zigzag approach.</p>
+      <div class="stn stn-end">
+        <div class="stn-bg" aria-hidden="true">VLY</div>
+        <p class="stn-id">Station 3, western end</p>
+        <h3>Valley Station</h3>
+        <p class="stn-coord">X −1,343.5 · Y 68 · Z 1,285.5</p>
+        <p>The Phase 1 western end, embedded inside the Valley Tunnel (X:−1259 to −1460). Located 84 blocks east of the Phase 1 border, preceded by a 4-turn zigzag approach.</p>
         <div class="stn-facts">
           <div class="stn-fact"><span class="sf-k">Elevation</span><span class="sf-v">Y: 68</span></div>
           <div class="stn-fact"><span class="sf-k">Location</span><span class="sf-v">Inside Valley Tunnel</span></div>
@@ -511,44 +541,37 @@
 </section>
 
 <!-- INFRASTRUCTURE -->
-<section class="sec sec-alt" id="infrastructure">
-  <div class="inner reveal">
-    <div class="sec-head">
-      <div><div class="eye">Structural Metrics · Phase 01</div><h2>Asset <em>Inventory.</em></h2></div>
+<section class="section section-alt" id="infrastructure">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <h2>Structures on Phase 1</h2>
+      <p>Built and inspected by Paiz Construction. Read the <a href="/paizcorp/paizconstruction/tlsrl">TLSRL project brief</a> for how it was built.</p>
     </div>
     <div class="infra-grid">
-      <div class="infra"><span class="infra-count">9</span><span class="infra-label">Bridges on Main Line</span></div>
-      <div class="infra"><span class="infra-count">2</span><span class="infra-label">Tunnels Built</span></div>
-      <div class="infra"><span class="infra-count">2</span><span class="infra-label">Culverts Installed</span></div>
-      <div class="infra"><span class="infra-count">2</span><span class="infra-label">Spur Lines Mapped</span></div>
+      <div class="infra"><span class="infra-count">9</span><span class="infra-label">Bridges on the main line</span></div>
+      <div class="infra"><span class="infra-count">2</span><span class="infra-label">Tunnels</span></div>
+      <div class="infra"><span class="infra-count">2</span><span class="infra-label">Culverts</span></div>
+      <div class="infra"><span class="infra-count">2</span><span class="infra-label">Spur lines</span></div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="ft-inner">
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
     <div>
-      <div class="ft-name">TL <em>Railways</em></div>
-      <div class="ft-sub">A SUBSIDIARY OF PAIZ® CORP</div>
-      <p class="ft-desc">Engineered rail networks across the Skyxion sectors. Not affiliated with Kawaiisho, Mojang, Microsoft, or Minecraft.</p>
+      <strong>TL Railways</strong>
+      <p>The national railway of The Legend of Legiona. A Paiz® Corp company, licensed by the Ministry of Transport. The TLSRL was built by Paiz Construction.</p>
     </div>
-    <div class="ft-col">
-      <h5>This route</h5>
-      <a href="#map">Route map</a>
-      <a href="#segments">Segment blueprints</a>
-      <a href="#stations">Station profiles</a>
-    </div>
-    <div class="ft-col">
-      <h5>Network</h5>
+    <nav aria-label="Footer">
       <a href="/paizcorp/tlrailways/">TL Railways home</a>
-      <a href="/paizcorp/paizconstruction/tlsrl">TLSRL project brief (Paiz Construction)</a>
+      <a href="/paizcorp/paizconstruction/tlsrl">TLSRL project brief</a>
       <a href="https://thelegendoflegiona.github.io/gov/systems/transport/">Government transport</a>
-    </div>
+      <a href="/paizcorp/">Paiz® Corp</a>
+    </nav>
   </div>
-  <div class="ft-bot">
-    <p>© 2026 TL RAILWAYS — THE LEGEND OF LEGIONA ARCHIVES</p>
-    <p>LAYOUT REGISTERED · SKX-ALTAËR SYSTEM CODEBASE</p>
-  </div>
+  <p class="wrap foot-legal">© 2026 TL Railways, The Legend of Legiona. Not affiliated with Mojang or Microsoft.</p>
 </footer>
 
 <!-- ════════════════════════════════════════
@@ -559,85 +582,85 @@
 const FEATURES = {
   spawn: {
     code:'SPN', name:'Spawn Station #01',
-    status:'op', statusLabel:'OPERATIONAL',
+    status:'op', statusLabel:'Open',
     coord:'X: 125.5  ·  Y: 70  ·  Z: 222.5',
-    rows:[['Phase','Phase 01'],['Elevation','Y: 70'],['Tunnel west','Tunnel #01'],['Interchange','Paiz Corp (X:34.5)'],['To Malacca','~1,403 blocks'],['To Valley','~2,589 blocks']]
+    rows:[['Phase','Phase 1'],['Elevation','Y: 70'],['Tunnel west','Tunnel 1'],['Interchange','Paiz Corp (X:34.5)'],['To Malacca','~1,403 blocks'],['To Valley','~2,589 blocks']]
   },
   malacca: {
     code:'MCK', name:'Malacca Station',
-    status:'op', statusLabel:'OPERATIONAL',
+    status:'op', statusLabel:'Open',
     coord:'X: −773.5  ·  Y: 67  ·  Z: 726.5',
-    rows:[['Phase','Phase 01'],['Elevation','Y: 67'],['From Spawn','~1,403 blocks'],['To Valley','~1,186 blocks'],['Spur','Malacca Port (U/C)'],['Bridges','Malacca River ×2']]
+    rows:[['Phase','Phase 1'],['Elevation','Y: 67'],['From Spawn','~1,403 blocks'],['To Valley','~1,186 blocks'],['Spur','Malacca Port (U/C)'],['Bridges','Malacca River ×2']]
   },
   valley: {
     code:'VLY', name:'Valley Station',
-    status:'op', statusLabel:'OPERATIONAL',
+    status:'op', statusLabel:'Open',
     coord:'X: −1,343.5  ·  Y: 68  ·  Z: 1,285.5',
-    rows:[['Phase','Phase 01 — Western Terminus'],['Elevation','Y: 68'],['Location','Inside Valley Tunnel'],['From Spawn','~2,589 blocks'],['Tunnel','X:−1259.5 to −1460.5'],['Phase border','X: −1,460.5']]
+    rows:[['Phase','Phase 1, western end'],['Elevation','Y: 68'],['Location','Inside Valley Tunnel'],['From Spawn','~2,589 blocks'],['Tunnel','X:−1259.5 to −1460.5'],['Phase border','X: −1,460.5']]
   },
   'paiz-spur': {
     code:'P-SPR', name:'Paiz Corp Private Rail',
-    status:'op', statusLabel:'PRIVATE — RESTRICTED',
+    status:'op', statusLabel:'Private',
     coord:'X: 34.5  ·  Y: 63–70  ·  Z: 79.5–222.5',
-    rows:[['Type','Private spur (gold dotted)'],['Direction','North from main line'],['Length','~143 blocks'],['Bridge','Unnamed Strait Z:131–159'],['TLSRL border','Z: 79.5'],['Operator','Paiz® Corp (private)']]
+    rows:[['Type','Private spur (yellow dotted)'],['Direction','North from main line'],['Length','~143 blocks'],['Bridge','Unnamed Strait Z:131–159'],['TLSRL border','Z: 79.5'],['Operator','Paiz® Corp (private)']]
   },
   'port-spur': {
     code:'SP-1', name:'Malacca Port Spurline',
-    status:'uc', statusLabel:'UNDER CONSTRUCTION',
+    status:'uc', statusLabel:'Being built',
     coord:'X: −773.5 to −1,037.5  ·  Z: 617.5–653.5',
     rows:[['Type','Part of TLSRL network'],['Direction','West from Malacca int.'],['Length','~264 blocks (planned)'],['Bridge','Small river crossing'],['Culvert','X: −934 to −936'],['End point','~X:−1,037 (port TBC)']]
   },
   'tun-01': {
-    code:'TUN-01', name:'Tunnel #01',
-    status:'op', statusLabel:'IN SERVICE',
+    code:'TUN-01', name:'Tunnel 1',
+    status:'op', statusLabel:'In service',
     coord:'X: 78.5 → 36.5  ·  Z: 222.5  ·  Y: 70',
     rows:[['Length','~42 blocks'],['Location','West of Spawn Station'],['Direction','East–West'],['Exit west','Paiz Corp interchange']]
   },
   'tun-valley': {
     code:'TUN-VLY', name:'Valley Tunnel',
-    status:'op', statusLabel:'IN SERVICE',
+    status:'op', statusLabel:'In service',
     coord:'X: −1,259.5 → −1,460.5  ·  Z: 1,286.5  ·  Y: 68',
-    rows:[['Length','~201 blocks'],['Contains','Valley Station at X:−1343.5'],['Direction','East–West'],['East portal','X: −1,259.5'],['West end','Phase 01 border (X:−1460.5)']]
+    rows:[['Length','~201 blocks'],['Contains','Valley Station at X:−1343.5'],['Direction','East–West'],['East portal','X: −1,259.5'],['West end','Phase 1 border (X:−1460.5)']]
   },
   'br-river': {
     code:'BR-01', name:'Unnamed River Bridge',
-    status:'op', statusLabel:'IN SERVICE',
+    status:'op', statusLabel:'In service',
     coord:'X: 11.5 → −24.5  ·  Z: 222.5  ·  Y: 70',
-    rows:[['Length','~36 blocks'],['Type','Open viaduct'],['Body crossed','Unnamed river'],['Phase','Phase 01']]
+    rows:[['Length','~36 blocks'],['Type','Open viaduct'],['Body crossed','Unnamed river'],['Phase','Phase 1']]
   },
   'br-strait': {
     code:'BR-02', name:'Unnamed Strait Viaduct',
-    status:'op', statusLabel:'IN SERVICE',
+    status:'op', statusLabel:'In service',
     coord:'X: −133.5 → −348.5  ·  Z: 288–290  ·  Y: 70–79',
     rows:[['Length','~215 blocks'],['Type','Major viaduct'],['Body crossed','Unnamed strait'],['Grade','Y:79 on approach']]
   },
   'br-ocean': {
     code:'BR-03', name:'Ocean Crossing Complex',
-    status:'op', statusLabel:'IN SERVICE',
+    status:'op', statusLabel:'In service',
     coord:'X: −530 to −565  ·  Z: 323 to 598',
     rows:[['Type','L-shaped multi-segment bridge'],['Leg 1','27 blocks west'],['Leg 2','120 blocks south'],['Leg 3','22 blocks west'],['Leg 4','155 blocks south'],['Body crossed','Ocean']]
   },
   'br-lolriver1': {
     code:'BR-06', name:'The LoL River Bridge #1',
-    status:'op', statusLabel:'IN SERVICE',
+    status:'op', statusLabel:'In service',
     coord:'X: −773.5  ·  Z: 933.5 → 1,038.5  ·  Y: 68',
-    rows:[['Length','~105 blocks'],['Type','Long river viaduct'],['Body crossed','The LoL River'],['Phase','Phase 01']]
+    rows:[['Length','~105 blocks'],['Type','Long river viaduct'],['Body crossed','The LoL River'],['Phase','Phase 1']]
   },
   'ph2': {
-    code:'PH-02', name:'Phase 02 — Proposed Extension',
-    status:'uc', statusLabel:'PROPOSED — NOT BUILT',
+    code:'PH-02', name:'Phase 2 extension (proposed)',
+    status:'uc', statusLabel:'Proposed, not built',
     coord:'X: 125.5 → 741.5  ·  Z: 193.5–222.5',
     rows:[['Direction','East from Spawn Station'],['Bridge','Unnamed River X:188–242'],['Waypoints','X:401.5 turn north to Z:193.5'],['Final dest','Mansion (~X:−1,817, Z:−3,499)'],['Status','Planning stage only']]
   },
   'lol-fall': {
     code:'LM-01', name:'The LoL Hill Fall',
-    status:'op', statusLabel:'LANDMARK',
+    status:'op', statusLabel:'Landmark',
     coord:'X: −916.5  ·  Z: 1,188.5',
     rows:[['Type','Waterfall landmark'],['Near','Culvert on main line at Z:1240'],['Note','Culvert installed to manage flow']]
   },
   'cherry': {
     code:'LM-02', name:'Cherry Blossom Biome National Park',
-    status:'op', statusLabel:'LANDMARK',
+    status:'op', statusLabel:'Landmark',
     coord:'X: −699.5  ·  Z: 1,176.5',
     rows:[['Type','Protected biome'],['Designation','National Park'],['Near','Main line passes east of park']]
   }
@@ -724,6 +747,7 @@ document.querySelectorAll('.layer-btn').forEach(btn => {
     const el = document.getElementById('layer-' + layer);
     if(!el) return;
     const isOn = btn.classList.toggle('on');
+    btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     el.style.display = isOn ? '' : 'none';
   });
 });
@@ -824,11 +848,15 @@ const obs = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 // ── Active nav ───────────────────────────────────────────────────────────
-const navLinks = document.querySelectorAll('.nav-links a');
+const navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
 window.addEventListener('scroll', () => {
   let cur = '';
-  document.querySelectorAll('section').forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
-  navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  document.querySelectorAll('section[id]').forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    const on = a.getAttribute('href') === '#' + cur;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
 }, { passive: true });
 </script>
 <script src="/paizcorp/assets/js/group-bar.js" defer></script>
