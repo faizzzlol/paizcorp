@@ -24,7 +24,7 @@ The list of companies lives in [`data/group.json`](data/group.json). The group b
 | Division | Code | Company | What it does | Site |
 |---|---|---|---|---|
 | Infrastructure & Transport | SUB-02 | **Paiz Construction** | National construction contractor: TLSRL, TLCC Twin Towers, National Farm Complex, roads | [paizcorp/paizconstruction](https://faizzzlol.github.io/paizcorp/paizconstruction/) |
-| Infrastructure & Transport | SUB-01 | **TL Railways** | National rail operator: TLSRL, Monorail, LRT/MRT, High-Speed Boat Link | [tlrailways](https://thelegendoflegiona.github.io/tlrailways/) |
+| Infrastructure & Transport | SUB-01 | **TL Railways** | National rail operator: TLSRL, Monorail, LRT/MRT, High-Speed Boat Link | [tlrailways](https://faizzzlol.github.io/paizcorp/tlrailways/) |
 | Consumer: Retail & Food | SUB-03 | **Paiz Shop** | Minecraft item store priced in diamonds, Firebase orders and live stock | [paizcorp/paizshop](https://faizzzlol.github.io/paizcorp/paizshop/) |
 | Consumer: Retail & Food | SUB-05 | **Paiz Chicken** | Food ordering with delivery and pickup across Skyxion | [paizcorp/paizchicken](https://faizzzlol.github.io/paizcorp/paizchicken/) |
 | Media & Technology | SUB-04 | **Paiz Productions** | Film studio: The LoL: The Movie, LoL Chronicles, ISC: Classified | [paizcorp/paizproductions](https://faizzzlol.github.io/paizcorp/paizproductions/) |
@@ -118,7 +118,7 @@ Paiz Shop runs on Firebase (the same project as the gov site). Setup, Firestore 
 | 🌐 Paiz® Corp | [faizzzlol.github.io/paizcorp](https://faizzzlol.github.io/paizcorp/) |
 | 🛒 Paiz Shop | [faizzzlol.github.io/paizcorp/paizshop](https://faizzzlol.github.io/paizcorp/paizshop/) |
 | 🎬 The LoL Movie | [faizzzlol.github.io/paizcorp/paizproductions/thelolmovie](https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie) |
-| 🚂 TL Railways | [thelegendoflegiona.github.io/tlrailways](https://thelegendoflegiona.github.io/tlrailways/) |
+| 🚂 TL Railways | [faizzzlol.github.io/paizcorp/tlrailways](https://faizzzlol.github.io/paizcorp/tlrailways/) |
 | 🏗 Paiz Construction | [faizzzlol.github.io/paizcorp/paizconstruction](https://faizzzlol.github.io/paizcorp/paizconstruction/) |
 | 🏛 The LoL | [thelegendoflegiona.github.io/main](https://thelegendoflegiona.github.io/main/) |
 | 💬 Discord | [discord.gg/TB4T8qwN4R](https://discord.gg/TB4T8qwN4R) |

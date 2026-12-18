@@ -2,6 +2,17 @@
 
 ## 2026-12
 
+### TL Railways moved into Paiz Corp
+- TL Railways now lives at `/paizcorp/tlrailways/` with the other companies,
+  and its TLSRL route documentation at `/paizcorp/tlrailways/tlsrl`.
+- The old site (thelegendoflegiona.github.io/tlrailways) had been showing a
+  white page with invisible text since Sep 1: both stylesheets still had
+  `<style>` tags inside them. Fixed in the moved copy.
+- Same polish as the other companies: readable text sizes and contrast, phone
+  layout, group bar from `group.json`, share cards, "A Paiz® Corp company".
+- `group.json`, pAIz, the homepage and every company page now link to the new
+  address. The six dead footer links on the TLSRL page go to real pages.
+
 ### Website polish: readability, phones, pictures, share previews
 - Text you could barely read is bigger: hundreds of 5–8px labels now start at
   about 10.5px, and faint grey text has enough contrast (homepage contrast
