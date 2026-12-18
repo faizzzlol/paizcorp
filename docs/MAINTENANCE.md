@@ -46,7 +46,7 @@ read). Lower case is only for folder names. Every company page shows
 `data-paiz-group-links data-current="<company id>"` and loads
 `/paizcorp/assets/js/group-bar.js`. The script rebuilds the links from
 `group.json`, so the static links in the HTML are only a fallback. Pages on
-other sites (TL Railways) can load the script by its full URL.
+other sites (gov, main) can load the script by its full URL.
 
 **Adding a company:**
 1. Add it to `companies` in `data/group.json` (next free `SUB-0x` code).
@@ -57,7 +57,7 @@ other sites (TL Railways) can load the script by its full URL.
 
 ## Folder layout
 
-Each company folder (`paizconstruction/`, `paizshop/`, `paizchicken/`, `paizproductions/`) uses
+Each company folder (`paizconstruction/`, `tlrailways/`, `paizshop/`, `paizchicken/`, `paizproductions/`) uses
 the same layout:
 
 | Put it in | What |
@@ -107,10 +107,11 @@ Item `image` values in JSON are relative to the subsidiary folder, e.g.
 | Paiz® Corp | https://faizzzlol.github.io/paizcorp/ |
 | Paiz Construction | https://faizzzlol.github.io/paizcorp/paizconstruction/ |
 | TLSRL brief | https://faizzzlol.github.io/paizcorp/paizconstruction/tlsrl |
+| TLSRL route documentation | https://faizzzlol.github.io/paizcorp/tlrailways/tlsrl |
 | Hub | https://thelegendoflegiona.github.io/main/ |
 | Government | https://thelegendoflegiona.github.io/gov/ |
 | ISC | https://thelegendoflegiona.github.io/isc/ |
-| TL Railways | https://thelegendoflegiona.github.io/tlrailways/ |
+| TL Railways | https://faizzzlol.github.io/paizcorp/tlrailways/ |
 | FN Squad (official) | https://fnsquadofficial.github.io/v2/ |
 
 The old `faizzzlol.github.io/thelol/gov/` and `/thelol/tlr/` paths are gone.
