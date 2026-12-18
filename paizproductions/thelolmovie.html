@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The LoL: The Movie — PaizProductions</title>
+<title>The LoL: The Movie — Paiz Productions</title>
 <link rel="icon" type="image/png" href="/paizcorp/paizproductions/assets/img/thelolmovie-logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -151,7 +151,8 @@ nav.scrolled{background:rgba(6,4,7,0.97);backdrop-filter:blur(12px);border-botto
 .section-eyebrow{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:4px;color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:0.6rem}
 .section-eyebrow::before{content:'';width:20px;height:1px;background:var(--yellow)}
 .section-heading{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:1px;margin-bottom:2.5rem}
-.cast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2)}
+.cast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2)}
+@media(max-width:1000px){.cast-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.cast-grid{grid-template-columns:1fr}}
 .cast-card{background:var(--bg);padding:2rem;position:relative;overflow:hidden;transition:background 0.2s}
 .cast-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--red),var(--yellow));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
@@ -221,15 +222,17 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
 <div class="network-bar">
   <span class="nb-label">THE LOL NETWORK</span>
   <div class="nb-sep"></div>
-  <div class="nb-links">
-    <a href="https://faizzzlol.github.io/thelol/">THE LOL</a>
-    <a href="https://faizzzlol.github.io/paizcorp/">PAIZ® CORP</a>
-    <a href="https://faizzzlol.github.io/paizcorp/paizshop/">PAIZ SHOP</a>
-    <a href="https://faizzzlol.github.io/paizcorp/paizchicken/">PAIZ CHICKEN</a>
-    <a href="/paizcorp/paizproductions/" class="nb-current">PAIZPRODUCTIONS</a>
+  <div class="nb-links" data-paiz-group-links data-current="paizproductions" data-current-class="nb-current">
+    <a href="/paizcorp/">PAIZ® CORP</a>
+    <a href="/paizcorp/paizconstruction/">PAIZ CONSTRUCTION</a>
+    <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
+    <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
+    <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
+    <a href="/paizcorp/paizproductions/" class="nb-current">PAIZ PRODUCTIONS</a>
+    <a href="/paizcorp/pAIz">pAIz</a>
+    <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
     <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
     <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
-    <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
   </div>
   <div class="nb-right">
     <div class="nb-status"><span class="nb-dot"></span>ALL SYSTEMS LIVE</div>
@@ -245,7 +248,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
     <div class="nav-back-sep"></div>
     <a href="/paizcorp/paizproductions/" class="nav-back">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-      PAIZPRODUCTIONS
+      PAIZ PRODUCTIONS
     </a>
   </div>
   <span class="nav-title">THE LOL: THE MOVIE</span>
@@ -262,7 +265,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
 
   <div class="hero-content">
     <div class="film-badge">
-      <span class="badge-studio">PAIZPRODUCTIONS</span>
+      <span class="badge-studio">PAIZ PRODUCTIONS</span>
       <span class="badge-dot"></span>
       <span class="badge-status">NOW IN PRODUCTION</span>
     </div>
@@ -283,7 +286,11 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
         <span class="cast-role">LEAD</span>
       </div>
       <div class="cast-item">
-        <span class="cast-name">LONELYDYNOZZ</span>
+        <span class="cast-name">DYNO</span>
+        <span class="cast-role">LEAD</span>
+      </div>
+      <div class="cast-item">
+        <span class="cast-name">ULTRAX2020</span>
         <span class="cast-role">LEAD</span>
       </div>
     </div>
@@ -297,7 +304,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
   <div class="hero-meta-aside">
     <div class="hma-item">
       <span class="hma-label">STUDIO</span>
-      <span class="hma-value">PAIZPRODUCTIONS</span>
+      <span class="hma-value">PAIZ PRODUCTIONS</span>
     </div>
     <div class="hma-item">
       <span class="hma-label">UNIVERSE</span>
@@ -358,7 +365,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
         players, but as a people.
       </p>
       <p class="synopsis-text">
-        The first ever full-length film produced by PaizProductions, shot entirely inside 
+        The first ever full-length film produced by Paiz Productions, shot entirely inside 
         Minecraft on the Skyxion: Ragnarok server. A story of loyalty, war, and survival.
       </p>
       <div class="info-divider"></div>
@@ -371,7 +378,7 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       <div class="details-card">
         <div class="dc-title">FILM DETAILS</div>
         <div class="dc-row"><span class="dc-label">TITLE</span><span class="dc-val">The LoL: The Movie</span></div>
-        <div class="dc-row"><span class="dc-label">STUDIO</span><span class="dc-val yellow">PaizProductions</span></div>
+        <div class="dc-row"><span class="dc-label">STUDIO</span><span class="dc-val yellow">Paiz Productions</span></div>
         <div class="dc-row"><span class="dc-label">STATUS</span><span class="dc-val red">In Production</span></div>
         <div class="dc-row"><span class="dc-label">PLATFORM</span><span class="dc-val">Minecraft</span></div>
         <div class="dc-row"><span class="dc-label">SERVER</span><span class="dc-val">Skyxion: Ragnarok</span></div>
@@ -407,9 +414,15 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
       </div>
       <div class="cast-card">
         <span class="cc-num">03</span>
-        <div class="cc-ign">LONELYDYNOZZ</div>
+        <div class="cc-ign">DYNO</div>
+        <div class="cc-role">LEAD · LONELYDYNOZZ</div>
+        <p class="cc-desc">One of the players at the heart of the conflict. Their journey shapes the fate of Legiona.</p>
+      </div>
+      <div class="cast-card">
+        <span class="cc-num">04</span>
+        <div class="cc-ign">ULTRAX2020</div>
         <div class="cc-role">LEAD</div>
-        <p class="cc-desc">One of three players at the heart of the conflict. Their journey shapes the fate of Legiona.</p>
+        <p class="cc-desc">The LoL's 2nd President, elected in 2023. His presidency and the crisis that followed are a turning point in the story.</p>
       </div>
     </div>
   </div>
@@ -435,14 +448,14 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
     <div class="note-card">
       <span class="nc-icon">🏛</span>
       <div class="nc-label">STUDIO</div>
-      <div class="nc-title">PAIZPRODUCTIONS</div>
-      <p class="nc-text">The official film studio of The LoL and a Paiz® Corp subsidiary. This is their debut feature-length production.</p>
+      <div class="nc-title">PAIZ PRODUCTIONS</div>
+      <p class="nc-text">The official film studio of The LoL and a Paiz® Corp company. This is their debut feature-length production.</p>
     </div>
     <div class="note-card">
       <span class="nc-icon">🎭</span>
       <div class="nc-label">FORMAT</div>
       <div class="nc-title">ORIGINAL CAST</div>
-      <p class="nc-text">All three leads — Faiz4224, Imii Kun, and LonelyDynozz — are real players from the Skyxion: Ragnarok server.</p>
+      <p class="nc-text">All four leads — Faiz4224, Imii Kun, Dyno (LonelyDynozz), and UltraX2020 — are real players from The LoL, going back to the Skyxion: Ragnarok era.</p>
     </div>
   </div>
 </div>
@@ -454,11 +467,11 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
     <span class="fcta-lol">LOL</span>
     <span class="fcta-movie">THE MOVIE</span>
   </div>
-  <p class="fcta-sub">A PAIZPRODUCTIONS ORIGINAL · THE LEGEND OF LEGIONA · 2026</p>
+  <p class="fcta-sub">A PAIZ PRODUCTIONS ORIGINAL · THE LEGEND OF LEGIONA · 2026</p>
   <div class="cta-btns">
     <a href="https://discord.gg/wX5XaWgdXx" class="btn-red" target="_blank" rel="noopener noreferrer">JOIN THE LOL DISCORD</a>
     <a href="https://faizzzlol.github.io/thelol/" class="btn-out" target="_blank" rel="noopener noreferrer">VISIT THE LOL</a>
-    <a href="/paizcorp/paizproductions/" class="btn-out">PAIZPRODUCTIONS</a>
+    <a href="/paizcorp/paizproductions/" class="btn-out">PAIZ PRODUCTIONS</a>
   </div>
 </div>
 
@@ -467,15 +480,15 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
   <div class="footer-inner">
     <div>
       <div class="footer-brand">THE LOL: THE MOVIE</div>
-      <div class="footer-brand-sub">A PAIZPRODUCTIONS ORIGINAL · PAIZ® CORP · THE LEGEND OF LEGIONA</div>
+      <div class="footer-brand-sub">A PAIZ PRODUCTIONS ORIGINAL · PAIZ® CORP · THE LEGEND OF LEGIONA</div>
     </div>
     <div class="footer-links">
-      <a href="/paizcorp/paizproductions/">← PAIZPRODUCTIONS</a>
+      <a href="/paizcorp/paizproductions/">← PAIZ PRODUCTIONS</a>
       <a href="https://faizzzlol.github.io/paizcorp/">PAIZ® CORP</a>
       <a href="https://faizzzlol.github.io/thelol/">THE LOL</a>
       <a href="https://discord.gg/wX5XaWgdXx" target="_blank" rel="noopener noreferrer">DISCORD</a>
     </div>
-    <div class="footer-copy">© 2026 PAIZPRODUCTIONS · PAIZ® CORP SUBSIDIARY · THE LEGEND OF LEGIONA · FOUNDED BY FAIZ4224</div>
+    <div class="footer-copy">© 2026 PAIZ PRODUCTIONS · A PAIZ® CORP COMPANY · THE LEGEND OF LEGIONA · FOUNDED BY FAIZ4224</div>
   </div>
 </footer>
 
@@ -509,5 +522,6 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 reveals.forEach(r => io.observe(r));
 </script>
+<script src="/paizcorp/assets/js/group-bar.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiz Construction — A Paiz® Corp Company</title>
+<link rel="icon" type="image/svg+xml" href="/paizcorp/assets/img/paizcorp-favicon.svg">
+<meta name="description" content="Paiz Construction — the national construction contractor of The Legend of Legiona and a Paiz® Corp company. Builder of TLSRL, the TLCC Twin Towers and the National Farm Complex.">
+<meta property="og:title" content="Paiz Construction — A Paiz® Corp Company">
+<meta property="og:description" content="The engineering and build arm of Paiz® Corp. TLSRL, TLCC Twin Towers, National Farm Complex, National Road Network.">
+<meta property="og:url" content="https://faizzzlol.github.io/paizcorp/paizconstruction/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   PAIZ CONSTRUCTION — SUB-02 · A PAIZ® CORP COMPANY
+   Same cream / ink system as the Paiz® Corp homepage,
+   accent = construction brown (--con, same value as the homepage).
+═══════════════════════════════════════════ */
+:root{
+  --cream:#f4f0e8;--cream2:#ede8de;--cream3:#e4dfd3;
+  --ink:#161410;--ink2:#211e19;
+  --con:#7a5c1e;--con-lt:#a57d2c;--con-dim:rgba(122,92,30,0.08);
+  --green:#2a6647;--green-lt:#34885d;
+  --border:rgba(22,20,16,0.1);--border2:rgba(22,20,16,0.05);
+  --txt:#161410;--txt2:#3a3630;--muted:rgba(22,20,16,0.55);--faint:rgba(22,20,16,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--txt);line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+
+/* Group bar (filled from /paizcorp/data/group.json by group-bar.js) */
+.super-nav{background:var(--ink2);padding:0 5%;height:30px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);overflow-x:auto;scrollbar-width:none}
+.super-nav::-webkit-scrollbar{display:none}
+.sn-label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:rgba(255,255,255,0.3);flex-shrink:0;margin-right:16px}
+.sn-links{display:flex}
+.sn-links a{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-decoration:none;padding:0 10px;height:30px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,0.06);white-space:nowrap;flex-shrink:0;transition:color .2s}
+.sn-links a:hover{color:rgba(255,255,255,0.85)}
+.sn-links a.active{color:var(--con-lt)}
+
+nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:center;gap:16px;padding:0 5%;background:rgba(244,240,232,0.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--con);color:var(--cream);font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:500;letter-spacing:1px}
+.brand-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;letter-spacing:-0.4px;line-height:1.1}
+.brand-sub{display:block;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:2px;color:var(--muted);font-weight:400}
+.nav-links{display:flex;gap:2px;margin-left:12px}
+.nav-links a{padding:5px 12px;font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:1.5px;color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--con)}
+.nav-right{margin-left:auto}
+.pill{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;padding:7px 14px;background:var(--ink);color:var(--cream);text-decoration:none;transition:background .2s}
+.pill:hover{background:var(--con)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 5%}
+.hero{padding:5.5rem 0 4rem;border-bottom:1px solid var(--border)}
+.eyebrow{font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:3px;color:var(--con);margin-bottom:1rem}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.6rem);font-weight:900;letter-spacing:-1.5px;line-height:1.02;max-width:14ch}
+h1 em{font-style:italic;font-weight:400;color:var(--con)}
+.lead{margin-top:1.4rem;max-width:58ch;font-size:1.08rem;color:var(--txt2);font-weight:300}
+.stats{margin-top:2.6rem;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);background:var(--border2);gap:1px}
+.stat{background:var(--cream);padding:1.3rem 1.4rem}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--con);line-height:1.1}
+.stat span{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--muted)}
+
+section{padding:4.5rem 0;border-bottom:1px solid var(--border)}
+h2{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;letter-spacing:-0.6px;margin-bottom:0.6rem}
+h2 em{font-style:italic;font-weight:400;color:var(--con)}
+.sec-lead{color:var(--muted);max-width:60ch;margin-bottom:2.2rem}
+
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.proj{background:var(--cream);padding:2rem 2rem 1.8rem;display:flex;flex-direction:column;gap:0.6rem;position:relative}
+.proj::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--con);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.proj:hover::before{transform:scaleY(1)}
+.proj-code{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:2px;color:var(--con)}
+.proj h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;letter-spacing:-0.4px;line-height:1.15}
+.proj h3 em{font-style:italic;font-weight:400}
+.proj p{color:var(--txt2);font-size:0.95rem;font-weight:300}
+.proj-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.3rem}
+.tag{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:1.5px;padding:3px 9px;border:1px solid var(--border);color:var(--muted)}
+.tag.live{border-color:rgba(42,102,71,0.3);color:var(--green)}
+.proj-link{margin-top:auto;padding-top:0.8rem;font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--con);text-decoration:none}
+.proj-link:hover{text-decoration:underline}
+
+.contract{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
+.sheet{border:1px solid var(--border);background:var(--cream2)}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:0.85rem 1.2rem;border-bottom:1px solid var(--border2);font-size:0.92rem}
+.row:last-child{border-bottom:none}
+.row span:first-child{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--muted);padding-top:3px}
+.row span:last-child{text-align:right;font-weight:500}
+
+.group{background:var(--ink);color:var(--cream);padding:3.5rem 0}
+.group .eyebrow{color:var(--con-lt)}
+.group h2{color:#fff}
+.group p{color:rgba(255,255,255,0.55);max-width:62ch}
+.group-links{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:10px}
+.group-links a{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:1.5px;padding:8px 14px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.75);text-decoration:none;transition:border-color .2s,color .2s}
+.group-links a:hover{border-color:var(--con-lt);color:#fff}
+
+footer{background:var(--ink2);padding:1.6rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:1.5px;color:rgba(255,255,255,0.35)}
+footer a{color:rgba(255,255,255,0.55);text-decoration:none}
+footer a:hover{color:#fff}
+
+@media (max-width:860px){
+  .nav-links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .projects{grid-template-columns:1fr}
+  .contract{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- GROUP BAR -->
+<div class="super-nav">
+  <span class="sn-label">PAIZ® CORP GROUP</span>
+  <div class="sn-links" data-paiz-group-links data-current="paizconstruction" data-current-class="active">
+    <a href="/paizcorp/">PAIZ® CORP</a>
+    <a href="/paizcorp/paizconstruction/" class="active">PAIZ CONSTRUCTION</a>
+    <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
+    <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
+    <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
+    <a href="/paizcorp/paizproductions/">PAIZ PRODUCTIONS</a>
+    <a href="/paizcorp/pAIz">pAIz</a>
+    <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
+    <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
+    <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
+  </div>
+</div>
+
+<nav>
+  <a href="/paizcorp/paizconstruction/" class="brand">
+    <span class="brand-mark">PC</span>
+    <span><span class="brand-name">Paiz Construction</span><span class="brand-sub">A PAIZ® CORP COMPANY · SUB-02</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#projects">PROJECTS</a>
+    <a href="#contract">CONTRACT</a>
+    <a href="#group">GROUP</a>
+  </div>
+  <div class="nav-right"><a href="/paizcorp/" class="pill">← PAIZ® CORP</a></div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">INFRASTRUCTURE &amp; TRANSPORT DIVISION · EST. 2023</div>
+    <h1>The nation's <em>builder.</em></h1>
+    <p class="lead">Paiz Construction is the engineering and build arm of Paiz® Corp and The Legend of Legiona's sole accredited national construction contractor. Every major national build, from the TLSRL railway to the TLCC Twin Towers, came from this company.</p>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>MEGAPROJECTS</span></div>
+      <div class="stat"><b>4,800+</b><span>BLOCKS · TLSRL TRACK</span></div>
+      <div class="stat"><b>11</b><span>BRIDGES BUILT</span></div>
+      <div class="stat"><b>2</b><span>TUNNELS BORED</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">PROJECT PORTFOLIO</div>
+    <h2>What we've <em>built.</em></h2>
+    <p class="sec-lead">Four national megaprojects, each commissioned through the Government's Public Works Division.</p>
+    <div class="projects">
+      <article class="proj">
+        <span class="proj-code">MEGAPROJECT-01 · TRANSPORT · 2023</span>
+        <h3>The LoL–Spawn <em>Railway Link</em></h3>
+        <p>The flagship build: 4,800+ blocks of track from The LoL to Spawn, with 11 bridges and 2 tunnels. Handed over to TL Railways, a fellow Paiz® Corp company, to operate.</p>
+        <div class="proj-meta"><span class="tag live">OPERATIONAL</span><span class="tag">OPERATOR · TL RAILWAYS</span></div>
+        <a href="/paizcorp/paizconstruction/tlsrl" class="proj-link">READ THE TLSRL BRIEF →</a>
+      </article>
+      <article class="proj">
+        <span class="proj-code">MEGAPROJECT-02 · ARCHITECTURE · 2023</span>
+        <h3>TLCC <em>Twin Towers</em></h3>
+        <p>The LoL Convention Centre Twin Towers, centrepiece of The LoL City skyline and built up to Y=320, the Minecraft height limit. Fully restored by Paiz Construction after the 2023 TNT attack.</p>
+        <div class="proj-meta"><span class="tag live">COMPLETED &amp; RESTORED</span></div>
+        <a href="https://thelegendoflegiona.github.io/gov/systems/publicworks/" class="proj-link">PUBLIC WORKS RECORD →</a>
+      </article>
+      <article class="proj">
+        <span class="proj-code">MEGAPROJECT-03 · ECONOMY · 2023</span>
+        <h3>National <em>Farm Complex</em></h3>
+        <p>Three automated farms, Iron, Totem and Gold, that supply The LoL's resource economy and citizen welfare.</p>
+        <div class="proj-meta"><span class="tag live">OPERATIONAL</span><span class="tag">3 FARMS</span></div>
+        <a href="https://thelegendoflegiona.github.io/gov/systems/publicworks/" class="proj-link">PUBLIC WORKS RECORD →</a>
+      </article>
+      <article class="proj">
+        <span class="proj-code">MEGAPROJECT-04 · TRANSPORT SUPPORT · ONGOING</span>
+        <h3>National <em>Road Network</em></h3>
+        <p>Roads and pathways linking The LoL's districts, outposts and landmarks, built alongside the rail expansion.</p>
+        <div class="proj-meta"><span class="tag live">OPERATIONAL · EXPANDING</span></div>
+        <a href="https://thelegendoflegiona.github.io/gov/systems/publicworks/" class="proj-link">PUBLIC WORKS RECORD →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contract">
+  <div class="wrap contract">
+    <div>
+      <div class="eyebrow">NATIONAL CONTRACTOR</div>
+      <h2>Built for the <em>Government.</em></h2>
+      <p class="sec-lead">The Public Works Division commissions every national build and delivers it through one accredited contractor: Paiz Construction. Finished transport lines pass to TL Railways to run; the bridges, tunnels and stations stay public assets.</p>
+    </div>
+    <div class="sheet">
+      <div class="row"><span>CONTRACT NO.</span><span>PWD-CON-001</span></div>
+      <div class="row"><span>CLIENT</span><span>Public Works Division (DEPT-05)</span></div>
+      <div class="row"><span>STATUS</span><span>Active</span></div>
+      <div class="row"><span>PARENT COMPANY</span><span>Paiz® Corp</span></div>
+      <div class="row"><span>DIVISION</span><span>Infrastructure &amp; Transport</span></div>
+      <div class="row"><span>FOUNDED BY</span><span>Faiz4224</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="group" id="group">
+  <div class="wrap">
+    <div class="eyebrow">A PAIZ® CORP COMPANY</div>
+    <h2>Part of the Paiz® Corp group.</h2>
+    <p>Paiz Construction sits in the Infrastructure &amp; Transport division with TL Railways. The group also runs Paiz Shop and Paiz Chicken (Consumer) and Paiz Productions and pAIz (Media &amp; Technology).</p>
+    <div class="group-links">
+      <a href="/paizcorp/">PAIZ® CORP HOME</a>
+      <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
+      <a href="/paizcorp/paizconstruction/tlsrl">TLSRL BRIEF</a>
+      <a href="https://thelegendoflegiona.github.io/gov/systems/publicworks/">PUBLIC WORKS DIVISION</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PAIZ CONSTRUCTION · A PAIZ® CORP COMPANY · FOUNDED BY FAIZ4224</span>
+    <span><a href="/paizcorp/">PAIZ® CORP</a> · <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a></span>
+  </div>
+</footer>
+
+<script src="/paizcorp/assets/js/group-bar.js" defer></script>
+</body>
+</html>

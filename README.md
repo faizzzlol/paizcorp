@@ -1,78 +1,36 @@
 # Paiz® Corp
 
 > **The national conglomerate of The Legend of Legiona.**  
-> Railways. Construction. Retail. Film. Food.
+> Six companies. Three divisions. One vision.
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-faizzzlol.github.io%2Fpaizcorp-2a6647?style=flat-square)](https://faizzzlol.github.io/paizcorp/)
 [![The LoL](https://img.shields.io/badge/The%20LoL-Nation%20Home-161410?style=flat-square)](https://thelegendoflegiona.github.io/main/)
-[![Server](https://img.shields.io/badge/Server-Skyxion%3A%20Ragnarok-4a5540?style=flat-square)]()
+[![Server](https://img.shields.io/badge/Server-Skyxion%3A%20Alta%C3%ABr-4a5540?style=flat-square)]()
 
 ---
 
 ## Overview
 
-Paiz® Corp is a multi-division national conglomerate operating within **The Legend of Legiona (The LoL)** — a sovereign Minecraft nation on Skyxion: Altaër. Founded by **Faiz4224**, Paiz® Corp oversees five subsidiaries spanning every sector the nation needs: transport, logistic, industries, construction, retail, film production, and food.
+Paiz® Corp is the national conglomerate of **The Legend of Legiona (The LoL)**, a sovereign Minecraft nation on Skyxion: Altaër. Founded and chaired by **Faiz4224**, it runs **six companies in three divisions**.
 
 **Live site →** [faizzzlol.github.io/paizcorp](https://faizzzlol.github.io/paizcorp/)
 
 ---
 
-## Subsidiaries
+## Group structure
 
-### 01 · TL Railways — Transport
-The national rail operator of The LoL. Runs 4 lines across Skyxion.
+The list of companies lives in [`data/group.json`](data/group.json). The group bar on every company page and pAIz read it, so a new or renamed company is one edit there.
 
-| Line | Type | Status |
-|------|------|--------|
-| TLSRL (The LoL–Spawn Railway Link) | Intercity Rail | ✅ Operational |
-| Monorail | Elevated Rapid Transit | ✅ Operational |
-| LRT / MRT | Metro Rail | ✅ Operational |
-| HSB Link | High-Speed Boat | ✅ Operational |
+| Division | Code | Company | What it does | Site |
+|---|---|---|---|---|
+| Infrastructure & Transport | SUB-02 | **Paiz Construction** | National construction contractor: TLSRL, TLCC Twin Towers, National Farm Complex, roads | [paizcorp/paizconstruction](https://faizzzlol.github.io/paizcorp/paizconstruction/) |
+| Infrastructure & Transport | SUB-01 | **TL Railways** | National rail operator: TLSRL, Monorail, LRT/MRT, High-Speed Boat Link | [tlrailways](https://thelegendoflegiona.github.io/tlrailways/) |
+| Consumer: Retail & Food | SUB-03 | **Paiz Shop** | Minecraft item store priced in diamonds, Firebase orders and live stock | [paizcorp/paizshop](https://faizzzlol.github.io/paizcorp/paizshop/) |
+| Consumer: Retail & Food | SUB-05 | **Paiz Chicken** | Food ordering with delivery and pickup across Skyxion | [paizcorp/paizchicken](https://faizzzlol.github.io/paizcorp/paizchicken/) |
+| Media & Technology | SUB-04 | **Paiz Productions** | Film studio: The LoL: The Movie, LoL Chronicles, ISC: Classified | [paizcorp/paizproductions](https://faizzzlol.github.io/paizcorp/paizproductions/) |
+| Media & Technology | SUB-06 | **pAIz** | The LoL's bilingual AI assistant (also used on the gov site) | [paizcorp/pAIz](https://faizzzlol.github.io/paizcorp/pAIz) |
 
-**→** [thelegendoflegiona.github.io/tlrailways/](https://thelegendoflegiona.github.io/tlrailways/)
-
----
-
-### 02 · Paiz™ Construction — Engineering & Build
-The build arm of Paiz® Corp. Responsible for every major structure in The LoL — from the 4,800-block TLSRL track to the TLCC Twin Towers.
-
-**→** [TLSRL Project Brief](https://faizzzlol.github.io/thelol/PaizCorp/tlsrl)
-
----
-
-### 03 · Paiz Shop — Retail
-The official Minecraft item store of The LoL. Buy items with Diamonds. Delivery and pickup available within Skyxion.
-
-**Features:**
-- Live product catalogue loaded from `paizshop/data/products.json`
-- Slide-out cart with quantity controls
-- Checkout modal (IGN, Discord, delivery type, location, notes)
-- Orders relayed to Discord through a Cloudflare Worker (webhook kept secret, prices re-checked server-side)
-- Admin panel with full CRUD, sign-in via GitHub token (write access required)
-- Admin actions logged to a separate Discord webhook
-- All data stored via GitHub API — no backend required
-
-**→** [faizzzlol.github.io/paizcorp/paizshop/](https://faizzzlol.github.io/paizcorp/paizshop/)  
-**Admin →** [faizzzlol.github.io/paizcorp/paizshop/admin/](https://faizzzlol.github.io/paizcorp/paizshop/admin/)
-
----
-
-### 04 · PaizProductions — Film & Media
-The cinematic arm of Paiz® Corp. Currently producing **The LoL: The Movie** — a political Minecraft epic documenting the rise, fracture, and reinvention of The Legend of Legiona.
-
-> *"This is not a fantasy. This is a warning."*
-
-**Key Figures:** Faiz4224 · Imii Kun · Dyno · UltraX2020  
-**Phases:** Formation → Expansion → Ideological Collapse → Equality Restored
-
-**→** [faizzzlol.github.io/paizcorp/paizproductions/thelolmovie](https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie)
-
----
-
-### 05 · Paiz Chicken — Food & Hospitality
-The LoL's virtual food and hospitality brand. Online ordering system for virtual fried chicken and Minecraft food items, with delivery fees calculated by distance within Skyxion.
-
-**→** [faizzzlol.github.io/paizcorp/paizchicken/](https://faizzzlol.github.io/paizcorp/paizchicken/)
+Naming: only the parent carries a mark (**Paiz® Corp**). Companies are written "Paiz" + space + name (Paiz Shop, not PaizShop) and every page says **"A Paiz® Corp company"**. FN Squad is an independent community and is not part of the group.
 
 ---
 
@@ -85,12 +43,20 @@ Every subsidiary folder follows the same pattern: **pages** at the top,
 paizcorp/
 ├── index.html                  # Paiz® Corp homepage
 ├── 404.html                    # Not-found page (also redirects old URLs)
-├── pAIz.html                   # pAIz assistant
+├── pAIz.html                   # SUB-06 pAIz assistant
 ├── README.md · SECURITY.md
+│
+├── data/group.json             # The list of companies and divisions (edit here first)
 │
 ├── assets/                     # Shared by every page
 │   ├── img/paizcorp-favicon.svg
-│   └── js/pAIz-engine.js       # pAIz engine (also loaded by the gov site, don't move)
+│   └── js/
+│       ├── group-bar.js        # Builds the group link bar from data/group.json
+│       └── pAIz-engine.js      # pAIz engine (also loaded by the gov site, don't move)
+│
+├── paizconstruction/           # SUB-02 Paiz Construction
+│   ├── index.html              # Company home: projects, PWD contract
+│   └── tlsrl.html              # TLSRL project brief (moved from thelol/PaizCorp/tlsrl)
 │
 ├── paizshop/                   # SUB-03 Paiz Shop
 │   ├── index.html              # Storefront
@@ -109,7 +75,7 @@ paizcorp/
 │   ├── assets/img/favicon.svg
 │   └── data/menu.json · data/transactions.json
 │
-├── paizproductions/            # SUB-04 PaizProductions
+├── paizproductions/            # SUB-04 Paiz Productions
 │   ├── index.html · thelolmovie.html
 │   └── assets/img/             # favicon.svg, thelolmovie-logo.png, thelolmovie-banner.png
 │
@@ -125,37 +91,11 @@ always link `/paizcorp/paizshop/`, never `/PaizCorp/PaizShop/`.
 
 ---
 
-## PaizShop — Setup Guide
+## Paiz Shop — Setup
 
-The site is static (GitHub Pages). The only server piece is a tiny free
-Cloudflare Worker that keeps the Discord webhook secret.
+Paiz Shop runs on Firebase (the same project as the gov site). Setup, Firestore rules and testing are in [`docs/paizshop-firebase.md`](docs/paizshop-firebase.md). Paiz Chicken still sends orders through the Cloudflare Worker in [`workers/paiz-orders/`](workers/paiz-orders/README.md).
 
-**1. Order relay (Discord)**
-- Follow [`workers/paiz-orders/README.md`](workers/paiz-orders/README.md) to deploy the Worker and store the webhook(s) as secrets.
-- Put the Worker URL into `ORDER_ENDPOINT` in `paizshop/index.html` and `paizchicken/index.html`.
-- **Never paste a Discord webhook URL into a page.** Anything in page source is public.
-
-**2. Admin Panel**
-- Navigate to `/paizcorp/paizshop/admin/`
-- Sign in with a **fine-grained GitHub token** (Contents: Read & Write on this repo). There is no password: GitHub checks the token, so only people with write access can get in. *Log out* removes the token from the browser.
-- Optional: in the **Config** panel, set the admin-log Discord webhook (stored only in your browser).
-
-**3. paizshop/data/products.json**  
-All product data lives in `paizshop/data/products.json`. The admin panel reads and writes this file directly via the GitHub API. Each product has:
-
-```json
-{
-  "id": "shulker_box",
-  "name": "Shulker Box",
-  "price": 4,
-  "unit": "Diamond",
-  "stock": 0,
-  "image": "assets/img/items/shulker_box.png",
-  "category": "Storage",
-  "listed": true,
-  "description": "Store and carry items in bulk."
-}
-```
+**Never paste a Discord webhook URL, token or password into a page.** Anything in page source is public.
 
 ---
 
@@ -164,10 +104,10 @@ All product data lives in `paizshop/data/products.json`. The admin panel reads a
 | Layer | Technology |
 |-------|-----------|
 | Hosting | GitHub Pages (static) |
-| Data persistence | GitHub Contents API (`data/*.json`) |
-| Order notifications | Cloudflare Worker → Discord webhook |
+| Paiz Shop data | Firebase Auth + Firestore |
+| Paiz Chicken orders | Cloudflare Worker → Discord webhook |
+| Company list | `data/group.json` |
 | Fonts | Google Fonts (Playfair Display, DM Mono, Outfit) |
-| Backend | One Cloudflare Worker (`workers/paiz-orders`) |
 
 ---
 
@@ -179,7 +119,8 @@ All product data lives in `paizshop/data/products.json`. The admin panel reads a
 | 🛒 Paiz Shop | [faizzzlol.github.io/paizcorp/paizshop](https://faizzzlol.github.io/paizcorp/paizshop/) |
 | 🎬 The LoL Movie | [faizzzlol.github.io/paizcorp/paizproductions/thelolmovie](https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie) |
 | 🚂 TL Railways | [thelegendoflegiona.github.io/tlrailways](https://thelegendoflegiona.github.io/tlrailways/) |
-| 🏛 The LoL | [faizzzlol.github.io/thelol](https://faizzzlol.github.io/thelol/) |
+| 🏗 Paiz Construction | [faizzzlol.github.io/paizcorp/paizconstruction](https://faizzzlol.github.io/paizcorp/paizconstruction/) |
+| 🏛 The LoL | [thelegendoflegiona.github.io/main](https://thelegendoflegiona.github.io/main/) |
 | 💬 Discord | [discord.gg/TB4T8qwN4R](https://discord.gg/TB4T8qwN4R) |
 | ☕ Donate | [sociabuzz.com/faizgg/donate](https://sociabuzz.com/faizgg/donate) |
 
@@ -187,10 +128,10 @@ All product data lives in `paizshop/data/products.json`. The admin panel reads a
 
 ## About
 
-Paiz® Corp is a fictional national conglomerate within **The Legend of Legiona**, a Minecraft nation on the Skyxion: Ragnarok server. All products, services, and infrastructure exist within the Minecraft world.
+Paiz® Corp is a fictional national conglomerate within **The Legend of Legiona**, a Minecraft nation on the Skyxion: Altaër server (earlier era: Skyxion: Ragnarok). All products, services, and infrastructure exist within the Minecraft world.
 
 Founded and maintained by **Faiz4224**.
 
 ---
 
-*© 2026 Paiz® Corp — The Legend of Legiona — Skyxion: Ragnarok*
+*© 2026 Paiz® Corp — The Legend of Legiona — Skyxion: Altaër*

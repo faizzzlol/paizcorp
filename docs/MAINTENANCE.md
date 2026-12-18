@@ -26,9 +26,38 @@ python -m http.server 8000
 GitHub Pages is case-sensitive. A wrong capital letter is a 404.
 `404.html` redirects the old capitalised URLs, so don't remove that script.
 
+## Group structure
+
+Paiz® Corp has six companies in three divisions. The list lives in
+`data/group.json` (name, code, division, URL, status, colour).
+
+| Division | Companies |
+|----------|-----------|
+| Infrastructure & Transport | Paiz Construction (SUB-02), TL Railways (SUB-01) |
+| Consumer: Retail & Food | Paiz Shop (SUB-03), Paiz Chicken (SUB-05) |
+| Media & Technology | Paiz Productions (SUB-04), pAIz (SUB-06) |
+
+**Naming.** Only the parent has a mark: `Paiz® Corp`. Companies are "Paiz" +
+space + name (`Paiz Shop`, never `PaizShop` or `paizshop` in text people
+read). Lower case is only for folder names. Every company page shows
+"A Paiz® Corp company" and a `← Paiz® Corp` link.
+
+**Group bar.** Each company page has a link strip with
+`data-paiz-group-links data-current="<company id>"` and loads
+`/paizcorp/assets/js/group-bar.js`. The script rebuilds the links from
+`group.json`, so the static links in the HTML are only a fallback. Pages on
+other sites (TL Railways) can load the script by its full URL.
+
+**Adding a company:**
+1. Add it to `companies` in `data/group.json` (next free `SUB-0x` code).
+2. Create its folder with the layout below and the group bar.
+3. Add its cards to the homepage (`#ecosystem`, `#subsidiaries`, network
+   status, footer) and a `KB` entry in `assets/js/pAIz-engine.js`.
+4. Update the `paiz_corp` entry in pAIz and `README.md`.
+
 ## Folder layout
 
-Each subsidiary folder (`paizshop/`, `paizchicken/`, `paizproductions/`) uses
+Each company folder (`paizconstruction/`, `paizshop/`, `paizchicken/`, `paizproductions/`) uses
 the same layout:
 
 | Put it in | What |
@@ -76,7 +105,8 @@ Item `image` values in JSON are relative to the subsidiary folder, e.g.
 | Site | Canonical URL |
 |------|---------------|
 | Paiz® Corp | https://faizzzlol.github.io/paizcorp/ |
-| TLSRL brief (Paiz™ Construction) | https://faizzzlol.github.io/thelol/PaizCorp/tlsrl |
+| Paiz Construction | https://faizzzlol.github.io/paizcorp/paizconstruction/ |
+| TLSRL brief | https://faizzzlol.github.io/paizcorp/paizconstruction/tlsrl |
 | Hub | https://thelegendoflegiona.github.io/main/ |
 | Government | https://thelegendoflegiona.github.io/gov/ |
 | ISC | https://thelegendoflegiona.github.io/isc/ |

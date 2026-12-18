@@ -1,0 +1,105 @@
+{
+  "_readme": "Single list of every Paiz® Corp company. The group bar (assets/js/group-bar.js) and pAIz read this file. Edit here first, then update the homepage cards. See docs/MAINTENANCE.md › Group structure.",
+  "parent": {
+    "name": "Paiz® Corp",
+    "url": "https://faizzzlol.github.io/paizcorp/",
+    "founded": 2023,
+    "chairman": "Faiz4224",
+    "tagline": "A Paiz® Corp company"
+  },
+  "divisions": [
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure & Transport",
+      "summary": "Builds and runs the nation's physical network."
+    },
+    {
+      "id": "consumer",
+      "name": "Consumer: Retail & Food",
+      "summary": "Sells to citizens, priced in diamonds, on one ordering system."
+    },
+    {
+      "id": "media-tech",
+      "name": "Media & Technology",
+      "summary": "Tells The LoL's story and runs its AI."
+    }
+  ],
+  "companies": [
+    {
+      "code": "SUB-02",
+      "id": "paizconstruction",
+      "name": "Paiz Construction",
+      "short": "PC",
+      "division": "infrastructure",
+      "status": "operational",
+      "url": "https://faizzzlol.github.io/paizcorp/paizconstruction/",
+      "path": "/paizcorp/paizconstruction/",
+      "color": "#7a5c1e",
+      "summary": "Engineering and build arm: TLSRL, TLCC Twin Towers, National Farm Complex, national roads and bridges."
+    },
+    {
+      "code": "SUB-01",
+      "id": "tlrailways",
+      "name": "TL Railways",
+      "short": "TLR",
+      "division": "infrastructure",
+      "status": "operational",
+      "url": "https://thelegendoflegiona.github.io/tlrailways/",
+      "color": "#2a6647",
+      "summary": "National rail operator: TLSRL, Monorail, LRT/MRT and the High-Speed Boat Link."
+    },
+    {
+      "code": "SUB-03",
+      "id": "paizshop",
+      "name": "Paiz Shop",
+      "short": "PS",
+      "division": "consumer",
+      "status": "operational",
+      "url": "https://faizzzlol.github.io/paizcorp/paizshop/",
+      "path": "/paizcorp/paizshop/",
+      "color": "#1a5c7a",
+      "summary": "Official Minecraft item store, priced in diamonds, with live stock and Firebase orders."
+    },
+    {
+      "code": "SUB-05",
+      "id": "paizchicken",
+      "name": "Paiz Chicken",
+      "short": "PCK",
+      "division": "consumer",
+      "status": "operational",
+      "url": "https://faizzzlol.github.io/paizcorp/paizchicken/",
+      "path": "/paizcorp/paizchicken/",
+      "color": "#8a3a10",
+      "summary": "Food ordering with delivery and pickup across Skyxion, paid in diamonds."
+    },
+    {
+      "code": "SUB-04",
+      "id": "paizproductions",
+      "name": "Paiz Productions",
+      "short": "PP",
+      "division": "media-tech",
+      "status": "in-production",
+      "url": "https://faizzzlol.github.io/paizcorp/paizproductions/",
+      "path": "/paizcorp/paizproductions/",
+      "color": "#5c1a4a",
+      "summary": "Film studio behind The LoL: The Movie, LoL Chronicles and ISC: Classified."
+    },
+    {
+      "code": "SUB-06",
+      "id": "paiz-ai",
+      "name": "pAIz",
+      "short": "AI",
+      "division": "media-tech",
+      "status": "operational",
+      "url": "https://faizzzlol.github.io/paizcorp/pAIz",
+      "path": "/paizcorp/pAIz",
+      "color": "#3d4a8a",
+      "summary": "The LoL's bilingual AI assistant (v6.0), also used on the gov site."
+    }
+  ],
+  "network": [
+    { "name": "The LoL", "url": "https://thelegendoflegiona.github.io/main/" },
+    { "name": "Government", "url": "https://thelegendoflegiona.github.io/gov/" },
+    { "name": "ISC", "url": "https://thelegendoflegiona.github.io/isc/" }
+  ]
+}

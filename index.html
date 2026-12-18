@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="/paizcorp/assets/img/paizcorp-favicon.svg">
 <meta name="description" content="Paiz® Corp — The national conglomerate of The Legend of Legiona. Railways, construction, retail, film, and food.">
 <meta property="og:title" content="Paiz® Corp">
-<meta property="og:description" content="The national conglomerate of The Legend of Legiona. Five subsidiaries. One vision.">
+<meta property="og:description" content="The national conglomerate of The Legend of Legiona. Six companies in three divisions. One vision.">
 <meta property="og:url" content="https://faizzzlol.github.io/paizcorp/">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +42,7 @@
   --prod:  #5c1a4a;
   --chick: #8a3a10;
   --thelol:#8B1A1A;
+  --ai:    #3d4a8a;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -178,6 +179,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .eco-sub.s3 .eco-sub-badge{color:var(--shop);border-color:rgba(26,92,122,0.3);background:rgba(26,92,122,0.06)}
 .eco-sub.s4 .eco-sub-badge{color:var(--prod);border-color:rgba(92,26,74,0.3);background:rgba(92,26,74,0.06)}
 .eco-sub.s5 .eco-sub-badge{color:var(--chick);border-color:rgba(138,58,16,0.3);background:rgba(138,58,16,0.06)}
+.eco-sub.s6 .eco-sub-badge{color:#8d9be0;border-color:rgba(61,74,138,0.45);background:rgba(61,74,138,0.12)}
 .eco-sub-name{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:900;color:rgba(255,255,255,0.9);letter-spacing:-0.2px;line-height:1.2}
 .eco-sub-name em{font-style:italic;font-weight:400}
 .eco-sub.s1 .eco-sub-name em{color:var(--tlr)}
@@ -185,6 +187,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .eco-sub.s3 .eco-sub-name em{color:var(--shop)}
 .eco-sub.s4 .eco-sub-name em{color:var(--prod)}
 .eco-sub.s5 .eco-sub-name em{color:var(--chick)}
+.eco-sub.s6 .eco-sub-name em{color:#8d9be0}
 .eco-sub-desc{font-size:0.8rem;color:rgba(255,255,255,0.28);line-height:1.7;font-weight:300;flex:1}
 .eco-sub-status{display:flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:0.4rem;letter-spacing:1.5px;color:var(--green-lt);margin-top:auto}
 .eco-sub-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green-lt);animation:blink 2.2s infinite;flex-shrink:0}
@@ -248,6 +251,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.shop::before{background:var(--shop)}
 .sub.prod::before{background:var(--prod)}
 .sub.chick::before{background:var(--chick)}
+.sub.ai::before{background:var(--ai)}
 .sub-bg{position:absolute;bottom:-15px;right:10px;font-family:'Playfair Display',serif;font-size:7rem;font-weight:900;color:rgba(22,20,16,0.035);line-height:1;pointer-events:none}
 .sub-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:0.46rem;letter-spacing:2px;padding:2px 8px;border:1px solid;margin-bottom:1.3rem;align-self:flex-start}
 .sub.tlr  .sub-badge{border-color:rgba(42,102,71,0.3);color:var(--tlr);background:rgba(42,102,71,0.06)}
@@ -255,6 +259,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.shop .sub-badge{border-color:rgba(26,92,122,0.3);color:var(--shop);background:rgba(26,92,122,0.06)}
 .sub.prod .sub-badge{border-color:rgba(92,26,74,0.3);color:var(--prod);background:rgba(92,26,74,0.06)}
 .sub.chick .sub-badge{border-color:rgba(138,58,16,0.3);color:var(--chick);background:rgba(138,58,16,0.06)}
+.sub.ai    .sub-badge{border-color:rgba(61,74,138,0.3);color:var(--ai);background:rgba(61,74,138,0.06)}
 .sub h3{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:900;letter-spacing:-0.5px;color:var(--txt);margin-bottom:0.5rem;line-height:1.15}
 .sub h3 em{font-style:italic;font-weight:400}
 .sub.tlr  h3 em{color:var(--tlr)}
@@ -262,6 +267,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.shop h3 em{color:var(--shop)}
 .sub.prod h3 em{color:var(--prod)}
 .sub.chick h3 em{color:var(--chick)}
+.sub.ai    h3 em{color:var(--ai)}
 .sub-desc{font-size:0.9rem;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:1.8rem;flex:1}
 .sub-stats{display:flex;gap:22px;padding-top:1.1rem;border-top:1px solid var(--border);margin-bottom:1.4rem}
 .ss-val{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;display:block;line-height:1}
@@ -270,6 +276,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.shop .ss-val{color:var(--shop)}
 .sub.prod .ss-val{color:var(--prod)}
 .sub.chick .ss-val{color:var(--chick)}
+.sub.ai    .ss-val{color:var(--ai)}
 .ss-key{font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:2px;color:var(--faint);display:block;margin-top:3px}
 .sub-link{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:0.56rem;letter-spacing:2px;text-decoration:none;border-bottom:1px solid;padding-bottom:2px;transition:gap 0.2s;align-self:flex-start;margin-top:auto}
 .sub.tlr  .sub-link{color:var(--tlr);border-color:rgba(42,102,71,0.3)}
@@ -277,6 +284,15 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sub.shop .sub-link{color:var(--shop);border-color:rgba(26,92,122,0.3)}
 .sub.prod .sub-link{color:var(--prod);border-color:rgba(92,26,74,0.3)}
 .sub.chick .sub-link{color:var(--chick);border-color:rgba(138,58,16,0.3)}
+.sub.ai    .sub-link{color:var(--ai);border-color:rgba(61,74,138,0.3)}
+/* Divisions (group structure, see data/group.json) */
+.division{margin-bottom:2.2rem}
+.division:last-child{margin-bottom:0}
+.div-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:0.9rem}
+.div-code{font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:2.5px;color:var(--green)}
+.div-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;letter-spacing:-0.3px;color:var(--txt)}
+.div-sum{font-size:0.88rem;color:var(--muted);font-weight:300}
+.subs-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border2);border:1px solid var(--border)}
 .sub-link:hover{gap:14px}
 .sub-children{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:4px}
 .sc-item{display:flex;align-items:center;gap:8px;text-decoration:none;padding:4px 0;transition:gap 0.15s}
@@ -408,7 +424,7 @@ footer{background:var(--ink)}
   .hero-mark{font-size:50vw}
   .about-strip{grid-template-columns:1fr}
   .as-right{grid-template-columns:1fr}
-  .subs-top,.subs-bot{grid-template-columns:1fr}
+  .subs-top,.subs-bot,.subs-pair{grid-template-columns:1fr}
   .proj-grid{grid-template-columns:1fr}
   .founder{grid-template-columns:1fr}
   .nav-links{display:none}
@@ -437,16 +453,17 @@ footer{background:var(--ink)}
 <!-- SUPER NAV (The LoL Network) -->
 <div class="super-nav">
   <span class="sn-label">THE LOL NETWORK</span>
-  <div class="sn-links">
-    <a href="#" class="active">PAIZ® CORP</a>
-    <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
+  <div class="sn-links" data-paiz-group-links data-current="parent" data-current-class="active">
+    <a href="/paizcorp/" class="active">PAIZ® CORP</a>
+    <a href="/paizcorp/paizconstruction/">PAIZ CONSTRUCTION</a>
+    <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
     <a href="/paizcorp/paizshop/">PAIZ SHOP</a>
     <a href="/paizcorp/paizchicken/">PAIZ CHICKEN</a>
-    <a href="/paizcorp/paizproductions/">PAIZPRODUCTIONS</a>
-    <a href="/paizcorp/paizproductions/thelolmovie">THE LOL MOVIE</a>
+    <a href="/paizcorp/paizproductions/">PAIZ PRODUCTIONS</a>
+    <a href="/paizcorp/pAIz">pAIz</a>
+    <a href="https://thelegendoflegiona.github.io/main/">THE LOL</a>
     <a href="https://thelegendoflegiona.github.io/gov/">GOVERNMENT</a>
     <a href="https://thelegendoflegiona.github.io/isc/">ISC</a>
-    <a href="https://thelegendoflegiona.github.io/tlrailways/">TL RAILWAYS</a>
   </div>
   <div class="sn-right">
     <div class="sn-dot"></div>
@@ -487,8 +504,8 @@ footer{background:var(--ink)}
 <section class="hero">
   <div class="hero-left">
     <div class="h-eyebrow">NATIONAL CONGLOMERATE · EST. 2023</div>
-    <h1>Five <em>companies.</em><br>One <span class="stroke">Vision.</span></h1>
-    <p class="hero-sub">Paiz® Corp is the national conglomerate of The Legend of Legiona — spanning railways, construction, retail, film production, and food. Built to serve The LoL. Built to last.</p>
+    <h1>Six <em>companies.</em><br>One <span class="stroke">Vision.</span></h1>
+    <p class="hero-sub">Paiz® Corp is the national conglomerate of The Legend of Legiona — organised in three divisions: Infrastructure &amp; Transport, Consumer, and Media &amp; Technology. Built to serve The LoL. Built to last.</p>
     <div class="hero-ctas">
       <a href="#ecosystem" class="btn-ink">VIEW ECOSYSTEM</a>
       <a href="#subsidiaries" class="btn-ghost">OUR COMPANIES</a>
@@ -499,7 +516,7 @@ footer{background:var(--ink)}
     <div class="hero-panel">
       <div class="hp-label">PAIZ® CORP — AT A GLANCE</div>
       <div class="hp-grid">
-        <div class="hp-stat"><span class="hps-val"><em>5</em></span><span class="hps-key">SUBSIDIARIES</span></div>
+        <div class="hp-stat"><span class="hps-val"><em>6</em></span><span class="hps-key">COMPANIES · 3 DIVISIONS</span></div>
         <div class="hp-stat"><span class="hps-val">6+</span><span class="hps-key">PROJECTS</span></div>
         <div class="hp-stat"><span class="hps-val">4,800+</span><span class="hps-key">BLOCKS · TLSRL</span></div>
         <div class="hp-stat"><span class="hps-val">2023</span><span class="hps-key">FOUNDED</span></div>
@@ -511,7 +528,7 @@ footer{background:var(--ink)}
 <!-- TICKER -->
 <div class="ticker"><div class="ticker-track">
   <span class="ti">TL RAILWAYS<span class="td"></span></span>
-  <span class="ti">PAIZ™ CONSTRUCTION<span class="td"></span></span>
+  <span class="ti">PAIZ CONSTRUCTION<span class="td"></span></span>
   <span class="ti">PAIZ SHOP<span class="td"></span></span>
   <span class="ti">PAIZ PRODUCTIONS<span class="td"></span></span>
   <span class="ti">PAIZ CHICKEN<span class="td"></span></span>
@@ -520,9 +537,9 @@ footer{background:var(--ink)}
   <span class="ti">SKYXION: ALTAËR ERA<span class="td"></span></span>
   <span class="ti">ISC · INTERNAL SECURITY CONTROL<span class="td"></span></span>
   <span class="ti">◆ DIAMOND ECONOMY<span class="td"></span></span>
-  <span class="ti">pAIz v5.3 · OMNISCIENT<span class="td"></span></span>
+  <span class="ti">pAIz v6.0 · SUB-06<span class="td"></span></span>
   <span class="ti">TL RAILWAYS<span class="td"></span></span>
-  <span class="ti">PAIZ™ CONSTRUCTION<span class="td"></span></span>
+  <span class="ti">PAIZ CONSTRUCTION<span class="td"></span></span>
   <span class="ti">PAIZ SHOP<span class="td"></span></span>
   <span class="ti">PAIZ PRODUCTIONS<span class="td"></span></span>
   <span class="ti">PAIZ CHICKEN<span class="td"></span></span>
@@ -531,7 +548,7 @@ footer{background:var(--ink)}
   <span class="ti">SKYXION: ALTAËR ERA<span class="td"></span></span>
   <span class="ti">ISC · INTERNAL SECURITY CONTROL<span class="td"></span></span>
   <span class="ti">◆ DIAMOND ECONOMY<span class="td"></span></span>
-  <span class="ti">pAIz v5.3 · OMNISCIENT<span class="td"></span></span>
+  <span class="ti">pAIz v6.0 · SUB-06<span class="td"></span></span>
 </div></div>
 
 <!-- ECOSYSTEM MAP -->
@@ -566,10 +583,10 @@ footer{background:var(--ink)}
           <div class="eco-corp-icon">P®</div>
           <div class="eco-corp-body">
             <div class="eco-name">Paiz<sup style="font-size:0.5em">®</sup> <em>Corp</em></div>
-            <div class="eco-desc">NATIONAL CONGLOMERATE · PARENT OF ALL 5 SUBSIDIARIES · CURRENT PAGE</div>
+            <div class="eco-desc">NATIONAL CONGLOMERATE · 6 COMPANIES · 3 DIVISIONS · CURRENT PAGE</div>
           </div>
           <div class="eco-corp-stats">
-            <div><span class="ecs-val">5</span><span class="ecs-key">SUBSIDIARIES</span></div>
+            <div><span class="ecs-val">6</span><span class="ecs-key">COMPANIES</span></div>
             <div><span class="ecs-val">6+</span><span class="ecs-key">PROJECTS</span></div>
           </div>
           <span class="eco-corp-link">CURRENT PAGE</span>
@@ -577,57 +594,66 @@ footer{background:var(--ink)}
 
         <!-- SUBSIDIARY NODES -->
         <div class="eco-subs-wrap">
-          <a href="https://thelegendoflegiona.github.io/tlrailways/" class="eco-sub s1">
-            <span class="eco-sub-badge">SUB-01 · TRANSPORT</span>
-            <div class="eco-sub-name">TL <em>Railways</em></div>
-            <div class="eco-sub-desc">National rail operator. Four lines: TLSRL, Monorail, LRT, High-Speed Boat Link. 4,800+ blocks of track.</div>
-            <div class="eco-sub-status">OPERATIONAL</div>
-            <span class="eco-sub-arrow">→</span>
-          </a>
-
-          <a href="https://faizzzlol.github.io/thelol/PaizCorp/tlsrl" class="eco-sub s2">
-            <span class="eco-sub-badge">SUB-02 · CONSTRUCTION</span>
-            <div class="eco-sub-name">Paiz™ <em>Construction</em></div>
-            <div class="eco-sub-desc">Engineering arm. Delivered TLSRL, TLCC Twin Towers, National Farm Complex, and all major national builds.</div>
+          <!-- 3 columns = 3 divisions: Infrastructure | Consumer | Media & Tech -->
+          <a href="/paizcorp/paizconstruction/" class="eco-sub s2">
+            <span class="eco-sub-badge">SUB-02 · INFRASTRUCTURE</span>
+            <div class="eco-sub-name">Paiz <em>Construction</em></div>
+            <div class="eco-sub-desc">National construction contractor. Built TLSRL, the TLCC Twin Towers, the National Farm Complex and the road network.</div>
             <div class="eco-sub-status">OPERATIONAL</div>
             <span class="eco-sub-arrow">→</span>
           </a>
 
           <a href="/paizcorp/paizshop/" class="eco-sub s3">
-            <span class="eco-sub-badge">SUB-03 · RETAIL</span>
+            <span class="eco-sub-badge">SUB-03 · CONSUMER</span>
             <div class="eco-sub-name">Paiz <em>Shop</em></div>
-            <div class="eco-sub-desc">Official Minecraft item store. Shulker Boxes, enchanted books, resources. Discord webhook orders. Priced in ◆.</div>
+            <div class="eco-sub-desc">Official Minecraft item store. Shulker Boxes, enchanted books, resources. Live stock and Firebase orders. Priced in ◆.</div>
             <div class="eco-sub-status">OPERATIONAL</div>
             <span class="eco-sub-arrow">→</span>
           </a>
 
           <a href="/paizcorp/paizproductions/" class="eco-sub s4">
-            <span class="eco-sub-badge">SUB-04 · FILM & MEDIA</span>
+            <span class="eco-sub-badge">SUB-04 · MEDIA &amp; TECH</span>
             <div class="eco-sub-name">Paiz <em>Productions</em></div>
             <div class="eco-sub-desc">Official film studio. Producing The LoL Movie, LoL Chronicles, and ISC: Classified. Three productions total.</div>
             <div class="eco-sub-status wip">IN PRODUCTION</div>
             <span class="eco-sub-arrow">→</span>
           </a>
 
+          <a href="https://thelegendoflegiona.github.io/tlrailways/" class="eco-sub s1">
+            <span class="eco-sub-badge">SUB-01 · INFRASTRUCTURE</span>
+            <div class="eco-sub-name">TL <em>Railways</em></div>
+            <div class="eco-sub-desc">National rail operator. Four lines: TLSRL, Monorail, LRT, High-Speed Boat Link. 4,800+ blocks of track.</div>
+            <div class="eco-sub-status">OPERATIONAL</div>
+            <span class="eco-sub-arrow">→</span>
+          </a>
+
           <a href="/paizcorp/paizchicken/" class="eco-sub s5">
-            <span class="eco-sub-badge">SUB-05 · FOOD</span>
+            <span class="eco-sub-badge">SUB-05 · CONSUMER</span>
             <div class="eco-sub-name">Paiz <em>Chicken</em></div>
-            <div class="eco-sub-desc">Virtual food ordering. Minecraft fried chicken & food items. Delivery + pickup. Distance-based fees across Skyxion.</div>
+            <div class="eco-sub-desc">Virtual food ordering. Minecraft fried chicken &amp; food items. Delivery + pickup. Distance-based fees across Skyxion.</div>
+            <div class="eco-sub-status">OPERATIONAL</div>
+            <span class="eco-sub-arrow">→</span>
+          </a>
+
+          <a href="/paizcorp/pAIz" class="eco-sub s6">
+            <span class="eco-sub-badge">SUB-06 · MEDIA &amp; TECH</span>
+            <div class="eco-sub-name">p<em>AI</em>z</div>
+            <div class="eco-sub-desc">The LoL's bilingual AI assistant (v6.0). Knows The LoL, the Government, Paiz® Corp and FN Squad. Also runs on the gov site.</div>
             <div class="eco-sub-status">OPERATIONAL</div>
             <span class="eco-sub-arrow">→</span>
           </a>
         </div>
 
-        <!-- FILM CHILDREN (under paizproductions) -->
+        <!-- FILM CHILDREN (under Paiz Productions) -->
         <div class="eco-film-wrap">
           <a href="/paizcorp/paizproductions/thelolmovie" class="eco-film">
-            <span class="eco-film-tag">PAIZPRODUCTIONS · FEATURE FILM</span>
+            <span class="eco-film-tag">PAIZ PRODUCTIONS · FEATURE FILM</span>
             <div class="eco-film-title">The LoL: <em>The Movie</em></div>
             <div class="eco-film-meta">4 phases · Faiz4224, Imii Kun, Dyno, UltraX2020 · Political Minecraft epic</div>
             <span class="eco-film-pill">IN PRODUCTION</span>
           </a>
           <a href="/paizcorp/paizproductions/" class="eco-film">
-            <span class="eco-film-tag">PAIZPRODUCTIONS · ALL PRODUCTIONS</span>
+            <span class="eco-film-tag">PAIZ PRODUCTIONS · ALL PRODUCTIONS</span>
             <div class="eco-film-title">Studio <em>Portfolio</em></div>
             <div class="eco-film-meta">The LoL Movie · LoL Chronicles · ISC: Classified — 3 productions in various stages</div>
             <span class="eco-film-pill">VIEW ALL</span>
@@ -672,6 +698,12 @@ footer{background:var(--ink)}
         <div class="ns-site-url">thelegendoflegiona.github.io/tlrailways/</div>
         <div class="ns-site-status">LIVE</div>
       </a>
+      <a href="/paizcorp/paizconstruction/" class="ns-site">
+        <div class="ns-site-id">SUB-002</div>
+        <div class="ns-site-name">Paiz Construction</div>
+        <div class="ns-site-url">faizzzlol.github.io/paizcorp/paizconstruction/</div>
+        <div class="ns-site-status">LIVE</div>
+      </a>
       <a href="/paizcorp/paizshop/" class="ns-site">
         <div class="ns-site-id">SUB-003</div>
         <div class="ns-site-name">Paiz Shop</div>
@@ -680,7 +712,7 @@ footer{background:var(--ink)}
       </a>
       <a href="/paizcorp/paizproductions/" class="ns-site">
         <div class="ns-site-id">SUB-004</div>
-        <div class="ns-site-name">paizproductions</div>
+        <div class="ns-site-name">Paiz Productions</div>
         <div class="ns-site-url">faizzzlol.github.io/paizcorp/paizproductions/</div>
         <div class="ns-site-status">LIVE</div>
       </a>
@@ -697,7 +729,7 @@ footer{background:var(--ink)}
         <div class="ns-site-status">LIVE</div>
       </a>
       <a href="/paizcorp/pAIz" class="ns-site">
-        <div class="ns-site-id">AI-001 · V5.3</div>
+        <div class="ns-site-id">SUB-006 · V6.0</div>
         <div class="ns-site-name">pAIz — Omniscient AI</div>
         <div class="ns-site-url">faizzzlol.github.io/paizcorp/pAIz</div>
         <div class="ns-site-status">LIVE</div>
@@ -715,7 +747,7 @@ footer{background:var(--ink)}
   <div class="as-right">
     <div class="asr-body">
       <p><strong>Paiz® Corp</strong> is the national conglomerate of The Legend of Legiona — the single entity responsible for building, operating, and maintaining the infrastructure and culture that powers The LoL's national ambition.</p>
-      <p>Founded by <strong>Faiz4224</strong>, Paiz® Corp operates across five subsidiaries covering every sector The LoL needs: transport, construction, retail, entertainment, and food.</p>
+      <p>Founded by <strong>Faiz4224</strong>, Paiz® Corp runs six companies in three divisions: Infrastructure &amp; Transport (Paiz Construction, TL Railways), Consumer (Paiz Shop, Paiz Chicken), and Media &amp; Technology (Paiz Productions, pAIz).</p>
     </div>
     <div class="values">
       <div class="val-item"><span class="vi-num">01</span><div class="vi-text"><h4>Build with Ambition</h4><p>Every project is the most ambitious version of itself.</p></div></div>
@@ -733,104 +765,135 @@ footer{background:var(--ink)}
         <div class="eyebrow">OUR COMPANIES</div>
         <h2>The Paiz® Corp <em>Family.</em></h2>
       </div>
-      <div class="sh-right">5 SUBSIDIARIES<br>ALL OPERATIONAL</div>
+      <div class="sh-right">6 COMPANIES<br>3 DIVISIONS</div>
     </div>
 
-    <div class="subs-top stagger">
-      <!-- TL Railways -->
-      <div class="sub tlr">
-        <div class="sub-bg">01</div>
-        <div class="sub-badge">SUBSIDIARY-01 · TRANSPORT</div>
-        <h3>TL <em>Railways</em></h3>
-        <p class="sub-desc">The national rail operator of The LoL. Four lines across Skyxion — TLSRL, Monorail, LRT/MRT, and the High-Speed Boat Link — connecting The LoL to the wider world with Regular, Express, and Cargo services.</p>
-        <div class="sub-stats">
-          <div><span class="ss-val">4</span><span class="ss-key">LINES</span></div>
-          <div><span class="ss-val">4,800+</span><span class="ss-key">BLOCKS</span></div>
-          <div><span class="ss-val">3</span><span class="ss-key">SERVICES</span></div>
-        </div>
-        <a href="https://thelegendoflegiona.github.io/tlrailways/" class="sub-link">VISIT TL RAILWAYS →</a>
+    <div class="division reveal">
+      <div class="div-head">
+        <span class="div-code">DIVISION 01</span>
+        <span class="div-name">Infrastructure &amp; Transport</span>
+        <span class="div-sum">Builds and runs the nation's physical network.</span>
       </div>
+      <div class="subs-pair stagger">
+        <div class="sub con">
+          <div class="sub-bg">02</div>
+          <div class="sub-badge">SUBSIDIARY-02 · CONSTRUCTION</div>
+          <h3>Paiz <em>Construction</em></h3>
+          <p class="sub-desc">The engineering and build arm of Paiz® Corp and the Government's accredited national contractor. Delivered every major structure in The LoL — from the 4,800-block TLSRL track to the TLCC Twin Towers that define The LoL City skyline.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">5+</span><span class="ss-key">PROJECTS</span></div>
+            <div><span class="ss-val">2023</span><span class="ss-key">EST.</span></div>
+          </div>
+          <a href="/paizcorp/paizconstruction/" class="sub-link">VISIT PAIZ CONSTRUCTION →</a>
+        </div>
 
-      <!-- Paiz Construction -->
-      <div class="sub con">
-        <div class="sub-bg">02</div>
-        <div class="sub-badge">SUBSIDIARY-02 · CONSTRUCTION</div>
-        <h3>Paiz™ <em>Construction</em></h3>
-        <p class="sub-desc">The engineering and build arm of Paiz® Corp. Delivered every major structure in The LoL — from the 4,800-block TLSRL track to the TLCC Twin Towers that define The LoL City skyline.</p>
-        <div class="sub-stats">
-          <div><span class="ss-val">5+</span><span class="ss-key">PROJECTS</span></div>
-          <div><span class="ss-val">2023</span><span class="ss-key">EST.</span></div>
+        <div class="sub tlr">
+          <div class="sub-bg">01</div>
+          <div class="sub-badge">SUBSIDIARY-01 · RAIL</div>
+          <h3>TL <em>Railways</em></h3>
+          <p class="sub-desc">The national rail operator of The LoL. Four lines across Skyxion — TLSRL, Monorail, LRT/MRT, and the High-Speed Boat Link — connecting The LoL to the wider world with Regular, Express, and Cargo services.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">4</span><span class="ss-key">LINES</span></div>
+            <div><span class="ss-val">4,800+</span><span class="ss-key">BLOCKS</span></div>
+            <div><span class="ss-val">3</span><span class="ss-key">SERVICES</span></div>
+          </div>
+          <a href="https://thelegendoflegiona.github.io/tlrailways/" class="sub-link">VISIT TL RAILWAYS →</a>
         </div>
-        <a href="https://faizzzlol.github.io/thelol/PaizCorp/tlsrl" class="sub-link">VIEW TLSRL →</a>
-      </div>
-
-      <!-- Paiz Shop -->
-      <div class="sub shop">
-        <div class="sub-bg">03</div>
-        <div class="sub-badge">SUBSIDIARY-03 · RETAIL</div>
-        <h3>Paiz <em>Shop</em></h3>
-        <p class="sub-desc">The LoL's official Minecraft item store. Purchase Shulker Boxes, enchanted books, resources, and rare materials — all priced in Diamonds. Features live stock management, Discord webhook ordering, delivery, and pickup.</p>
-        <div class="sub-stats">
-          <div><span class="ss-val">5</span><span class="ss-key">ITEMS</span></div>
-          <div><span class="ss-val">◆</span><span class="ss-key">DIAMONDS</span></div>
-        </div>
-        <div class="sub-items">
-          <span class="si-pill">Shulker Box <span class="si-price">◆4</span></span>
-          <span class="si-pill">Mending I <span class="si-price">◆3</span></span>
-          <span class="si-pill">Unbreaking III <span class="si-price">◆2</span></span>
-          <span class="si-pill">Nether Wart <span class="si-price">◆3</span></span>
-          <span class="si-pill">Iron Ingot <span class="si-price">◆1</span></span>
-        </div>
-        <a href="/paizcorp/paizshop/" class="sub-link" style="margin-top:1.2rem">OPEN SHOP →</a>
       </div>
     </div>
 
-    <div class="subs-bot stagger">
-      <!-- paizproductions -->
-      <div class="sub prod">
-        <div class="sub-bg">04</div>
-        <div class="sub-badge">SUBSIDIARY-04 · FILM & MEDIA</div>
-        <h3>Paiz <em>Productions</em></h3>
-        <p class="sub-desc">The cinematic and media arm of Paiz® Corp. Currently producing <strong style="color:var(--txt2)">The LoL: The Movie</strong> — a political Minecraft epic documenting the rise, fracture, and reinvention of The Legend of Legiona across four phases. Three total productions in various stages.</p>
-        <div class="sub-stats">
-          <div><span class="ss-val">1</span><span class="ss-key">FEATURE FILM</span></div>
-          <div><span class="ss-val">4</span><span class="ss-key">PHASES</span></div>
-          <div><span class="ss-val">3</span><span class="ss-key">PRODUCTIONS</span></div>
-        </div>
-        <div class="sub-children">
-          <a href="/paizcorp/paizproductions/thelolmovie" class="sc-item">
-            <span class="sc-tag">FEATURE</span>
-            <span class="sc-title">The LoL: The Movie — In Production</span>
-            <span class="sc-arrow">→</span>
-          </a>
-          <a href="/paizcorp/paizproductions/" class="sc-item">
-            <span class="sc-tag">SERIES</span>
-            <span class="sc-title">LoL Chronicles — In Development</span>
-            <span class="sc-arrow">→</span>
-          </a>
-          <a href="/paizcorp/paizproductions/" class="sc-item">
-            <span class="sc-tag">SHORT</span>
-            <span class="sc-title">ISC: Classified — Planned</span>
-            <span class="sc-arrow">→</span>
-          </a>
-        </div>
-        <a href="/paizcorp/paizproductions/" class="sub-link" style="margin-top:1rem">VISIT STUDIO →</a>
+    <div class="division reveal">
+      <div class="div-head">
+        <span class="div-code">DIVISION 02</span>
+        <span class="div-name">Consumer: Retail &amp; Food</span>
+        <span class="div-sum">Sells to citizens, priced in diamonds.</span>
       </div>
-
-      <!-- Paiz Chicken -->
-      <div class="sub chick">
-        <div class="sub-bg">05</div>
-        <div class="sub-badge">SUBSIDIARY-05 · FOOD & HOSPITALITY</div>
-        <h3>Paiz <em>Chicken</em></h3>
-        <p class="sub-desc">The LoL's virtual food and hospitality brand. Order fried chicken and Minecraft food items online — with live stock management, Discord webhook ordering, delivery and pickup modes, and delivery fees calculated by distance within Skyxion. Pay in Diamonds.</p>
-        <div class="sub-stats">
-          <div><span class="ss-val">◈</span><span class="ss-key">ORDERING</span></div>
-          <div><span class="ss-val">2</span><span class="ss-key">MODES</span></div>
-          <div><span class="ss-val">◆</span><span class="ss-key">DIAMONDS</span></div>
+      <div class="subs-pair stagger">
+        <div class="sub shop">
+          <div class="sub-bg">03</div>
+          <div class="sub-badge">SUBSIDIARY-03 · RETAIL</div>
+          <h3>Paiz <em>Shop</em></h3>
+          <p class="sub-desc">The LoL's official Minecraft item store. Purchase Shulker Boxes, enchanted books, resources, and rare materials — all priced in Diamonds. Features live stock, Firebase order tracking, delivery, and pickup.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">5</span><span class="ss-key">ITEMS</span></div>
+            <div><span class="ss-val">◆</span><span class="ss-key">DIAMONDS</span></div>
+          </div>
+          <div class="sub-items">
+            <span class="si-pill">Shulker Box <span class="si-price">◆4</span></span>
+            <span class="si-pill">Mending I <span class="si-price">◆3</span></span>
+            <span class="si-pill">Unbreaking III <span class="si-price">◆2</span></span>
+            <span class="si-pill">Nether Wart <span class="si-price">◆3</span></span>
+            <span class="si-pill">Iron Ingot <span class="si-price">◆1</span></span>
+          </div>
+          <a href="/paizcorp/paizshop/" class="sub-link" style="margin-top:1.2rem">OPEN SHOP →</a>
         </div>
-        <a href="/paizcorp/paizchicken/" class="sub-link">ORDER NOW →</a>
+
+        <div class="sub chick">
+          <div class="sub-bg">05</div>
+          <div class="sub-badge">SUBSIDIARY-05 · FOOD & HOSPITALITY</div>
+          <h3>Paiz <em>Chicken</em></h3>
+          <p class="sub-desc">The LoL's virtual food and hospitality brand. Order fried chicken and Minecraft food items online — with live stock management, Discord webhook ordering, delivery and pickup modes, and delivery fees calculated by distance within Skyxion. Pay in Diamonds.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">◈</span><span class="ss-key">ORDERING</span></div>
+            <div><span class="ss-val">2</span><span class="ss-key">MODES</span></div>
+            <div><span class="ss-val">◆</span><span class="ss-key">DIAMONDS</span></div>
+          </div>
+          <a href="/paizcorp/paizchicken/" class="sub-link">ORDER NOW →</a>
+        </div>
       </div>
     </div>
+
+    <div class="division reveal">
+      <div class="div-head">
+        <span class="div-code">DIVISION 03</span>
+        <span class="div-name">Media &amp; Technology</span>
+        <span class="div-sum">Tells The LoL's story and runs its AI.</span>
+      </div>
+      <div class="subs-pair stagger">
+        <div class="sub prod">
+          <div class="sub-bg">04</div>
+          <div class="sub-badge">SUBSIDIARY-04 · FILM & MEDIA</div>
+          <h3>Paiz <em>Productions</em></h3>
+          <p class="sub-desc">The cinematic and media arm of Paiz® Corp. Currently producing <strong style="color:var(--txt2)">The LoL: The Movie</strong> — a political Minecraft epic documenting the rise, fracture, and reinvention of The Legend of Legiona across four phases. Three total productions in various stages.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">1</span><span class="ss-key">FEATURE FILM</span></div>
+            <div><span class="ss-val">4</span><span class="ss-key">PHASES</span></div>
+            <div><span class="ss-val">3</span><span class="ss-key">PRODUCTIONS</span></div>
+          </div>
+          <div class="sub-children">
+            <a href="/paizcorp/paizproductions/thelolmovie" class="sc-item">
+              <span class="sc-tag">FEATURE</span>
+              <span class="sc-title">The LoL: The Movie — In Production</span>
+              <span class="sc-arrow">→</span>
+            </a>
+            <a href="/paizcorp/paizproductions/" class="sc-item">
+              <span class="sc-tag">SERIES</span>
+              <span class="sc-title">LoL Chronicles — In Development</span>
+              <span class="sc-arrow">→</span>
+            </a>
+            <a href="/paizcorp/paizproductions/" class="sc-item">
+              <span class="sc-tag">SHORT</span>
+              <span class="sc-title">ISC: Classified — Planned</span>
+              <span class="sc-arrow">→</span>
+            </a>
+          </div>
+          <a href="/paizcorp/paizproductions/" class="sub-link" style="margin-top:1rem">VISIT STUDIO →</a>
+        </div>
+
+        <div class="sub ai">
+          <div class="sub-bg">06</div>
+          <div class="sub-badge">SUBSIDIARY-06 · AI &amp; TECHNOLOGY</div>
+          <h3>p<em>AI</em>z</h3>
+          <p class="sub-desc">The LoL's official AI assistant, now a company of its own. Bilingual EN/BM, with knowledge of The LoL, the Government, Paiz® Corp and FN Squad, live Paiz Shop stock, and skills like a TL$ converter and calculator. The gov site runs the same engine.</p>
+          <div class="sub-stats">
+            <div><span class="ss-val">v6.0</span><span class="ss-key">VERSION</span></div>
+            <div><span class="ss-val">2</span><span class="ss-key">LANGUAGES</span></div>
+          </div>
+          <a href="/paizcorp/pAIz" class="sub-link">OPEN pAIz →</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -851,7 +914,7 @@ footer{background:var(--ink)}
         <p>4,800+ blocks of enclosed rail track connecting The LoL directly to Spawn — the heart of Skyxion. Regular, Express, and Cargo services operated by TL Railways. Six stations: TLL → LLC → LLO → MPS → SXJ → SPN.</p>
         <div class="proj-chips"><span class="chip">4,800+ BLOCKS</span><span class="chip">~10 MIN</span><span class="chip">3 SERVICES</span><span class="chip">6 STATIONS</span></div>
         <div class="status">OPERATIONAL</div>
-        <a href="https://faizzzlol.github.io/thelol/PaizCorp/tlsrl" class="proj-link">VIEW PROJECT BRIEF →</a>
+        <a href="/paizcorp/paizconstruction/tlsrl" class="proj-link">VIEW PROJECT BRIEF →</a>
       </div>
       <div class="proj">
         <div class="proj-id">PROJECT-FILM-002 · MEDIA</div>
@@ -863,14 +926,14 @@ footer{background:var(--ink)}
       <div class="proj">
         <div class="proj-id">PROJECT-SHOP-003 · RETAIL</div>
         <h3>Paiz <em>Shop</em></h3>
-        <p>Live Minecraft item store priced in Diamonds. Discord webhook orders. Stock management. Delivery & pickup. 5 items from ◆1–◆4.</p>
+        <p>Live Minecraft item store priced in Diamonds. Firebase orders with live stock. Delivery & pickup. 5 items from ◆1–◆4.</p>
         <div class="status">OPERATIONAL</div>
         <a href="/paizcorp/paizshop/" class="proj-link">VISIT SHOP →</a>
       </div>
       <div class="proj">
         <div class="proj-id">PROJECT-TLCC-004 · ARCHITECTURE</div>
         <h3>TLCC <em>Twin Towers</em></h3>
-        <p>The defining skyline of The LoL City. The Convention Centre Twin Towers — Paiz™ Construction's most iconic build, reaching Y=320 — the Minecraft height limit.</p>
+        <p>The defining skyline of The LoL City. The Convention Centre Twin Towers — Paiz Construction's most iconic build, reaching Y=320 — the Minecraft height limit.</p>
         <div class="status done">COMPLETED</div>
       </div>
       <div class="proj">
@@ -883,7 +946,7 @@ footer{background:var(--ink)}
         <div class="proj-id">PROJECT-AI-006 · AI & TECHNOLOGY</div>
         <h3>pAIz <em>Omniscient AI</em></h3>
         <p>The LoL's official AI assistant. Bilingual EN/BM · 30+ KB entries · Slash commands · Gallery preview · National ID System knowledge. Hosted under Paiz® Corp.</p>
-        <div class="proj-chips"><span class="chip">V5.3</span><span class="chip">BILINGUAL</span><span class="chip">30+ ENTRIES</span></div>
+        <div class="proj-chips"><span class="chip">V6.0</span><span class="chip">BILINGUAL</span><span class="chip">30+ ENTRIES</span></div>
         <div class="status">OPERATIONAL</div>
         <a href="/paizcorp/pAIz" class="proj-link">OPEN pAIz →</a>
       </div>
@@ -893,7 +956,7 @@ footer{background:var(--ink)}
 
 <!-- METRICS -->
 <div class="metrics reveal">
-  <div class="metric"><span class="m-val" data-count="5" data-em="true"><em>5</em></span><div class="m-key">SUBSIDIARIES</div></div>
+  <div class="metric"><span class="m-val" data-count="6" data-em="true"><em>6</em></span><div class="m-key">COMPANIES</div></div>
   <div class="metric"><span class="m-val" data-count="6" data-suffix="+">6+</span><div class="m-key">PROJECTS</div></div>
   <div class="metric"><span class="m-val" data-count="4800" data-suffix="+">4,800+</span><div class="m-key">BLOCKS · TLSRL</div></div>
   <div class="metric"><span class="m-val" data-count="1" data-em="true"><em>1</em></span><div class="m-key">FEATURE FILM</div></div>
@@ -915,14 +978,14 @@ footer{background:var(--ink)}
         <div class="tl-year">2023</div>
         <div class="tl-body">
           <h4>Foundation of Paiz® Corp</h4>
-          <p>Faiz4224 establishes Paiz® Corp as the national conglomerate of The Legend of Legiona. Paiz™ Construction and TL Railways created as the first two subsidiaries.</p>
+          <p>Faiz4224 establishes Paiz® Corp as the national conglomerate of The Legend of Legiona. Paiz Construction and TL Railways created as the first two subsidiaries.</p>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-year">2023</div>
         <div class="tl-body">
           <h4>TLSRL Construction Begins</h4>
-          <p>Paiz™ Construction begins work on the 4,800-block TLSRL railway — The LoL's most ambitious infrastructure project. Six stations. Three service classes. First major build under the Paiz® Corp banner.</p>
+          <p>Paiz Construction begins work on the 4,800-block TLSRL railway — The LoL's most ambitious infrastructure project. Six stations. Three service classes. First major build under the Paiz® Corp banner.</p>
         </div>
       </div>
       <div class="tl-item">
@@ -935,8 +998,8 @@ footer{background:var(--ink)}
       <div class="tl-item">
         <div class="tl-year">2025</div>
         <div class="tl-body">
-          <h4>paizproductions Established</h4>
-          <p>The fifth subsidiary is created. paizproductions begins production on The LoL: The Movie — a four-phase political Minecraft epic. LoL Chronicles and ISC: Classified also enter development and planning.</p>
+          <h4>Paiz Productions Established</h4>
+          <p>The fifth subsidiary is created. Paiz Productions begins production on The LoL: The Movie — a four-phase political Minecraft epic. LoL Chronicles and ISC: Classified also enter development and planning.</p>
         </div>
       </div>
       <div class="tl-item">
@@ -944,6 +1007,13 @@ footer{background:var(--ink)}
         <div class="tl-body">
           <h4>Full Web Ecosystem & pAIz v5.3</h4>
           <p>All five subsidiaries fully operational. Full web ecosystem live across nine interconnected sites. pAIz v5.3 launches as the network's omniscient AI assistant — indexing The LoL, Paiz Corp, ISC, Government systems, and the National ID System with bilingual BM/EN support.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <div class="tl-body">
+          <h4>Group Reorganised into Three Divisions</h4>
+          <p>Paiz® Corp regroups its companies into Infrastructure &amp; Transport, Consumer, and Media &amp; Technology. Paiz Construction gets its own home page, pAIz v6.0 becomes the sixth company (SUB-06), and every company now shares one group bar and one company list.</p>
         </div>
       </div>
     </div>
@@ -956,14 +1026,14 @@ footer{background:var(--ink)}
     <div class="fl-tag">FOUNDER & CHAIRMAN</div>
     <div class="fl-name">Faiz4224</div>
     <div class="fl-role">FOUNDER, PAIZ® CORP · FIRST PRESIDENT, THE LOL</div>
-    <div class="fl-quote">"Five companies. One mission. Everything we build, we build for The LoL."</div>
+    <div class="fl-quote">"Six companies. One mission. Everything we build, we build for The LoL."</div>
   </div>
   <div class="f-right">
     <div class="fr-tag">ABOUT THE FOUNDER</div>
     <div class="fr-title">The mind behind <em>Paiz® Corp.</em></div>
     <div class="fr-body">
       <p><strong>Faiz4224</strong> founded Paiz® Corp as The LoL's answer to one question: how do you build a self-sufficient sovereign nation from nothing? The answer — a national conglomerate spanning every sector the nation needs.</p>
-      <p>As First President of The Legend of Legiona, Faiz4224 proposed the TLSRL railway, commissioned the TLCC Twin Towers, established TL Railways, launched paizshop, greenlit The LoL Movie through paizproductions, and opened Paiz Chicken. Every company exists to serve The LoL's citizens.</p>
+      <p>As First President of The Legend of Legiona, Faiz4224 proposed the TLSRL railway, commissioned the TLCC Twin Towers, established TL Railways, launched Paiz Shop, greenlit The LoL Movie through Paiz Productions, opened Paiz Chicken, and built pAIz. Every company exists to serve The LoL's citizens.</p>
     </div>
   </div>
 </div>
@@ -974,15 +1044,16 @@ footer{background:var(--ink)}
     <div>
       <div class="ft-brand">Paiz<span class="reg">®</span> Corp</div>
       <div class="ft-tag">NATIONAL CONGLOMERATE OF THE LEGEND OF LEGIONA</div>
-      <p class="ft-desc">Railways. Construction. Retail. Film. Food. Building the infrastructure and culture of The LoL since 2023.</p>
+      <p class="ft-desc">Construction. Railways. Retail. Food. Film. AI. Building the infrastructure and culture of The LoL since 2023.</p>
     </div>
     <div class="ft-col">
-      <h5>SUBSIDIARIES</h5>
+      <h5>COMPANIES</h5>
+      <a href="/paizcorp/paizconstruction/">Paiz Construction</a>
       <a href="https://thelegendoflegiona.github.io/tlrailways/">TL Railways</a>
-      <a href="https://faizzzlol.github.io/thelol/PaizCorp/tlsrl">Paiz™ Construction</a>
       <a href="/paizcorp/paizshop/">Paiz Shop</a>
-      <a href="/paizcorp/paizproductions/">paizproductions</a>
       <a href="/paizcorp/paizchicken/">Paiz Chicken</a>
+      <a href="/paizcorp/paizproductions/">Paiz Productions</a>
+      <a href="/paizcorp/pAIz">pAIz</a>
     </div>
     <div class="ft-col">
       <h5>PRODUCTIONS</h5>
@@ -1105,5 +1176,6 @@ footer{background:var(--ink)}
     });
   });
 </script>
+<script src="/paizcorp/assets/js/group-bar.js" defer></script>
 </body>
 </html>

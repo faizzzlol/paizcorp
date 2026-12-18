@@ -2,6 +2,25 @@
 
 ## 2026-12
 
+### Group reorganised into three divisions
+- Six companies in three divisions: Infrastructure & Transport (Paiz
+  Construction, TL Railways), Consumer (Paiz Shop, Paiz Chicken), Media &
+  Technology (Paiz Productions, pAIz as the new SUB-06).
+- New `data/group.json` lists every company and division. New
+  `assets/js/group-bar.js` builds the group link bar on each company page
+  from that file (the static links stay as a fallback).
+- Paiz Construction has its own home at `/paizcorp/paizconstruction/`, and
+  the TLSRL brief moved there from `thelol/PaizCorp/tlsrl`.
+- Homepage "Our Companies" grouped by division; ecosystem map, network
+  status, timeline, footer and stats updated (pAIz v6.0, Firebase orders).
+- One naming style: "Paiz® Corp" for the parent only; "Paiz Shop",
+  "Paiz Productions", "Paiz Construction" (no ™) everywhere; every page says
+  "A Paiz® Corp company". Wrong footer codes fixed (Paiz Chicken is SUB-05,
+  Paiz Productions SUB-04).
+- The "THE LOL" link on company pages now goes to the main hub instead of the
+  old `faizzzlol.github.io/thelol/` site.
+- pAIz explains the group structure and links the new Construction page.
+
 ### PaizShop on Firebase
 - Products and orders moved to the gov Firebase project. Orders save
   automatically; no more pasting Discord messages into the admin panel.
