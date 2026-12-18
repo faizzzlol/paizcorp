@@ -109,7 +109,7 @@ Item `image` values in JSON are relative to the subsidiary folder, e.g.
 | Paiz Construction | https://faizzzlol.github.io/paizcorp/paizconstruction/ |
 | TLSRL brief | https://faizzzlol.github.io/paizcorp/paizconstruction/tlsrl |
 | TLSRL route documentation | https://faizzzlol.github.io/paizcorp/tlrailways/tlsrl |
-| Hub | https://thelegendoflegiona.github.io/main/ |
+| Hub | https://thelegendoflegiona.github.io/ |
 | Government | https://thelegendoflegiona.github.io/gov/ |
 | ISC | https://thelegendoflegiona.github.io/isc/ |
 | TL Railways | https://faizzzlol.github.io/paizcorp/tlrailways/ |

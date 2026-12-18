@@ -116,7 +116,7 @@
     }
   ],
   "network": [
-    { "name": "The LoL", "url": "https://thelegendoflegiona.github.io/main/" },
+    { "name": "The LoL", "url": "https://thelegendoflegiona.github.io/" },
     { "name": "Government", "url": "https://thelegendoflegiona.github.io/gov/" },
     { "name": "ISC", "url": "https://thelegendoflegiona.github.io/isc/" }
   ]
