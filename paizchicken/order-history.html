@@ -342,45 +342,54 @@ function renderOrders() {
 
   el.innerHTML = filtered.map(o => {
     const status = statuses[o.id] || 'pending';
-    const sCls   = getStatusClass(status);
-    const sLbl   = getStatusLabel(status);
+    const sCls   = esc(getStatusClass(status));
+    const sLbl   = esc(getStatusLabel(status));
+    const id     = safeId(o.id);
     return `
     <div class="order-card">
-      <div class="oc-hd" onclick="toggleCard('${o.id}')">
+      <div class="oc-hd" onclick="toggleCard('${id}')">
         <div class="oc-left">
           <span class="oc-icon">🍗</span>
           <div>
-            <div class="oc-id">${o.id} <span class="oc-ign">· ${o.ign}</span></div>
-            <div class="oc-ts">${o.ts || '—'}</div>
+            <div class="oc-id">${esc(o.id)} <span class="oc-ign">· ${esc(o.ign)}</span></div>
+            <div class="oc-ts">${esc(o.ts || '—')}</div>
           </div>
         </div>
         <div class="oc-right">
-          <span class="oc-total">◆ ${o.total}</span>
+          <span class="oc-total">◆ ${num(o.total)}</span>
           <span class="status-badge ${sCls}">${sLbl}</span>
-          <span class="oc-chevron" id="chev-${o.id}">▼</span>
+          <span class="oc-chevron" id="chev-${id}">▼</span>
         </div>
       </div>
-      <div class="oc-body" id="body-${o.id}">
+      <div class="oc-body" id="body-${id}">
         <div class="progress-track">${progressSteps(status)}</div>
         <div class="oc-items">
           ${(o.items||[]).map(i => `
           <div class="oc-item">
-            <span class="oc-item-name">${i.name} ×${i.qty}</span>
-            <span class="oc-item-price">◆ ${i.price * i.qty}</span>
+            <span class="oc-item-name">${esc(i.name)} ×${num(i.qty)}</span>
+            <span class="oc-item-price">◆ ${num(i.price) * num(i.qty)}</span>
           </div>`).join('')}
         </div>
         <div class="oc-meta">
-          <div class="oc-meta-item">DELIVERY <span>${o.delivery||'—'}</span></div>
-          <div class="oc-meta-item">SERVER <span>${o.server||'—'}</span></div>
-          ${o.location ? `<div class="oc-meta-item">LOCATION <span>${o.location}</span></div>` : ''}
-          ${o.discord  ? `<div class="oc-meta-item">DISCORD <span>${o.discord}</span></div>` : ''}
-          ${o.notes    ? `<div class="oc-meta-item">NOTES <span>${o.notes}</span></div>` : ''}
+          <div class="oc-meta-item">DELIVERY <span>${esc(o.delivery||'—')}</span></div>
+          <div class="oc-meta-item">SERVER <span>${esc(o.server||'—')}</span></div>
+          ${o.location ? `<div class="oc-meta-item">LOCATION <span>${esc(o.location)}</span></div>` : ''}
+          ${o.discord  ? `<div class="oc-meta-item">DISCORD <span>${esc(o.discord)}</span></div>` : ''}
+          ${o.notes    ? `<div class="oc-meta-item">NOTES <span>${esc(o.notes)}</span></div>` : ''}
         </div>
-        <button class="oc-del-btn" onclick="deleteOrder('${o.id}')">🗑 REMOVE FROM HISTORY</button>
+        <button class="oc-del-btn" onclick="deleteOrder('${id}')">🗑 REMOVE FROM HISTORY</button>
       </div>
     </div>`;
   }).join('');
 }
+
+// Order data comes from localStorage, so escape it before it goes into HTML.
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// IDs are used inside onclick="...('id')" and element ids: keep only safe characters.
+function safeId(v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, ''); }
+function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
 
 function toggleCard(id) {
   document.getElementById('body-' + id).classList.toggle('open');
@@ -390,7 +399,7 @@ function toggleCard(id) {
 function deleteOrder(id) {
   if (!confirm('Remove order ' + id + ' from history?')) return;
   let orders = JSON.parse(localStorage.getItem('pc_orders') || '[]');
-  orders = orders.filter(o => o.id !== id);
+  orders = orders.filter(o => safeId(o.id) !== id);
   localStorage.setItem('pc_orders', JSON.stringify(orders));
   toast('Removed from history', 'ok');
   renderOrders();
