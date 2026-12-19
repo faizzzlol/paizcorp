@@ -232,8 +232,14 @@ footer{background:var(--net-bg);border-top:1px solid var(--border);padding:1.4re
 h1.film-logo{margin:0;font-size:inherit;font-weight:inherit}
 </style>
 <link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">
+  <!-- The Legend of Legiona shared network bar (edited in the thelegendoflegiona.github.io repo) -->
+  <link rel="stylesheet" href="https://thelegendoflegiona.github.io/brand/v1/lol.css">
+  <style>/* Make room for the pinned network bar above this page's own fixed bars */
+  .lol-has-fixed-netbar .network-bar{top:var(--lol-netbar-h)}
+  .lol-has-fixed-netbar nav{top:calc(30px + var(--lol-netbar-h))}</style>
 </head>
 <body>
+<script src="https://thelegendoflegiona.github.io/brand/v1/network-bar.js" data-fixed></script>
 
 <!-- ── NETWORK BAR ────────────────────────────────────── -->
 <div class="network-bar">

@@ -115,9 +115,5 @@
       "summary": "High-tech and defence company: redstone systems, defence systems, military-grade equipment and aerospace."
     }
   ],
-  "network": [
-    { "name": "The LoL", "url": "https://thelegendoflegiona.github.io/" },
-    { "name": "Government", "url": "https://thelegendoflegiona.github.io/gov/" },
-    { "name": "ISC", "url": "https://thelegendoflegiona.github.io/isc/" }
-  ]
+  "network": []
 }
