@@ -67,7 +67,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .sn-links{display:flex;gap:0}
 .sn-links a{font-family:'DM Mono',monospace;font-size:0.69rem;letter-spacing:1.5px;color:rgba(255,255,255,0.61);text-decoration:none;padding:0 10px;height:30px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,0.06);transition:color 0.2s,background 0.2s;white-space:nowrap;flex-shrink:0}
 .sn-links a:hover{color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.04)}
-.sn-links a.active{color:var(--green-lt)}
+.sn-links a.active{color:#4fb582}
 .sn-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;padding-left:16px}
 .sn-dot{width:5px;height:5px;border-radius:50%;background:var(--green-lt);animation:blink 2.2s infinite;flex-shrink:0}
 .sn-status{font-family:'DM Mono',monospace;font-size:0.685rem;letter-spacing:1.5px;color:rgba(255,255,255,0.58);white-space:nowrap}
@@ -240,7 +240,7 @@ nav{position:sticky;top:0;z-index:400;height:62px;display:flex;align-items:cente
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
 .sec.dark .sec-head{border-bottom-color:rgba(255,255,255,0.07)}
 .sh-left .eyebrow{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:3px;color:var(--green);margin-bottom:0.5rem}
-.sec.dark .eyebrow{color:var(--green-lt)}
+.sec.dark .eyebrow{color:#5cb880}
 .sh-left h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:900;letter-spacing:-0.5px;line-height:1.1;color:var(--txt)}
 .sh-left h2 em{font-style:italic;color:var(--green);font-weight:400}
 .sec.dark h2{color:#fff}
@@ -461,6 +461,27 @@ footer{background:var(--ink)}
 }
 
 @media(max-width:600px){ .eco-corp{flex-wrap:wrap;gap:1rem} }
+
+/* ── WCAG 2.0 AA contrast (ISO/IEC 40500), Dec 2026 ──────────────────
+   The ecosystem map and project cards sit on dark panels, so the subsidiary
+   accents (made for the cream page) are swapped for lighter tints there. */
+.eco-head .eyebrow,.eco-sub-status,.eco-corp-body .eco-name em,.ecs-val,.eco-corp-link,.eco-corp-icon{color:#5cb880}
+.eco-sub-status::before{background:#5cb880}
+.eco-root-body .eco-name em,.eco-link-btn{color:#e46a6a}
+.eco-sub.s1 .eco-sub-badge,.eco-sub.s1 .eco-sub-name em{color:#5cb880}
+.eco-sub.s2 .eco-sub-badge,.eco-sub.s2 .eco-sub-name em{color:#d1a54a}
+.eco-sub.s3 .eco-sub-badge,.eco-sub.s3 .eco-sub-name em{color:#5fb3dc}
+.eco-sub.s4 .eco-sub-badge,.eco-sub.s4 .eco-sub-name em{color:#d98cc4}
+.eco-sub.s5 .eco-sub-badge,.eco-sub.s5 .eco-sub-name em{color:#ea8c58}
+.eco-film-tag,.eco-film-pill,.eco-film-title em{color:#d98cc4}
+.eco-film-pill{border-color:rgba(217,140,196,0.35)}
+.proj-id{color:rgba(255,255,255,0.68)}
+.proj-link{color:#5cb880;opacity:1}
+.proj-link:hover{color:#8fd6ac}
+.vi-num{color:var(--green)}
+.proj h3 em{color:#5cb880}
+.fl-role{color:#8fd6ac}
+.fr-tag{color:var(--green);opacity:1}
 </style>
 <link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">
   <!-- The Legend of Legiona shared network bar (edited in the thelegendoflegiona.github.io repo) -->
