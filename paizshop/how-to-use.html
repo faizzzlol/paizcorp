@@ -60,6 +60,8 @@
   .step{ flex-direction:column; gap:8px }
   .step-num{ width:auto }
 }
+/* WCAG AA: brighter red for small text on dark (Dec 2026) */
+.section-number, .step-desc a, .info-box a { color:#f05252 !important; border-bottom-color:rgba(240,82,82,0.5); }
 </style>
 <link rel="stylesheet" href="/paizcorp/assets/css/paiz-common.css">
   <!-- The Legend of Legiona shared network bar (edited in the thelegendoflegiona.github.io repo) -->
@@ -141,7 +143,7 @@
         <div class="tip"><strong>Delivery:</strong> choose <em>Pickup</em> to collect from the shop, or <em>Delivery</em> to have items brought to your location in-game.</div></div></div></div>
       <div class="step"><div class="step-num">08</div><div><div class="step-title">Place Your Order</div>
         <div class="step-desc">Click <strong>Place Order</strong>. Your order is saved straight to the shop system and the shop staff see it right away. You'll get a confirmation with your Order ID — save it!
-        <div class="info-box">Every order gets a unique ID like <code>ORD-IIVC4J</code>. You'll need this to track your order on the <a href="/paizcorp/paizshop/order-history" style="color:var(--accent)">Order History</a> page.</div></div></div></div>
+        <div class="info-box">Every order gets a unique ID like <code>ORD-IIVC4J</code>. You'll need this to track your order on the <a href="/paizcorp/paizshop/order-history" style="color:#f05252">Order History</a> page.</div></div></div></div>
     </div>
   </div>
 
@@ -156,7 +158,7 @@
         <div class="tip">
           <strong>⏳ Pending</strong> — order received, waiting to be confirmed<br>
           <strong style="color:var(--gold)">✅ Confirmed</strong> — shop owner confirmed, preparing your items<br>
-          <strong style="color:var(--accent)">📦 Delivered</strong> — items delivered or ready for pickup<br>
+          <strong style="color:#f05252">📦 Delivered</strong> — items delivered or ready for pickup<br>
           <strong style="color:var(--red)">❌ Cancelled</strong> — order was cancelled (check Discord for reason)
         </div></div></div></div>
     </div>
