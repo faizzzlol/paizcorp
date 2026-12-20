@@ -206,7 +206,7 @@ export default {
           { name: '📝 Notes', value: notes || 'None', inline: false },
           { name: '⏰ Time (MY)', value: ts, inline: true },
         ],
-        footer: { text: `${shop.label} · Paiz® Corp · The Legend of Legiona` },
+        footer: { text: `${shop.label} · Paiz™ Corp · The Legend of Legiona` },
         timestamp: new Date(now).toISOString(),
       }],
     };
