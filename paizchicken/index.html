@@ -468,6 +468,7 @@ footer{position:relative;z-index:1;background:var(--net-bg);border-top:1px solid
       </div>
       <div class="fg"><label class="flabel" for="f-location">LOCATION / COORDS</label><input class="finput" id="f-location" placeholder="e.g. 7000 120 -7000 or Capital City"></div>
       <div class="fg"><label class="flabel" for="f-notes">SPECIAL REQUESTS</label><textarea class="ftextarea" id="f-notes" placeholder="Any special requests? Extra crispy?"></textarea></div>
+      <p class="order-privacy-note" style="margin:6px 0 0;font-size:11px;line-height:1.6;opacity:0.72;">Your IGN, Discord and delivery location go to Paiz Corp staff only, through Cloudflare and Discord (servers outside Malaysia), to deliver this in-game order. Orders are deleted after 12 months. All prices are in-game items with no real-world value; we never take real money. Under 18? Check with a parent or guardian first. <a href="https://thelegendoflegiona.github.io/legal/privacy/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Privacy Notice</a> · <a href="https://thelegendoflegiona.github.io/legal/terms/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Terms</a></p>
     </div>
     <div class="modal-ft">
       <button class="btn-cancel" onclick="closeCheckout()">CANCEL</button>
@@ -868,5 +869,7 @@ function toast(msg, type='ok') {
 loadMenu();
 </script>
 <script src="/paizcorp/assets/js/group-bar.js" defer></script>
+<!-- Shared last line on every site of The Legend of Legiona: roleplay disclaimer + Privacy / Terms links (drawn by /brand/v1/network-bar.js) -->
+<div data-lol-footer></div>
 </body>
 </html>

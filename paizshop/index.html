@@ -425,7 +425,7 @@
       <div class="fg">
         <label class="flabel" for="f-discord">Discord Username <span class="req">*</span></label>
         <input type="text" class="finput" id="f-discord" maxlength="40" placeholder="username or user#0000">
-        <div class="fhint">We'll contact you here to arrange payment</div>
+        <div class="fhint">We'll contact you here to arrange in-game payment</div>
       </div>
       <div class="frow">
         <div class="fg">
@@ -449,6 +449,7 @@
         <label class="flabel" for="f-notes">Notes</label>
         <textarea class="ftextarea" id="f-notes" maxlength="500" placeholder="Special requests, preferred time, etc."></textarea>
       </div>
+      <p class="order-privacy-note" style="margin:6px 0 0;font-size:11px;line-height:1.6;opacity:0.72;">Your IGN, Discord and delivery location go to Paiz Corp staff only, through Google Firebase, Cloudflare and Discord (servers outside Malaysia), to deliver this in-game order. Orders are deleted after 12 months. All prices are in-game items with no real-world value; we never take real money. Under 18? Check with a parent or guardian first. <a href="https://thelegendoflegiona.github.io/legal/privacy/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Privacy Notice</a> · <a href="https://thelegendoflegiona.github.io/legal/terms/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Terms</a></p>
     </div>
     <div class="modal-ft">
       <button class="btn btn-ghost" onclick="closeCheckout()">Cancel</button>
@@ -466,7 +467,7 @@
       <span class="success-icon">✅</span>
       <h3 class="serif">Order Placed!</h3>
       <div class="order-id-chip" id="success-id">ORDER #——</div>
-      <p>Your order has been received. Save your Order ID — you can follow its status on the <a href="/paizcorp/paizshop/order-history" style="color:inherit;text-decoration:underline">Order History</a> page. A staff member will contact you on Discord to arrange payment and delivery.</p>
+      <p>Your order has been received. Save your Order ID — you can follow its status on the <a href="/paizcorp/paizshop/order-history" style="color:inherit;text-decoration:underline">Order History</a> page. A staff member will contact you on Discord to arrange in-game payment and delivery.</p>
       <button class="btn btn-primary" style="width:100%" onclick="closeSuccess()">Done</button>
     </div>
   </div>
@@ -1039,5 +1040,7 @@ window.addEventListener('scroll', () => {
 /* ─── INIT ────────────────────────────────────────── */
 loadProducts();
 </script>
+<!-- Shared last line on every site of The Legend of Legiona: roleplay disclaimer + Privacy / Terms links (drawn by /brand/v1/network-bar.js) -->
+<div data-lol-footer></div>
 </body>
 </html>
