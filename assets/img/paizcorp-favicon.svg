@@ -17,12 +17,12 @@
     font-size="20"
     fill="#1a1a1a">P</text>
 
-  <!-- Registered mark ® small top-right of P -->
+  <!-- Trade mark ™ small top-right of P (not registered, so not ®) -->
   <text
     x="22.5" y="11.5"
     text-anchor="middle"
     font-family="'Georgia', serif"
     font-weight="400"
     font-size="5.5"
-    fill="#1a1a1a">®</text>
+    fill="#1a1a1a">™</text>
 </svg>

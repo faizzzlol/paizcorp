@@ -34,7 +34,7 @@
   white page with invisible text since Sep 1: both stylesheets still had
   `<style>` tags inside them. Fixed in the moved copy.
 - Same polish as the other companies: readable text sizes and contrast, phone
-  layout, group bar from `group.json`, share cards, "A Paiz® Corp company".
+  layout, group bar from `group.json`, share cards, "A Paiz™ Corp company".
 - `group.json`, pAIz, the homepage and every company page now link to the new
   address. The six dead footer links on the TLSRL page go to real pages.
 
@@ -70,9 +70,9 @@
   the TLSRL brief moved there from `thelol/PaizCorp/tlsrl`.
 - Homepage "Our Companies" grouped by division; ecosystem map, network
   status, timeline, footer and stats updated (pAIz v6.0, Firebase orders).
-- One naming style: "Paiz® Corp" for the parent only; "Paiz Shop",
+- One naming style: "Paiz™ Corp" for the parent only; "Paiz Shop",
   "Paiz Productions", "Paiz Construction" (no ™) everywhere; every page says
-  "A Paiz® Corp company". Wrong footer codes fixed (Paiz Chicken is SUB-05,
+  "A Paiz™ Corp company". Wrong footer codes fixed (Paiz Chicken is SUB-05,
   Paiz Productions SUB-04).
 - The "THE LOL" link on company pages now goes to the main hub instead of the
   old `faizzzlol.github.io/thelol/` site.

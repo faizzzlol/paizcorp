@@ -1,11 +1,11 @@
 {
-  "_readme": "Single list of every Paiz® Corp company. The group bar (assets/js/group-bar.js) and pAIz read this file. Edit here first, then update the homepage cards. See docs/MAINTENANCE.md › Group structure.",
+  "_readme": "Single list of every Paiz™ Corp company. The group bar (assets/js/group-bar.js) and pAIz read this file. Edit here first, then update the homepage cards. See docs/MAINTENANCE.md › Group structure.",
   "parent": {
-    "name": "Paiz® Corp",
+    "name": "Paiz™ Corp",
     "url": "https://faizzzlol.github.io/paizcorp/",
     "founded": 2023,
     "chairman": "Faiz4224",
-    "tagline": "A Paiz® Corp company"
+    "tagline": "A Paiz™ Corp company"
   },
   "divisions": [
     {

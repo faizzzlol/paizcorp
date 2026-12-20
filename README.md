@@ -1,4 +1,4 @@
-# Paiz® Corp
+# Paiz™ Corp
 
 > **The national conglomerate of The Legend of Legiona.**  
 > Seven companies. Four divisions. One vision.
@@ -11,7 +11,7 @@
 
 ## Overview
 
-Paiz® Corp is the national conglomerate of **The Legend of Legiona (The LoL)**, a sovereign Minecraft nation on Skyxion: Altaër. Founded and chaired by **Faiz4224**, it runs **seven companies in four divisions**.
+Paiz™ Corp is the national conglomerate of **The Legend of Legiona (The LoL)**, a sovereign Minecraft nation on Skyxion: Altaër. Founded and chaired by **Faiz4224**, it runs **seven companies in four divisions**.
 
 **Live site →** [faizzzlol.github.io/paizcorp](https://faizzzlol.github.io/paizcorp/)
 
@@ -31,7 +31,7 @@ The list of companies lives in [`data/group.json`](data/group.json). The group b
 | Media & Technology | SUB-06 | **pAIz** | The LoL's bilingual AI assistant (also used on the gov site) | [paizcorp/pAIz](https://faizzzlol.github.io/paizcorp/pAIz) |
 | Defence & Advanced Technology | SUB-07 | **Paiz Industries** | High tech, military grade: redstone systems, national defence, mil-spec equipment, aerospace | [paizcorp/paizindustries](https://faizzzlol.github.io/paizcorp/paizindustries/) |
 
-Naming: only the parent carries a mark (**Paiz® Corp**). Companies are written "Paiz" + space + name (Paiz Shop, not PaizShop) and every page says **"A Paiz® Corp company"**. FN Squad is an independent community and is not part of the group.
+Naming: only the parent carries a mark (**Paiz™ Corp**). Companies are written "Paiz" + space + name (Paiz Shop, not PaizShop) and every page says **"A Paiz™ Corp company"**. FN Squad is an independent community and is not part of the group.
 
 ---
 
@@ -42,7 +42,7 @@ Every subsidiary folder follows the same pattern: **pages** at the top,
 
 ```
 paizcorp/
-├── index.html                  # Paiz® Corp homepage
+├── index.html                  # Paiz™ Corp homepage
 ├── 404.html                    # Not-found page (also redirects old URLs)
 ├── pAIz.html                   # SUB-06 pAIz assistant
 ├── README.md · SECURITY.md
@@ -119,7 +119,7 @@ Paiz Shop runs on Firebase (the same project as the gov site). Setup, Firestore 
 
 | | |
 |---|---|
-| 🌐 Paiz® Corp | [faizzzlol.github.io/paizcorp](https://faizzzlol.github.io/paizcorp/) |
+| 🌐 Paiz™ Corp | [faizzzlol.github.io/paizcorp](https://faizzzlol.github.io/paizcorp/) |
 | 🛒 Paiz Shop | [faizzzlol.github.io/paizcorp/paizshop](https://faizzzlol.github.io/paizcorp/paizshop/) |
 | 🎬 The LoL Movie | [faizzzlol.github.io/paizcorp/paizproductions/thelolmovie](https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie) |
 | 🚂 TL Railways | [faizzzlol.github.io/paizcorp/tlrailways](https://faizzzlol.github.io/paizcorp/tlrailways/) |
@@ -132,10 +132,10 @@ Paiz Shop runs on Firebase (the same project as the gov site). Setup, Firestore 
 
 ## About
 
-Paiz® Corp is a fictional national conglomerate within **The Legend of Legiona**, a Minecraft nation on the Skyxion: Altaër server (earlier era: Skyxion: Ragnarok). All products, services, and infrastructure exist within the Minecraft world.
+Paiz™ Corp is a fictional national conglomerate within **The Legend of Legiona**, a Minecraft nation on the Skyxion: Altaër server (earlier era: Skyxion: Ragnarok). All products, services, and infrastructure exist within the Minecraft world.
 
 Founded and maintained by **Faiz4224**.
 
 ---
 
-*© 2026 Paiz® Corp — The Legend of Legiona — Skyxion: Altaër*
+*© 2026 Paiz™ Corp — The Legend of Legiona — Skyxion: Altaër*

@@ -1,7 +1,7 @@
 /*
- * Paiz® Corp group bar
+ * Paiz™ Corp group bar
  * ---------------------------------------------------------------
- * Rebuilds the "PAIZ® CORP GROUP" link strip on every company page
+ * Rebuilds the "PAIZ™ CORP GROUP" link strip on every company page
  * from data/group.json, so adding or renaming a company is one edit.
  *
  * Usage (any page, any site):
@@ -11,7 +11,7 @@
  *   </div>
  *   <script src="https://faizzzlol.github.io/paizcorp/assets/js/group-bar.js" defer></script>
  *
- * data-current        company id from group.json, or "parent" for the Paiz® Corp homepage
+ * data-current        company id from group.json, or "parent" for the Paiz™ Corp homepage
  * data-current-class  class the page's CSS uses for the active link (default "active")
  * data-keep           put this on an extra link inside the bar to keep it at the end
  *

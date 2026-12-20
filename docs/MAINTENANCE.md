@@ -1,4 +1,4 @@
-# Maintenance Guide — Paiz® Corp
+# Maintenance Guide — Paiz™ Corp
 
 Rules for future edits to this repo, in the same spirit as the gov portal's
 `MAINTENANCE.md`.
@@ -28,7 +28,7 @@ GitHub Pages is case-sensitive. A wrong capital letter is a 404.
 
 ## Group structure
 
-Paiz® Corp has seven companies in four divisions. The list lives in
+Paiz™ Corp has seven companies in four divisions. The list lives in
 `data/group.json` (name, code, division, URL, status, colour).
 
 | Division | Companies |
@@ -38,10 +38,10 @@ Paiz® Corp has seven companies in four divisions. The list lives in
 | Media & Technology | Paiz Productions (SUB-04), pAIz (SUB-06) |
 | Defence & Advanced Technology | Paiz Industries (SUB-07) |
 
-**Naming.** Only the parent has a mark: `Paiz® Corp`. Companies are "Paiz" +
+**Naming.** Only the parent has a mark: `Paiz™ Corp`. Companies are "Paiz" +
 space + name (`Paiz Shop`, never `PaizShop` or `paizshop` in text people
 read). Lower case is only for folder names. Every company page shows
-"A Paiz® Corp company" and a `← Paiz® Corp` link.
+"A Paiz™ Corp company" and a `← Paiz™ Corp` link.
 
 **Group bar.** Each company page has a link strip with
 `data-paiz-group-links data-current="<company id>"` and loads
@@ -105,7 +105,7 @@ Item `image` values in JSON are relative to the subsidiary folder, e.g.
 
 | Site | Canonical URL |
 |------|---------------|
-| Paiz® Corp | https://faizzzlol.github.io/paizcorp/ |
+| Paiz™ Corp | https://faizzzlol.github.io/paizcorp/ |
 | Paiz Construction | https://faizzzlol.github.io/paizcorp/paizconstruction/ |
 | TLSRL brief | https://faizzzlol.github.io/paizcorp/paizconstruction/tlsrl |
 | TLSRL route documentation | https://faizzzlol.github.io/paizcorp/tlrailways/tlsrl |
