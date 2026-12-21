@@ -93,8 +93,13 @@ Don't move `assets/js/pAIz-engine.js`: the gov site loads it from that URL.
 - **FN Squad facts** come from the official V2 site,
   [fnsquadofficial/v2](https://github.com/fnsquadofficial/v2) (`build.py` and
   `content/reference.json`). When V2 changes (team, rules, links, FreakyNews),
-  update the `fn*` entries. The `faizzzlol/freakyniggas` site is the
-  original-era archive; FN SMP answers built from it are labelled as archive.
+  update the `fn*` entries. The original-era archive site (`FN_ARCHIVE` in
+  `pAIz-engine.js`) is the old FN website; FN SMP answers built from it are
+  labelled as archive.
+- **No slurs.** Never add a slur, the old FN name or its old server hostnames
+  as a keyword, quick command or visible text. The archive repo still carries
+  the old name in its URL: once Faiz renames that repo, update `FN_ARCHIVE`
+  (one line) so the old name is gone from the site entirely.
 - Quick check after editing: `node --check assets/js/pAIz-engine.js`, then
   open `/paizcorp/pAIz` and try a few questions.
 
