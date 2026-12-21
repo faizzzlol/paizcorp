@@ -69,14 +69,228 @@
     'bgitu','begitu','camtu','mcmtu','nape','knp','knape','knaper',
     'ke','kah','dengan','pula','benda','berapa','pukul','tarikh','hari','ini',
     'kira','tukar','peraturan','ahli','pengasas','syarikat','kerajaan','jabatan',
-    'terima','kasih','selamat','jumpa','lagi','sekarang','harga','kedai','makanan'
+    'terima','kasih','selamat','jumpa','lagi','sekarang','harga','kedai','makanan',
+    // standard (formal) Bahasa Melayu question words and common words
+    'apakah','siapakah','bagaimana','bagaimanakah','berapakah','bilakah','mengapa',
+    'manakah','adakah','sila','terangkan','jelaskan','beritahu','maklumat','ialah',
+    'adalah','yang','dan','untuk','anda','bagi','kewarganegaraan','mohon','memohon',
+    'tentang','mengenai','sertai','menyertai','pelayan','berlian','sape','nape'
   ];
 
+  /* Colloquial (bahasa basahan) markers. If a BM question has none of these,
+     pAIz answers in standard Bahasa Melayu (DBP); if it has any, pAIz keeps
+     its friendly chat voice. "Match how the user talks" (Faiz, Dec 2026). */
+  const BM_CASUAL = [
+    'aku','ko','kau','korang','diorang','dorang','hang','den','wak','awak',
+    'nak','nk','tak','x','takde','xde','xtau','xtahu','tau','dah','je','jer','jee',
+    'la','lah','wei','weh','eh','aiyo','aih','haah','camne','camtu','mcm','mcmtu',
+    'macam','sapa','pasal','kat','mintak','tengok','nape','knp','knape','knaper',
+    'sbb','sebb','tlg','bg','bgitu','ni','tu','kot','gak','jugak','gi',
+    'bro','sis','bang','bos','boss','geng','gila','best','ok','okay','takpe','xpe',
+    'yg','dgn','utk','tgk','dlm','org','skrg','mmg','dpt','cmne','camana','sape','nape'
+  ];
+
+  const EN_LOOKALIKE = ['ok','okay','best','bro','sis','boss','bos','x','eh','gi'];
+  /* Returns false for English, 'casual' or 'formal' for Bahasa Melayu.
+     Both BM values are truthy, so `bm ? … : …` keeps working everywhere. */
   function detectBM(q) {
-    const w = q.toLowerCase().split(/\s+/);
-    return w.some(x => BM_WORDS.includes(x)) ||
-      /[a-z]{3,}(lah|kan|wei|weh|pun|je|dah)$/.test(q.toLowerCase());
+    const low = q.toLowerCase();
+    const w = low.split(/[\s,.!?;:()"']+/).filter(Boolean);
+    const isBM = w.some(x => BM_WORDS.includes(x) || (BM_CASUAL.includes(x) && !EN_LOOKALIKE.includes(x))) ||
+      /[a-z]{3,}(lah|kan|wei|weh|pun|je|dah)$/.test(low);
+    if (!isBM) return false;
+    const casual = w.some(x => BM_CASUAL.includes(x));
+    return casual ? 'casual' : 'formal';
   }
+
+  /* ── FORMAL BM ──
+     pAIz's BM answers are written in a casual chat voice. When the user writes
+     in standard Bahasa Melayu (detectBM -> 'formal', or a caller passes true),
+     formalBM() rewrites that text into standard (DBP) Bahasa Melayu. It only
+     touches text, never tags, links, <code> or <kbd>. Phrases go first, then
+     single words. Add a phrase here when a formal answer reads badly. */
+  const FORMAL_PHRASES = [
+    [/Eh, wassup! Aku /g, 'Selamat datang! Saya '],
+    [/Ada apa-apa lagi nak tanya\?/g, 'Ada apa-apa lagi yang ingin anda tanyakan?'],
+    [/pAIz sentiasa ada kat sini\./g, 'pAIz sentiasa sedia membantu.'],
+    [/Hmm, yang tu aku belum tahu lagi\./g, 'Maaf, saya belum mempunyai maklumat tentang perkara itu.'],
+    [/Aku paling pandai pasal/g, 'Saya paling arif tentang'],
+    [/Maksud kau mungkin:/g, 'Adakah maksud anda:'],
+    [/Masukkan ID kau di bawah untuk lihat kad kau/g, 'Masukkan ID anda untuk melihat kad anda'],
+    [/Aku pun boleh kira, tukar/g, 'Saya juga boleh membuat kiraan, menukar'],
+    [/bagi tarikh & masa, dan lambung syiling/g, 'memberikan tarikh dan masa, serta melambung syiling'],
+    [/Aku tahu pasal/g, 'Saya tahu tentang'],
+    [/Tanya je:/g, 'Tanya sahaja:'],
+    [/Dia la otak di sebalik semuanya:/g, 'Beliau ialah tokoh di sebalik semuanya:'],
+    [/cadang TLSRL, komisen TLCC, tubuh TL Railways & Paiz Construction, lancar Paiz Shop, lulus The LoL Movie, buka Paiz Chicken, tubuh Paiz Industries/g,
+      'mencadangkan TLSRL, menugaskan pembinaan TLCC, menubuhkan TL Railways dan Paiz Construction, melancarkan Paiz Shop, meluluskan The LoL Movie, membuka Paiz Chicken dan menubuhkan Paiz Industries'],
+    [/Indah gila!/g, 'Sungguh indah!'],
+    [/Epic gila\./g, 'Sungguh epik.'],
+    [/Chaos gila!/g, 'Sungguh huru-hara!'],
+    [/aku la tu!/g, 'itulah saya!'],
+    [/(\S+) gila([!.])/g, (m, w, p) => 'sangat ' + w.toLowerCase() + p],
+    [/sebelum tu /g, 'sebelum itu '],
+    [/dalam game/g, 'dalam permainan'],
+    [/server ni/g, 'pelayan ini'],
+    [/semua kesan random dapat/g, 'semua kesan rawak diperoleh'],
+    [/Diorang keluar/g, 'Mereka keluar'],
+    [/dah tak aktif/g, 'sudah tidak aktif'],
+    [/MUNGKIN DAH LAPUK/g, 'MUNGKIN SUDAH LAPUK'],
+    [/Untuk main sekarang, tanya/g, 'Untuk bermain sekarang, tanya'],
+    [/Tak boleh dibaiki/g, 'Tidak boleh dibaiki'],
+    [/follow up/g, 'membuat susulan'],
+    [/boleh cause TPS drops/g, 'boleh menyebabkan TPS menurun'],
+  ];
+  const FORMAL_WORDS = {
+    aku:'saya', Aku:'Saya', kau:'anda', Kau:'Anda', ko:'anda', korang:'anda semua',
+    diorang:'mereka', Diorang:'Mereka', je:'sahaja', nak:'mahu', tak:'tidak', Tak:'Tidak',
+    takde:'tiada', dah:'sudah', kat:'di', pasal:'tentang', camne:'bagaimana',
+    tu:'itu', ni:'ini', dulu:'dahulu', cuma:'hanya', bagi:'beri', guna:'gunakan',
+    Guna:'Gunakan', mcm:'seperti', macam:'seperti', dapat:'mendapat', jadi:'menjadi',
+    main:'bermain', baru:'baharu', join:'sertai', Join:'Sertai', report:'laporkan',
+    Report:'Laporan', server:'pelayan', game:'permainan', chest:'peti', farm:'ladang',
+    username:'nama pengguna', Username:'Nama pengguna', wallet:'dompet', Wallet:'Dompet',
+    staff:'kakitangan', team:'pasukan', screenshot:'tangkapan skrin', Screenshot:'Tangkapan skrin',
+    link:'pautan', update:'kemas kini', group:'kumpulan', channel:'saluran',
+    preview:'pratonton', Preview:'Pratonton', series:'siri', chaos:'huru-hara', Chaos:'Huru-hara',
+    epic:'epik', Epic:'Epik', upgrade:'naik taraf', autumn:'musim luruh',
+    Founder:'Pengasas', Owner:'Pemilik', gaming:'permainan video', tech:'teknologi',
+    default:'lalai', resources:'sumber', players:'pemain', loot:'rampasan',
+    Server:'Pelayan', Staff:'Kakitangan', Group:'Kumpulan', Channel:'Saluran',
+    tapi:'tetapi', bila:'apabila', Bila:'Apabila', ikut:'mengikut', Ikut:'Ikuti',
+    nampak:'melihat', bagitahu:'beritahu', Emel:'E-mel', emel:'e-mel', screen:'skrin',
+    Order:'Pesan', post:'hantaran', Plus:'Serta',
+  };
+  /* Fixes on the formal text (after the word swaps): verbs get their standard
+     prefixes and a few casual sentences are rewritten whole. */
+  const FORMAL_AFTER = [
+    [/how to sertai FN SMP/g, 'how to join FN SMP'],
+    [/Reka bentuk kerajaan/g, 'Mereka bentuk kerajaan'],
+    [/Beli Minecraft Java\+Bedrock/g, 'Membeli Minecraft Java+Bedrock'],
+    [/Visionary\. Yang menamakan semula/g, 'Visionary. Beliaulah yang menamakan semula'],
+    [/Main adil —/g, 'Bermain secara adil —'],
+    [/Cara Sertai FN SMP/g, 'Cara Menyertai FN SMP'],
+    [/pautan\/screenshot/g, 'pautan/tangkapan skrin'],
+    [/UltraX2020 menang \(4 undi\)/g, 'UltraX2020 memenangi pilihan raya (4 undi)'],
+    [/\(Nov 8, 2023\)/g, '(8 Nov 2023)'],
+    [/Imii Kun namakan semula\./g, 'Imii Kun menamakannya semula.'],
+    [/Faiz & Dyno kalahkan/g, 'Faiz dan Dyno mengalahkan'],
+    [/Ikan \(Ajim\) sertai malam yang sama/g, 'Ikan (Ajim) menyertai The LoL pada malam yang sama'],
+    [/letak jawatan/g, 'meletakkan jawatan'],
+    [/Dyno beli Minecraft semula/g, 'Dyno membeli semula Minecraft'],
+    [/Web ecosystem penuh/g, 'Ekosistem web penuh'],
+    [/Sertai 27 Feb 2023, malam yang sama/g, 'Menyertai The LoL pada 27 Feb 2023, malam yang sama'],
+    [/companion berbeza yang gunakan akaun kedua/g, 'pemain berbeza yang menggunakan akaun kedua'],
+    [/wajib hormati/g, 'wajib menghormati'],
+    [/Apabila diluluskan, The Black House keluarkan/g, 'Apabila diluluskan, The Black House mengeluarkan'],
+    [/untuk semak status/g, 'untuk menyemak status'],
+    [/untuk sahkan status/g, 'untuk mengesahkan status'],
+    [/dikira auto\)/g, 'ditambah secara automatik)'],
+    [/boleh dipapar dan dicetak/g, 'boleh dipaparkan dan dicetak'],
+    [/Menang pilihan raya/g, 'Memenangi pilihan raya'],
+    [/dan tubuh semula/g, 'dan menubuhkan semula'],
+    [/dikendalikan TL Railways/g, 'dikendalikan oleh TL Railways'],
+    [/hanya dunia sekeliling mendapat nama baharu/g, 'hanya dunia di sekelilingnya yang mendapat nama baharu'],
+    [/Main percuma;/g, 'Percuma untuk dimainkan;'],
+    [/tidak pernah jual/g, 'tidak pernah menjual'],
+    [/boleh melihat nombor telefon/g, 'boleh melihat nombor telefon'],
+    [/gunakan alamat yang pasukan beri/g, 'gunakan alamat yang diberikan oleh pasukan'],
+    [/Laporan bug kepada kakitangan/g, 'Laporkan pepijat kepada kakitangan'],
+    [/atau curi dari/g, 'atau mencuri dari'],
+    [/Kakitangan tidak akan minta password/g, 'Kakitangan tidak akan meminta kata laluan'],
+    [/Nak rehat untuk exam\? Minta kakitangan simpan claim\./g, 'Mahu berehat untuk peperiksaan? Minta kakitangan menyimpan claim anda.'],
+    [/mahu rehat untuk exam\? Minta kakitangan simpan claim\./g, 'Mahu berehat untuk peperiksaan? Minta kakitangan menyimpan claim anda.'],
+    [/declare alt kepada kakitangan/g, 'isytiharkan akaun alt kepada kakitangan'],
+    [/siapa yang laporkan/g, 'siapa yang membuat laporan'],
+    [/dikira langgar peraturan/g, 'dikira melanggar peraturan'],
+    [/kakitangan semak log dan perlukan/g, 'kakitangan menyemak log dan memerlukan'],
+    [/Black House akan semak dalam masa/g, 'Black House akan menyemaknya dalam tempoh'],
+    [/The Black House terbitkan/g, 'The Black House menerbitkan'],
+    [/Pandu hala tuju/g, 'Memandu hala tuju'],
+    [/Ketuai identiti visual/g, 'Mengetuai identiti visual'],
+    [/\(dia yang lulus aset jenama\)/g, '(beliau yang meluluskan aset jenama)'],
+    [/pemimpin setuju/g, 'pemimpin bersetuju'],
+    [/untuk ikut kemas kini/g, 'untuk mengikuti kemas kini'],
+    [/peraturan dinilai mengikut maksud/g, 'peraturan dinilai mengikut maksud'],
+    [/Kakitangan mengikut standard lebih tinggi/g, 'Kakitangan mematuhi standard yang lebih tinggi'],
+    [/Orang kata stop, stop\./g, 'Jika seseorang meminta anda berhenti, berhentilah.'],
+    [/yang galakkan cederakan diri/g, 'yang menggalakkan perbuatan mencederakan diri'],
+    [/Jangan sebar /g, 'Jangan sebarkan '],
+    [/sebelum iklan\./g, 'sebelum membuat iklan.'],
+    [/alt untuk elak hukuman/g, 'akaun alt untuk mengelak hukuman'],
+    [/Ikuti topik &amp; gunakan/g, 'Patuhi topik &amp; gunakan'],
+    [/Ikuti topik & gunakan/g, 'Patuhi topik & gunakan'],
+    [/kumpulan\/channel/g, 'kumpulan/saluran'],
+    [/Lepas itu,/g, 'Selepas itu,'],
+    [/— dua admin lulus/g, '— diluluskan oleh dua admin'],
+    [/— admin lulus/g, '— diluluskan oleh admin'],
+    [/Terus ban:/g, 'Larangan serta-merta:'],
+    [/elak ban\./g, 'mengelak larangan.'],
+    [/Admin lain semak/g, 'Admin lain menyemaknya'],
+    [/orang dewasa hanya mesej mereka/g, 'orang dewasa hanya menghantar mesej kepada mereka'],
+    [/tidak akan minta butiran/g, 'tidak akan meminta butiran'],
+    [/gambar budak bawah umur/g, 'gambar kanak-kanak bawah umur'],
+    [/jangan jumpa orang/g, 'jangan berjumpa orang'],
+    [/secara peribadi bila-bila masa/g, 'secara peribadi pada bila-bila masa'],
+    [/syarikat terlibat yang kata/g, 'kenyataan syarikat yang terlibat'],
+    [/media bereputasi lapor, belum disahkan sendiri/g, 'dilaporkan oleh media bereputasi, belum disahkan sendiri'],
+    [/Editor balas dalam 24 jam/g, 'Editor akan membalas dalam tempoh 24 jam'],
+    [/dan mahu credit atau tidak/g, 'dan sama ada anda mahu dikreditkan'],
+    [/apabila berlaku,/g, 'masa kejadian,'],
+    [/ayat sendiri/g, 'ayat FreakyNews sendiri'],
+    [/PM janji/g, 'Perdana Menteri berjanji mengambil'],
+    [/ tayang di Malaysia/g, ' ditayangkan di Malaysia'],
+    [/Verstappen menang/g, 'Verstappen memenangi'],
+    [/Wrapped 2026 keluar/g, 'Wrapped 2026 dilancarkan'],
+    [/GTA VI keluar/g, 'GTA VI dilancarkan pada'],
+    [/sudah live:/g, 'kini tersedia:'],
+    [/Tekan Start dan swipe\./g, 'Tekan Start dan leret.'],
+    [/dimuatkan hanya apabila/g, 'hanya dimuatkan apabila'],
+    [/sebab ia letak nama ahli sebelah stat chat/g, 'kerana ia memaparkan nama ahli di sebelah statistik sembang'],
+    [/Ahli boleh minta dibuang/g, 'Ahli boleh meminta nama mereka dibuang'],
+    [/laman contact buka draf e-mel/g, 'halaman Contact membuka draf e-mel'],
+    [/— balas dalam 24 jam/g, '— dibalas dalam tempoh 24 jam'],
+    [/mesej admin secara peribadi/g, 'hantar mesej kepada admin secara peribadi'],
+    [/\(PDPA\)/g, '(APDP)'],
+    [/tidak muat apa-apa/g, 'tidak memuatkan apa-apa'],
+    [/WhatsApp tutup saluran/g, 'WhatsApp menutup saluran'],
+    [/tidak boleh melihat atau mengikut saluran/g, 'tidak boleh melihat atau mengikuti saluran'],
+    [/sedang semak hantaran lama dan ganti/g, 'sedang menyemak hantaran lama dan menggantikan'],
+    [/kemas kini WhatsApp dan cuba/g, 'Kemas kini WhatsApp dan cuba'],
+    [/Main tidak perlu derma/g, 'Bermain tidak memerlukan derma'],
+    [/yang uruskan semua/g, 'yang menguruskan semua'],
+    [/Tugaskan, selia & selenggara/g, 'Menugaskan, menyelia dan menyelenggara'],
+    [/— jadikan Landen/g, '— menjadikan Landen'],
+    [/, beri autonomi/g, ', memberikan autonomi'],
+    [/— lantik The LoL/g, '— melantik The LoL'],
+    [/ beri pihak /g, ' bagi pihak '],
+    [/Minecraft import sendiri/g, 'Minecraft akan mengimportnya sendiri'],
+    [/— letak dalam/g, '— letakkan dalam'],
+    [/Imii Kun bina di sini/g, 'Imii Kun membina di sini'],
+    [/Mula penggerak/g, 'Permulaan penggerak'],
+    [/bersama lawan dragon/g, 'bersama-sama melawan naga'],
+    [/Dan End Poem sendiri address/g, 'Malah End Poem sendiri menyapa'],
+    [/dengan full enchants/g, 'dengan enchantment penuh'],
+    [/semua kesan rawak diperoleh/g, 'semua kesan rawak diperoleh'],
+  ];
+  const FW_RE = new RegExp('(^|[^\\p{L}\\d_#/@.-])(' + Object.keys(FORMAL_WORDS).join('|') + ')(?=$|[^\\p{L}\\d_@-])', 'gu');
+  function formalBM(html) {
+    let skip = 0;
+    return String(html).split(/(<[^>]+>)/).map(seg => {
+      if (seg.startsWith('<')) {
+        if (/^<(code|kbd)\b/i.test(seg)) skip++;
+        else if (/^<\/(code|kbd)>/i.test(seg)) skip = Math.max(0, skip - 1);
+        return seg;
+      }
+      if (skip || !seg) return seg;
+      let t = seg;
+      for (const [re, to] of FORMAL_PHRASES) t = t.replace(re, to);
+      t = t.replace(FW_RE, (m, pre, w) => pre + FORMAL_WORDS[w]);
+      for (const [re, to] of FORMAL_AFTER) t = t.replace(re, to);
+      return t;
+    }).join('');
+  }
+  const wantsFormal = (bm) => bm === 'formal' || bm === true;
 
   /* ── PORTALS (unchanged) ── */
   const PORTALS = [
@@ -321,7 +535,7 @@
         `https://i.ibb.co/zTFbvD7C/2024-06-23-3.png`,   // Terminal — Pedang Faiz4224
       ],
       r:(bm)=>bm
-        ?`<strong>Senjata Lagenda Faiz4224</strong>: "Diamond Sword Faiz4224" (Fire Aspect II, Unbreaking III, Sharpness IV, Looting III, Knockback II, Mending I) → upgrade ke "Pedang Faiz4224" Netherite dengan Sharpness V. Plus Netherite Boots dengan Depth Strider III, Soul Speed III, Thorns II!`
+        ?`<strong>Senjata Legenda Faiz4224</strong>: "Diamond Sword Faiz4224" (Fire Aspect II, Unbreaking III, Sharpness IV, Looting III, Knockback II, Mending I) → upgrade ke "Pedang Faiz4224" Netherite dengan Sharpness V. Plus Netherite Boots dengan Depth Strider III, Soul Speed III, Thorns II!`
         :`<strong>The Legendary Gear</strong>: The "Diamond Sword Faiz4224" (Fire Aspect II, Unbreaking III, Sharpness IV, Looting III, Knockback II, Mending I) later upgraded to the Netherite "Pedang Faiz4224" with Sharpness V. Paired with Netherite Boots featuring Depth Strider III, Soul Speed III, Thorns II, Protection IV and more.`,
     },
     {
@@ -380,7 +594,7 @@
       kw:['what is the lol','apa tu the lol','the lol tu apa','apa itu the lol','what is the legend of legiona','apa tu legend of legiona','about the lol','pasal the lol','tell me about the lol','explain the lol','terangkan the lol','the lol minecraft','minecraft nation','negara minecraft','is the lol a country','what is thelol','thelol','the lol','the lol nation','legend of legiona','the legend of legiona'],
       fup:['History','Founders','Government structure','Paiz Corp'],
       r:(bm)=>bm
-        ?`<strong>The Legend of Legiona (The LoL)</strong> 🟩<br><br>Negara berdaulat Minecraft di server <strong>Kawaiisho</strong> (dulu Skyxion, sebelum tu Neverland). Asalnya "The Sus" — kumpulan WhatsApp yang diasaskan 24 Dis 2021 oleh Faiz4224, ItzDynozz (Dyno) & Imii Kun.<br><br>The LoL ada:<br>— Kerajaan formal (The Black House + 7 jabatan)<br>— Agensi perisikan (ISC)<br>— Sistem ID Nasional (NIS) dengan kad digital<br>— Arkib undang-undang (Akta Kewarganegaraan, Piagam Hak, Landen Accord…)<br>— Mata wang TL$ dipatok 1:1 dengan Skycoin<br>— Rangkaian rel 4 laluan (TL Railways) & TLSRL<br>— Konglomerat nasional Paiz™ Corp<br>— Galeri foto 2020–2024 & resource pack rasmi`
+        ?`<strong>The Legend of Legiona (The LoL)</strong> 🟩<br><br>Negara berdaulat Minecraft di server <strong>Kawaiisho</strong> (dulu Skyxion, sebelum tu Neverland). Asalnya "The Sus" — kumpulan WhatsApp yang diasaskan 24 Dis 2021 oleh Faiz4224, ItzDynozz (Dyno) & Imii Kun.<br><br>The LoL ada:<br>— Kerajaan formal (The Black House + 7 jabatan)<br>— Agensi perisikan (ISC)<br>— Sistem ID Nasional (NIS) dengan kad digital<br>— Arkib undang-undang (Akta Kewarganegaraan, Piagam Hak, Landen Accord…)<br>— Mata wang TL$ ditambat 1:1 dengan Skycoin<br>— Rangkaian rel 4 laluan (TL Railways) & TLSRL<br>— Konglomerat nasional Paiz™ Corp<br>— Galeri foto 2020–2024 & resource pack rasmi`
         :`<strong>The Legend of Legiona (The LoL)</strong> 🟩<br><br>A sovereign Minecraft nation on the <strong>Kawaiisho</strong> server (formerly Skyxion, and before that Neverland). It began as "The Sus" — a WhatsApp group founded on 24 Dec 2021 by Faiz4224, ItzDynozz (Dyno) & Imii Kun.<br><br>The LoL has:<br>— A formal government (The Black House + 7 departments)<br>— An intelligence agency (ISC)<br>— A National ID System (NIS) with digital ID cards<br>— A legal archive (Citizenship Act, Rights Charter, Landen Accord…)<br>— The TL$ currency, pegged 1:1 to Skycoin<br>— A 4-line rail network (TL Railways) incl. TLSRL<br>— A national conglomerate, Paiz™ Corp<br>— A 2020–2024 photo archive and an official resource pack`,
     },
 
@@ -396,7 +610,7 @@
       kw:['history','sejarah','full history','cerita thelol','kisah thelol','macam mana thelol bermula','how did it start','how it started','origin','asal usul','timeline','past','founding story','kisah penubuhan','mula dari mana','camne start','bila start','dulu camne','apa jadi dulu','the story','tell me about the lol history','backstory','asal usul thelol','cerita penuh','timeline thelol'],
       fup:['The Sus Era','UltraX2020 crisis','EhekSquad','Show era photos'],
       r:(bm)=>bm
-        ?`<strong>Sejarah Penuh The Legend of Legiona</strong> 📜<br><br><strong>Era Neverland (2020)</strong> — Sebelum The Sus. Server awal Skyxion. Dyno, Faiz4224 main bersama.<br><br><strong>The Sus (2022)</strong> — Penempatan tidak rasmi. Nama "The Sus" diambil dari series roleplay MC Indonesia. EhekSquad ada asosiasi tak formal, kemudian keluar secara bebas. Masih wujud hari ini.<br><br><strong>Penubuhan (21 Feb 2023)</strong> — Imii Kun namakan semula. The Legend of Legiona lahir! Kumpulan WhatsApp pertama dicipta 24 Dis 2021 oleh Faiz — sebelum reboot rasmi.<br><br><strong>27 Feb 2023</strong> — Faiz & Dyno kalahkan Ender Dragon (Imii tidak mengambil bahagian). Ikan (Ajim) join malam yang sama.<br><br><strong>Pilihan Raya Pertama (6 Mei 2023)</strong> — UltraX2020 menang (4 undi), jadi Presiden ke-2.<br><br><strong>Era Krisis (2023)</strong> — Papan tanda dibom, TLCC diserang. UltraX2020 letak jawatan.<br><br><strong>Pemulihan (Nov 8, 2023)</strong> — TLIO ditubuhkan. Faiz4224 kembali memimpin.<br><br><strong>Unemployment Era (Jan 2026)</strong> — Selepas keputusan SPM (20 Jan 2026). Dyno beli Minecraft semula (5 Mac 2026, RM50).<br><br><strong>Era Altaër (2026)</strong> — ISC aktif (2 Mac 2026). NIS dilancarkan. Akta Kewarganegaraan (29 Mac 2026). Web ecosystem penuh beroperasi.<br><br><strong>Era Kawaiisho (2026–kini)</strong> — Server Skyxion ditukar nama kepada Kawaiisho (Season 3). TL$ dipatok kepada Skycoin.`
+        ?`<strong>Sejarah Penuh The Legend of Legiona</strong> 📜<br><br><strong>Era Neverland (2020)</strong> — Sebelum The Sus. Server awal Skyxion. Dyno, Faiz4224 main bersama.<br><br><strong>The Sus (2022)</strong> — Penempatan tidak rasmi. Nama "The Sus" diambil dari series roleplay MC Indonesia. EhekSquad ada asosiasi tak formal, kemudian keluar secara bebas. Masih wujud hari ini.<br><br><strong>Penubuhan (21 Feb 2023)</strong> — Imii Kun namakan semula. The Legend of Legiona lahir! Kumpulan WhatsApp pertama dicipta 24 Dis 2021 oleh Faiz — sebelum reboot rasmi.<br><br><strong>27 Feb 2023</strong> — Faiz & Dyno kalahkan Ender Dragon (Imii tidak mengambil bahagian). Ikan (Ajim) join malam yang sama.<br><br><strong>Pilihan Raya Pertama (6 Mei 2023)</strong> — UltraX2020 menang (4 undi), jadi Presiden ke-2.<br><br><strong>Era Krisis (2023)</strong> — Papan tanda dibom, TLCC diserang. UltraX2020 letak jawatan.<br><br><strong>Pemulihan (Nov 8, 2023)</strong> — TLIO ditubuhkan. Faiz4224 kembali memimpin.<br><br><strong>Unemployment Era (Jan 2026)</strong> — Selepas keputusan SPM (20 Jan 2026). Dyno beli Minecraft semula (5 Mac 2026, RM50).<br><br><strong>Era Altaër (2026)</strong> — ISC aktif (2 Mac 2026). NIS dilancarkan. Akta Kewarganegaraan (29 Mac 2026). Web ecosystem penuh beroperasi.<br><br><strong>Era Kawaiisho (2026–kini)</strong> — Server Skyxion ditukar nama kepada Kawaiisho (Season 3). TL$ ditambat kepada Skycoin.`
         :`<strong>Full History of The Legend of Legiona</strong> 📜<br><br><strong>Neverland Era (2020)</strong> — Pre-Sus. Early Skyxion server days with Dyno & Faiz.<br><br><strong>The Sus (2022)</strong> — Informal settlement. The name "The Sus" was inspired by an Indonesian Minecraft roleplay series. EhekSquad (PhoenixAiman, PandaPutih, Kagee) had undefined association, later departed independently — still exists today.<br><br><strong>Founding (Feb 21, 2023)</strong> — Imii Kun renamed it. WhatsApp group was originally created Dec 24, 2021 by Faiz before the reboot.<br><br><strong>Feb 27, 2023</strong> — Faiz & Dyno defeated the Ender Dragon together (Imii didn't participate). Ikan (Ajim) joined the same night.<br><br><strong>First Election (May 6, 2023)</strong> — UltraX2020 won (4 votes) under PHRTL. Became 2nd President.<br><br><strong>Crisis Era (2023)</strong> — City sign bombed, TLCC attacked. UltraX2020 resigned. Power returned to Faiz4224.<br><br><strong>Recovery (Nov 8, 2023)</strong> — TLIO established. Faiz4224 resumed leadership.<br><br><strong>Unemployment Era (Jan 2026)</strong> — Post-SPM results (Jan 20, 2026). Dyno re-bought Minecraft (Mar 5, 2026, RM50 Java+Bedrock).<br><br><strong>Altaër Era (2026)</strong> — ISC active (2 Mar 2026). NIS launched. Citizenship Act passed (29 Mar 2026). Full web ecosystem live.<br><br><strong>Kawaiisho Era (2026–present)</strong> — The Skyxion server renamed to Kawaiisho (Season 3). TL$ pegged to Skycoin.`,
     },
 
@@ -409,11 +623,11 @@
     },
 
     { id:'ikan', cat:'history',
-      kw:['ikanuwu','ikan','ajim','iman hazim','ikanowo','imanowo','ikan vs ikanowo','siapa ikan','ikan tu siapa','min. kewangan','finance minister','menteri kewangan','imanz'],
+      kw:['ikanuwu','ikan','ajim','ikanowo','imanowo','ikan vs ikanowo','siapa ikan','ikan tu siapa','min. kewangan','finance minister','menteri kewangan','imanz'],
       fup:['Founders','History','Government structure'],
       r:(bm)=>bm
-        ?`<strong>ikanuwu = Ajim</strong> (nama penuh: Iman Hazim Izdiyad bin Idris) — Menteri Kewangan The LoL. Join 27 Feb 2023, malam yang sama Ender Dragon dikalahkan.<br><br>⚠️ <strong>IkanOwo ≠ ikan</strong> — IkanOwo adalah username Iman Hafizz (companion berbeza yang guna akaun kedua). Dua orang berbeza.`
-        :`<strong>ikanuwu = Ajim</strong> (full name: Iman Hazim Izdiyad bin Idris) — Minister of Finance of The LoL. Joined Feb 27, 2023, the same night the Ender Dragon was defeated.<br><br>⚠️ <strong>IkanOwo ≠ ikan</strong> — IkanOwo is the username of Iman Hafizz (a different companion using a second account). They are two separate people.`,
+        ?`<strong>ikanuwu = Ajim</strong> — Menteri Kewangan The LoL. Join 27 Feb 2023, malam yang sama Ender Dragon dikalahkan.<br><br>⚠️ <strong>IkanOwo ≠ ikan</strong> — IkanOwo ialah username ImanHafizz (companion berbeza yang guna akaun kedua). Dua orang berbeza.`
+        :`<strong>ikanuwu = Ajim</strong> — Minister of Finance of The LoL. Joined Feb 27, 2023, the same night the Ender Dragon was defeated.<br><br>⚠️ <strong>IkanOwo ≠ ikan</strong> — IkanOwo is the username of ImanHafizz (a different companion using a second account). They are two separate people.`,
     },
 
     { id:'government', cat:'gov',
@@ -444,7 +658,7 @@
       kw:['legal','undang-undang','undang undang','documents','dokumen','archive','arkib','acts','akta','laws','law','rights charter','piagam hak','proclamation','proklamasi','legal archive','arkib undang-undang','document list','lolgov','thelolgov','all documents','official documents','law the lol','policy framework','doc-003'],
       fup:['Citizenship','Landen Accord','Naming policy','TL Dollar'],
       r:(bm)=>bm
-        ?`<strong>Arkib Undang-undang</strong> 📄<br><br><strong>Proklamasi</strong><br>· DOC-001/002 — Proklamasi Kedaulatan (EN/BM), ditandatangani 3 Pengasas<br>· DOC-010/011 — Penubuhan TLIO (arkib)<br>· DOC-012 — Proklamasi Presiden tentang Kewarganegaraan (30 Mac 2026)<br><br><strong>Dasar & Piagam</strong><br>· DOC-003 — Rangka Kerja Dasar Kerajaan (dokumen utama)<br>· <span class="tag">THELOLGOV-29-03-2026-0001</span> — Akta Kewarganegaraan<br>· <span class="tag">THELOLGOV-29-03-2026-0002</span> — Ordinan Pembatalan<br>· <span class="tag">THELOLGOV-29-03-2026-0003</span> — Piagam Hak & Tanggungjawab<br>· <span class="tag">THELOLGOV-02-09-2026-0001</span> — The LoL Dollar Act 2026<br>· <span class="tag gold">BH-2026-0002</span> — Arahan Penamaan & Gaya (02 Apr 2026)<br><br><strong>Perjanjian</strong><br>· DOC-005 — Landen Accord (belum dimuat naik)<br>· NT/DEV/2026/001 — Perjanjian Pembangunan Neverland Town (26 Ogos 2026)<br>· DOC-006 — Doktrin Berkecuali & Diplomasi (belum siap)<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/archives/','Layari Arkib →')}`
+        ?`<strong>Arkib Undang-undang</strong> 📄<br><br><strong>Proklamasi</strong><br>· DOC-001/002 — Proklamasi Kedaulatan (EN/BM), ditandatangani 3 Pengasas<br>· DOC-010/011 — Penubuhan TLIO (arkib)<br>· DOC-012 — Proklamasi Presiden tentang Kewarganegaraan (30 Mac 2026)<br><br><strong>Dasar & Piagam</strong><br>· DOC-003 — Rangka Kerja Dasar Kerajaan (dokumen utama)<br>· <span class="tag">THELOLGOV-29-03-2026-0001</span> — Akta Kewarganegaraan<br>· <span class="tag">THELOLGOV-29-03-2026-0002</span> — Ordinan Penarikan Balik Kewarganegaraan<br>· <span class="tag">THELOLGOV-29-03-2026-0003</span> — Piagam Hak & Tanggungjawab<br>· <span class="tag">THELOLGOV-02-09-2026-0001</span> — Akta Dolar The LoL 2026<br>· <span class="tag gold">BH-2026-0002</span> — Arahan Penamaan & Gaya (02 Apr 2026)<br><br><strong>Perjanjian</strong><br>· DOC-005 — Landen Accord (belum dimuat naik)<br>· NT/DEV/2026/001 — Perjanjian Pembangunan Neverland Town (26 Ogos 2026)<br>· DOC-006 — Doktrin Berkecuali & Diplomasi (belum siap)<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/archives/','Layari Arkib →')}`
         :`<strong>Legal Archive</strong> 📄<br><br><strong>Proclamations</strong><br>· DOC-001/002 — Proclamation of Sovereignty (EN/BM), signed by the 3 Founders<br>· DOC-010/011 — TLIO Declaration of Establishment (archived)<br>· DOC-012 — Presidential Proclamation on Citizenship (30 Mar 2026)<br><br><strong>Policies & Charters</strong><br>· DOC-003 — Government Policy Framework (the primary governing document)<br>· <span class="tag">THELOLGOV-29-03-2026-0001</span> — Citizenship Act<br>· <span class="tag">THELOLGOV-29-03-2026-0002</span> — Revocation Ordinance<br>· <span class="tag">THELOLGOV-29-03-2026-0003</span> — Citizen Rights & Responsibilities Charter<br>· <span class="tag">THELOLGOV-02-09-2026-0001</span> — The LoL Dollar Act 2026<br>· <span class="tag gold">BH-2026-0002</span> — Official Naming & Style Directive (02 Apr 2026)<br><br><strong>Treaties</strong><br>· DOC-005 — The Landen Accord (pending upload)<br>· NT/DEV/2026/001 — Neverland Town Development Agreement (26 Aug 2026)<br>· DOC-006 — Doctrine of Neutrality & Diplomacy (pending)<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/archives/','Browse the Legal Archive →')}`,
     },
 
@@ -452,7 +666,7 @@
       kw:['citizenship','kewarganegaraan','citizen','warganegara','apply citizenship','mohon','permohonan','application','citizen rights','hak warganegara','how to join the lol','macam mana nak join the lol','become a citizen','jadi warganegara','jadi rakyat','how to apply','cara mohon','nak join thelol','join the lol','masuk the lol','syarat warganegara','syarat masuk','renew citizenship'],
       fup:['National ID System','Citizenship steps','Check citizenship status','Legal archive'],
       r:(bm)=>bm
-        ?`<strong>Kewarganegaraan The LoL</strong> 🪪<br><br>Syarat asas: 16 tahun ke atas · Pemain Kawaiisho aktif · Rekod bersih<br><br>Dikawal oleh:<br>· THELOLGOV-29-03-2026-0001 — Akta Kewarganegaraan<br>· THELOLGOV-29-03-2026-0003 — Piagam Hak & Tanggungjawab<br>· THELOLGOV-29-03-2026-0002 — Ordinan Pembatalan (kewarganegaraan boleh dibatalkan bila-bila masa)<br><br>Warganegara wajib hormati semua negara & squad lain di server. Bila diluluskan, The Black House keluarkan <strong>The LoL ID</strong> melalui NIS (THELOL-YYYY-#####).<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/citizenship/','Mohon / Perbaharui →')} · ${A('https://thelegendoflegiona.github.io/gov/systems/id/','Portal NIS →')}`
+        ?`<strong>Kewarganegaraan The LoL</strong> 🪪<br><br>Syarat asas: 16 tahun ke atas · Pemain Kawaiisho aktif · Rekod bersih<br><br>Dikawal oleh:<br>· THELOLGOV-29-03-2026-0001 — Akta Kewarganegaraan<br>· THELOLGOV-29-03-2026-0003 — Piagam Hak & Tanggungjawab<br>· THELOLGOV-29-03-2026-0002 — Ordinan Penarikan Balik Kewarganegaraan (kewarganegaraan boleh ditarik balik pada bila-bila masa)<br><br>Warganegara wajib hormati semua negara & squad lain di server. Bila diluluskan, The Black House keluarkan <strong>The LoL ID</strong> melalui NIS (THELOL-YYYY-#####).<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/citizenship/','Mohon / Perbaharui →')} · ${A('https://thelegendoflegiona.github.io/gov/systems/id/','Portal NIS →')}`
         :`<strong>The LoL Citizenship</strong> 🪪<br><br>Basic requirements: 16+ · Active Kawaiisho player · Clean record<br><br>Governed by:<br>· THELOLGOV-29-03-2026-0001 — Citizenship Act<br>· THELOLGOV-29-03-2026-0003 — Rights & Responsibilities Charter<br>· THELOLGOV-29-03-2026-0002 — Revocation Ordinance (citizenship can be revoked at any time)<br><br>Citizens must respect every other nation and squad on the server. Once approved, The Black House issues a <strong>The LoL ID</strong> via the NIS (THELOL-YYYY-#####).<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/citizenship/','Apply / Renew →')} · ${A('https://thelegendoflegiona.github.io/gov/systems/id/','NIS Portal →')}`,
     },
 
@@ -534,7 +748,7 @@
       r:(bm)=>{
         const live = liveList('chicken', bm);
         return bm
-          ?`<strong>Paiz Chicken</strong> 🍗 — Paiz™ Corp SUB-05<br><br>Pesanan makanan Minecraft merentasi Kawaiisho. Penghantaran + kutipan · bayar dalam Diamond.<br><br>${live}<br><br>${A('https://faizzzlol.github.io/paizcorp/paizchicken/','Order →')}`
+          ?`<strong>Paiz Chicken</strong> 🍗 — Paiz™ Corp SUB-05<br><br>Pesanan makanan Minecraft merentasi Kawaiisho. Penghantaran + kutipan · bayar dalam berlian.<br><br>${live}<br><br>${A('https://faizzzlol.github.io/paizcorp/paizchicken/','Order →')}`
           :`<strong>Paiz Chicken</strong> 🍗 — Paiz™ Corp SUB-05<br><br>Minecraft food ordering across Kawaiisho. Delivery + pickup · paid in Diamonds.<br><br>${live}<br><br>${A('https://faizzzlol.github.io/paizcorp/paizchicken/','Order Now →')}`;
       },
     },
@@ -545,7 +759,7 @@
       r:(bm)=>{
         const live = liveList('shop', bm);
         return bm
-          ?`<strong>Paiz Shop</strong> 🛒 — Paiz™ Corp SUB-03<br><br>Kedai item Minecraft, harga dalam Diamond (◆). Pesanan dihantar melalui sistem pesanan selamat Paiz Corp.<br><br>${live}<br><br>${A('https://faizzzlol.github.io/paizcorp/paizshop/','Lawati Kedai →')}`
+          ?`<strong>Paiz Shop</strong> 🛒 — Paiz™ Corp SUB-03<br><br>Kedai item Minecraft, harga dalam berlian (◆). Pesanan dihantar melalui sistem pesanan selamat Paiz Corp.<br><br>${live}<br><br>${A('https://faizzzlol.github.io/paizcorp/paizshop/','Lawati Kedai →')}`
           :`<strong>Paiz Shop</strong> 🛒 — Paiz™ Corp SUB-03<br><br>Minecraft item store, priced in Diamonds (◆). Orders go through Paiz Corp's secure order system.<br><br>${live}<br><br>${A('https://faizzzlol.github.io/paizcorp/paizshop/','Visit Shop →')}`;
       },
     },
@@ -554,7 +768,7 @@
       kw:['the lol movie','lol movie','thelolmovie','filem thelol','feature film','movie cast','pelakon filem','in production','movie thelol','bila keluar','when release','movie release','lol movie cast','siapa pelakon','pasal movie','paizproductions','paiz productions','lol chronicles','isc classified','film studio','studio filem'],
       fup:['Paiz Corp','Founders','ISC agency'],
       r:(bm)=>bm
-        ?`<strong>Paiz Productions</strong> 🎬 — studio filem rasmi The LoL (Paiz™ Corp)<br><br>🎬 <strong>The LoL: The Movie</strong> — <span class="tag new">DALAM PENGELUARAN</span> · 2026 · Minecraft action-adventure. Pelakon: Faiz4224 · Imii Kun · Dyno (LonelyDynozz) · UltraX2020<br>📺 <strong>LoL Chronicles</strong> — siri dokumentari pasal peristiwa, perang & sejarah The LoL · dalam pembangunan<br>🎥 <strong>ISC: Classified</strong> — filem pendek thriller perisikan · dirancang<br><br>${A('https://faizzzlol.github.io/paizcorp/paizproductions/','Paiz Productions →')} · ${A('https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie','Laman Filem →')}`
+        ?`<strong>Paiz Productions</strong> 🎬 — studio filem rasmi The LoL (Paiz™ Corp)<br><br>🎬 <strong>The LoL: The Movie</strong> — <span class="tag new">DALAM PENERBITAN</span> · 2026 · Minecraft action-adventure. Pelakon: Faiz4224 · Imii Kun · Dyno (LonelyDynozz) · UltraX2020<br>📺 <strong>LoL Chronicles</strong> — siri dokumentari pasal peristiwa, perang & sejarah The LoL · dalam pembangunan<br>🎥 <strong>ISC: Classified</strong> — filem pendek thriller perisikan · dirancang<br><br>${A('https://faizzzlol.github.io/paizcorp/paizproductions/','Paiz Productions →')} · ${A('https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie','Laman Filem →')}`
         :`<strong>Paiz Productions</strong> 🎬 — The LoL's official film studio (Paiz™ Corp)<br><br>🎬 <strong>The LoL: The Movie</strong> — <span class="tag new">IN PRODUCTION</span> · 2026 · Minecraft action-adventure. Starring Faiz4224 · Imii Kun · Dyno (LonelyDynozz) · UltraX2020<br>📺 <strong>LoL Chronicles</strong> — documentary series on The LoL's events, wars & history · in development<br>🎥 <strong>ISC: Classified</strong> — short espionage thriller · planned<br><br>${A('https://faizzzlol.github.io/paizcorp/paizproductions/','Paiz Productions →')} · ${A('https://faizzzlol.github.io/paizcorp/paizproductions/thelolmovie','Film Page →')}`,
     },
 
@@ -562,7 +776,7 @@
       kw:['tl dollar','tl$','currency','wang','duit','mata wang','exchange rate','kadar pertukaran','skycoin','kawaii credit','kawaii credits','sc to tl','kc to tl','national currency','mata wang nasional','tldollar','tl dolar','nilai duit','lol dollar act','peg','dollar act'],
       fup:['Convert 50 KC to TL$','TL$ Wallet','Paiz Shop'],
       r:(bm)=>bm
-        ?`<strong>TL Dollar (TL$)</strong> 💰<br><br>Mata wang rasmi The LoL di Kawaiisho: Season 3, <strong>dipatok 1:1 kepada Skycoin (SC)</strong> di bawah <em>The LoL Dollar Act 2026</em> (THELOLGOV-02-09-2026-0001).<br><br>· 1 SC = <strong>TL$1</strong><br>· 1 Kawaii Credit (KC) = 10 SC = <strong>TL$10</strong> (kadar tetap Kawaiisho, tukar dalam game dengan <code>/kc exchange &lt;KC&gt;</code>)<br><br>Cuba: <em>"tukar 25 kc ke tl$"</em>.<br>${A('https://thelegendoflegiona.github.io/gov/finance/','Penukar Mata Wang →')}`
+        ?`<strong>Dolar The LoL (TL$)</strong> 💰<br><br>Mata wang rasmi The LoL di Kawaiisho: Season 3, <strong>ditambat 1:1 kepada Skycoin (SC)</strong> di bawah <em>Akta Dolar The LoL 2026</em> (THELOLGOV-02-09-2026-0001).<br><br>· 1 SC = <strong>TL$1</strong><br>· 1 Kawaii Credit (KC) = 10 SC = <strong>TL$10</strong> (kadar tetap Kawaiisho, tukar dalam game dengan <code>/kc exchange &lt;KC&gt;</code>)<br><br>Cuba: <em>"tukar 25 kc ke tl$"</em>.<br>${A('https://thelegendoflegiona.github.io/gov/finance/','Penukar Mata Wang →')}`
         :`<strong>TL Dollar (TL$)</strong> 💰<br><br>The LoL's official currency on Kawaiisho: Season 3, <strong>pegged 1:1 to Skycoin (SC)</strong> under <em>The LoL Dollar Act 2026</em> (THELOLGOV-02-09-2026-0001).<br><br>· 1 SC = <strong>TL$1</strong><br>· 1 Kawaii Credit (KC) = 10 SC = <strong>TL$10</strong> (Kawaiisho's fixed rate; exchange in game with <code>/kc exchange &lt;KC&gt;</code>)<br><br>Try: <em>"convert 25 kc to tl$"</em>.<br>${A('https://thelegendoflegiona.github.io/gov/finance/','Currency Converter →')}`,
     },
 
@@ -570,7 +784,7 @@
       kw:['skyxion','kawaiisho','kawaiisho com','altaer era','era altaer','altaer','minecraft server','server minecraft','current era','era semasa','which server','server mana','skyxion server','what server','apa server','server the lol','season 3','kawaiisho season 3','neverland server','star kiss'],
       fup:['History','Neverland Town agreement','TL Dollar'],
       r:(bm)=>bm
-        ?`<strong>Kawaiisho (dulu Skyxion)</strong> 🌐<br><br>Server Minecraft tempat The LoL berada. Nama server berubah: <strong>Neverland → Skyxion → Kawaiisho</strong> (kawaiisho.com). Era semasa: <strong>Kawaiisho: Season 3 / Altaër Era</strong>. The LoL kekal sama — cuma dunia sekeliling dapat nama baru.<br><br>Mata wang server: Skycoin (SC) & Kawaii Credits (KC). TL$ dipatok 1:1 dengan SC.`
+        ?`<strong>Kawaiisho (dulu Skyxion)</strong> 🌐<br><br>Server Minecraft tempat The LoL berada. Nama server berubah: <strong>Neverland → Skyxion → Kawaiisho</strong> (kawaiisho.com). Era semasa: <strong>Kawaiisho: Season 3 / Altaër Era</strong>. The LoL kekal sama — cuma dunia sekeliling dapat nama baru.<br><br>Mata wang server: Skycoin (SC) & Kawaii Credits (KC). TL$ ditambat 1:1 dengan SC.`
         :`<strong>Kawaiisho (formerly Skyxion)</strong> 🌐<br><br>The Minecraft server The LoL calls home. The server's name went <strong>Neverland → Skyxion → Kawaiisho</strong> (kawaiisho.com). Current era: <strong>Kawaiisho: Season 3 / Altaër Era</strong>. The nation carries on unchanged — only the world around it got a new name.<br><br>Server currencies: Skycoin (SC) & Kawaii Credits (KC). TL$ is pegged 1:1 to SC.`,
     },
 
@@ -607,7 +821,7 @@
     },
 
     { id:'fnsmp_join', cat:'fnsmp',
-      kw:['how to join fn smp','cara join fn smp','join fn smp','fn smp ip','ip fn smp','fn smp address','server address fn','connect fn smp','masuk fn smp','nak join fn smp','cara masuk fn smp','fn smp whitelist','whitelist','whitelist apply','apply whitelist','mohon whitelist','ip server fn','how to connect fn smp','fn smp port','java ip fn smp','bedrock ip fn smp'],
+      kw:['how to join fn smp','cara menyertai fn smp','menyertai fn smp','sertai fn smp','bagaimana menyertai fn smp','cara join fn smp','join fn smp','fn smp ip','ip fn smp','fn smp address','server address fn','connect fn smp','masuk fn smp','nak join fn smp','cara masuk fn smp','fn smp whitelist','whitelist','whitelist apply','apply whitelist','mohon whitelist','ip server fn','how to connect fn smp','fn smp port','java ip fn smp','bedrock ip fn smp'],
       fup:['FN SMP rules','FN SMP FAQ','FN Squad Discord','FN SMP archive (Apr 2026)'],
       r:(bm)=>bm
         ?`<strong>Cara Join FN SMP</strong> 🔌<br><br>1️⃣ <strong>Join Discord</strong> — buka server FN Squad & baca <code>#rules</code>. (Umur minimum Discord: 13 di kebanyakan negara.)<br>2️⃣ <strong>Mohon whitelist</strong> — cari <code>#whitelist-apply</code> dan jawab soalan dengan jujur.<br>3️⃣ <strong>Tunggu kelulusan</strong> — team akan follow up dalam Discord. Guna butiran sambungan yang mereka sahkan.<br><br>⚠️ IP lama <code>freakynsmp.minekeep.gg</code> datang dari laman arkib (Apr 2026) dan mungkin dah tak aktif — guna alamat yang team bagi.<br><br>${A(FN_DISCORD,'Buka Discord untuk mohon →')} · ${A(FN_ROOT+'/fn-smp/#join','Panduan penuh →')}`
@@ -692,7 +906,7 @@
       kw:['tl wallet','tl$ wallet','simpanan tl$','balance tl$','wallet','dompet','finance system','wallet thelol','my balance','baki'],
       fup:['TL Dollar','Paiz Shop','Citizen Registry'],
       r:(bm)=>bm
-        ?`<strong>TL$ Wallet</strong> 💳<br><br>Status wallet TL$ setiap warganegara dipaparkan dalam rekod NIS mereka (Citizen Registry).<br><br>Kadar semasa: 1 SC = TL$1 · 1 KC = TL$10 (The LoL Dollar Act 2026).<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/id/registry','Semak di Citizen Registry →')} · ${A('https://thelegendoflegiona.github.io/gov/finance/','Penukar TL$ →')}`
+        ?`<strong>TL$ Wallet</strong> 💳<br><br>Status wallet TL$ setiap warganegara dipaparkan dalam rekod NIS mereka (Citizen Registry).<br><br>Kadar semasa: 1 SC = TL$1 · 1 KC = TL$10 (Akta Dolar The LoL 2026).<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/id/registry','Semak di Citizen Registry →')} · ${A('https://thelegendoflegiona.github.io/gov/finance/','Penukar TL$ →')}`
         :`<strong>TL$ Wallet</strong> 💳<br><br>Each citizen's TL$ wallet status is shown on their NIS record in the Citizen Registry.<br><br>Current rates: 1 SC = TL$1 · 1 KC = TL$10 (The LoL Dollar Act 2026).<br><br>${A('https://thelegendoflegiona.github.io/gov/systems/id/registry','Check in the Citizen Registry →')} · ${A('https://thelegendoflegiona.github.io/gov/finance/','TL$ Converter →')}`,
     },
 
@@ -1097,6 +1311,13 @@
 
   // Value of one unit in TL$. Diamond follows the Paiz Shop / Paiz Chicken pricing unit and
   // is NOT pegged, so diamonds are only converted to and from other diamonds.
+  /* Formal BM for every stored answer (see formalBM above). */
+  for (const e of [...KB, ...(typeof IMG_KB !== 'undefined' ? IMG_KB : [])]) {
+    if (typeof e.r !== 'function') continue;
+    const casualR = e.r;
+    e.r = (bm) => { const out = casualR(bm); return wantsFormal(bm) ? formalBM(out) : out; };
+  }
+
   const CUR = {
     tl: { tl: 1, name: 'TL$' }, sc: { tl: 1, name: 'SC (Skycoin)' }, kc: { tl: 10, name: 'KC (Kawaii Credits)' },
   };
@@ -1115,7 +1336,7 @@
         const a = curKey(m[2].replace(/\s/g, '')), b = curKey(m[3].replace(/\s/g, ''));
         if (!a || !b) return null;
         const v = parseFloat(m[1]) * CUR[a].tl / CUR[b].tl;
-        return (bm) => `💱 <strong>${fmt(parseFloat(m[1]))} ${CUR[a].name} = ${fmt(v)} ${CUR[b].name}</strong><br><small>${bm ? 'Kadar: 1 SC = TL$1 · 1 KC = 10 SC = TL$10 (The LoL Dollar Act 2026).' : 'Rates: 1 SC = TL$1 · 1 KC = 10 SC = TL$10 (The LoL Dollar Act 2026).'}</small>`;
+        return (bm) => `💱 <strong>${fmt(parseFloat(m[1]))} ${CUR[a].name} = ${fmt(v)} ${CUR[b].name}</strong><br><small>${bm ? 'Kadar: 1 SC = TL$1 · 1 KC = 10 SC = TL$10 (Akta Dolar The LoL 2026).' : 'Rates: 1 SC = TL$1 · 1 KC = 10 SC = TL$10 (The LoL Dollar Act 2026).'}</small>`;
       }, fup:['TL Dollar','Convert 100 TL$ to KC','Paiz Shop'] },
 
     { id:'skill_calc', test(q) {
@@ -1163,7 +1384,7 @@
     const q = String(txt).trim();
     for (const sk of SKILLS) {
       const r = sk.test(q);
-      if (r) return { type:'text', entry:{ id: sk.id, cat:'skills', kw: [], fup: sk.fup, r } };
+      if (r) return { type:'text', entry:{ id: sk.id, cat:'skills', kw: [], fup: sk.fup, r: (bm) => { const out = r(bm); return wantsFormal(bm) ? formalBM(out) : out; } } };
     }
     return null;
   }
@@ -1236,6 +1457,10 @@
   }
 
   function fallback(bm, query) {
+    if (wantsFormal(bm)) return formalBM(fallbackCasual(bm, query));
+    return fallbackCasual(bm, query);
+  }
+  function fallbackCasual(bm, query) {
     const ideas = query ? suggest(query) : [];
     const dym = ideas.length
       ? (bm ? `<br><br>Maksud kau mungkin: ` : `<br><br>Did you mean: `) + ideas.map(i => `<em>${esc(i)}</em>`).join(' · ') + '?'
@@ -1271,6 +1496,7 @@
     SKILLS,
     LIVE,
     detectBM,
+    formalBM,
     normalize,
     scoreEntry,
     bestMatch,
