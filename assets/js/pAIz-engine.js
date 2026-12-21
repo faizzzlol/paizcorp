@@ -169,6 +169,7 @@
     [/Beli Minecraft Java\+Bedrock/g, 'Membeli Minecraft Java+Bedrock'],
     [/Visionary\. Yang menamakan semula/g, 'Visionary. Beliaulah yang menamakan semula'],
     [/Main adil —/g, 'Bermain secara adil —'],
+    [/Cara Sertai FN SMP/g, 'Cara Menyertai FN SMP'],
     [/pautan\/screenshot/g, 'pautan/tangkapan skrin'],
     [/UltraX2020 menang \(4 undi\)/g, 'UltraX2020 memenangi pilihan raya (4 undi)'],
     [/\(Nov 8, 2023\)/g, '(8 Nov 2023)'],
