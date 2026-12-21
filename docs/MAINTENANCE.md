@@ -93,8 +93,13 @@ Don't move `assets/js/pAIz-engine.js`: the gov site loads it from that URL.
 - **FN Squad facts** come from the official V2 site,
   [fnsquadofficial/v2](https://github.com/fnsquadofficial/v2) (`build.py` and
   `content/reference.json`). When V2 changes (team, rules, links, FreakyNews),
-  update the `fn*` entries. The `faizzzlol/freakyniggas` site is the
-  original-era archive; FN SMP answers built from it are labelled as archive.
+  update the `fn*` entries. The original-era archive site (`FN_ARCHIVE` in
+  `pAIz-engine.js`) is the old FN website; FN SMP answers built from it are
+  labelled as archive.
+- **No slurs.** Never add a slur, the old FN name or its old server hostnames
+  as a keyword, quick command or visible text. The archive repo still carries
+  the old name in its URL: once Faiz renames that repo, update `FN_ARCHIVE`
+  (one line) so the old name is gone from the site entirely.
 - Quick check after editing: `node --check assets/js/pAIz-engine.js`, then
   open `/paizcorp/pAIz` and try a few questions.
 
@@ -117,6 +122,38 @@ Item `image` values in JSON are relative to the subsidiary folder, e.g.
 
 The old `faizzzlol.github.io/thelol/gov/` and `/thelol/tlr/` paths are gone.
 Don't link to them.
+
+## Bahasa Malaysia pages
+
+Five pages have a Bahasa Malaysia (BM) copy under `/paizcorp/ms/`:
+the homepage, Paiz Construction, Paiz Industries, Paiz Productions and
+TL Railways. Paiz Shop, Paiz Chicken, pAIz and the sub-pages (TLSRL docs,
+The LoL Movie) stay English; BM pages link to them with `hreflang="en"`.
+
+- **The BM pages are generated. Never edit `ms/` by hand.** Each one is
+  built from the English page plus `i18n/ms/<page>.json` by
+  `python3 tools/build-ms.py`.
+- **Rule: when you change text on one of those five English pages, update its
+  BM in the same PR.** Run `python3 tools/build-ms.py --check`; it lists every
+  English string with no BM yet. Add each one to the page's JSON:
+  `"text"` (page text, key = English exactly as shown, spaces squeezed),
+  `"keep"` (text that stays the same, e.g. names), `"js"` (strings inside the
+  page's own `<script>`), or `"html"` (an exact HTML snippet, for headings split
+  across tags or words with two meanings). Then run the build and commit the
+  English page, the JSON and `ms/` together.
+- Names stay English: companies (Paiz Construction, TL Railways), places
+  (The LoL City, Spawn, East Start), projects and film titles (TLSRL,
+  The LoL: The Movie). Descriptive names follow the root site:
+  Menara Berkembar TLCC, Kompleks Ladang Nasional, Bahagian Kerja Raya.
+  Keep roleplay qualifiers ("dalam permainan") in descriptions.
+- Page styles live in `assets/css/pages/<page>.css` so both languages share
+  them. The EN | BM switch (`.paiz-lang`, styled in `paiz-common.css`) and the
+  `hreflang` links are added to both pages by the build.
+- `data/group.json` gives those companies an `ms_path`; on a page with
+  `<html lang="ms">` the group bar links there (others get `hreflang="en"`).
+  The shared network bar and footer switch to BM by themselves.
+- To add another BM page: add it to `PAGES` and `SWITCH_AT` in the script,
+  give it an `ms_path` in group.json, and create its JSON.
 
 ## Secrets
 
