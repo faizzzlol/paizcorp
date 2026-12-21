@@ -15,6 +15,10 @@
  * data-current-class  class the page's CSS uses for the active link (default "active")
  * data-keep           put this on an extra link inside the bar to keep it at the end
  *
+ * On a Bahasa Malaysia page (<html lang="ms">) links go to a company's BM
+ * copy when group.json gives it an "ms_path"; other links are marked
+ * hreflang="en" so readers know they lead to an English page.
+ *
  * The page keeps its own look: links are plain <a> elements, styled by
  * the container's existing CSS.
  */
@@ -27,8 +31,10 @@
 
   // Same-site links use the short path, so a local preview stays local.
   var onPaizcorp = location.pathname.indexOf('/paizcorp/') === 0;
+  var isBM = /^ms\b/i.test(document.documentElement.lang || '');
 
   function href(item) {
+    if (isBM && item.ms_path) return onPaizcorp ? item.ms_path : 'https://faizzzlol.github.io' + item.ms_path;
     return onPaizcorp && item.path ? item.path : item.url;
   }
 
@@ -41,6 +47,7 @@
     var a = document.createElement('a');
     a.href = url;
     a.textContent = text;
+    if (isBM && !/\/ms\//.test(url)) a.hreflang = 'en';
     if (isCurrent) {
       a.className = currentClass;
       a.setAttribute('aria-current', 'page');
@@ -54,7 +61,7 @@
     var frag = document.createDocumentFragment();
 
     var parent = group.parent;
-    frag.appendChild(link(label(parent.name), onPaizcorp ? '/paizcorp/' : parent.url,
+    frag.appendChild(link(label(parent.name), href(parent),
       current === 'parent', currentClass));
 
     // Companies in division order, as listed in group.json.

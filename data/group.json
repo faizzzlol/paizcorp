@@ -5,7 +5,9 @@
     "url": "https://faizzzlol.github.io/paizcorp/",
     "founded": 2023,
     "chairman": "Faiz4224",
-    "tagline": "A Paiz™ Corp company"
+    "tagline": "A Paiz™ Corp company",
+    "path": "/paizcorp/",
+    "ms_path": "/paizcorp/ms/"
   },
   "divisions": [
     {
@@ -39,6 +41,7 @@
       "status": "operational",
       "url": "https://faizzzlol.github.io/paizcorp/paizconstruction/",
       "path": "/paizcorp/paizconstruction/",
+      "ms_path": "/paizcorp/ms/paizconstruction/",
       "color": "#7a5c1e",
       "summary": "Engineering and build arm: TLSRL, TLCC Twin Towers, National Farm Complex, national roads and bridges."
     },
@@ -51,6 +54,7 @@
       "status": "operational",
       "url": "https://faizzzlol.github.io/paizcorp/tlrailways/",
       "path": "/paizcorp/tlrailways/",
+      "ms_path": "/paizcorp/ms/tlrailways/",
       "color": "#2a6647",
       "summary": "National rail operator: TLSRL, Monorail, LRT/MRT and the High-Speed Boat Link."
     },
@@ -87,6 +91,7 @@
       "status": "in-production",
       "url": "https://faizzzlol.github.io/paizcorp/paizproductions/",
       "path": "/paizcorp/paizproductions/",
+      "ms_path": "/paizcorp/ms/paizproductions/",
       "color": "#5c1a4a",
       "summary": "Film studio behind The LoL: The Movie, LoL Chronicles and ISC: Classified."
     },
@@ -111,6 +116,7 @@
       "status": "in-development",
       "url": "https://faizzzlol.github.io/paizcorp/paizindustries/",
       "path": "/paizcorp/paizindustries/",
+      "ms_path": "/paizcorp/ms/paizindustries/",
       "color": "#3a4a58",
       "summary": "High-tech and defence company: redstone systems, defence systems, military-grade equipment and aerospace."
     }

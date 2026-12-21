@@ -2,6 +2,15 @@
 
 ## 2026-12
 
+### Bahasa Malaysia pages and clean-up
+- BM copies of the homepage, Paiz Construction, Paiz Industries, Paiz
+  Productions and TL Railways at `/paizcorp/ms/...`, with an EN | BM switch,
+  `hreflang` links and a BM group bar. Built by `tools/build-ms.py` from
+  `i18n/ms/*.json` (see MAINTENANCE.md › Bahasa Malaysia pages).
+- Page styles moved out of the HTML into `assets/css/pages/` (no visual change).
+- pAIz: removed a slur from the FN Squad / FN SMP keywords and an old server
+  hostname that contained it.
+
 ### Paiz Industries joins the group
 - New company: **Paiz Industries** (SUB-07), high tech and military grade, at
   `/paizcorp/paizindustries/`. It opens a fourth division, Defence & Advanced

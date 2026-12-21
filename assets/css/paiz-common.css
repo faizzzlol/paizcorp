@@ -19,3 +19,23 @@
   }
   .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
 }
+
+/* EN | BM language switch (pages with a Bahasa Malaysia copy under /paizcorp/ms/).
+   Takes its colour from the bar it sits in, so it fits every company's design. */
+.paiz-lang {
+  display: inline-flex; align-items: stretch; flex-shrink: 0; vertical-align: middle;
+  border: 1px solid currentColor; border-radius: 3px; margin: 0 10px 0 0;
+  font: 600 11px/1 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.12em;
+}
+.paiz-lang > * { display: flex; align-items: center; padding: 0 8px; min-height: 26px; min-width: 24px; justify-content: center; }
+.paiz-lang .pl-current { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.paiz-lang a { color: inherit; text-decoration: none; border-left: 1px solid currentColor; }
+.paiz-lang a:hover { text-decoration: underline; }
+.paiz-lang .pl-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (max-width: 560px) {
+  .paiz-lang { font-size: 10px; letter-spacing: 0.08em; margin-right: 6px; }
+  .paiz-lang > * { padding: 0 5px; min-height: 24px; }
+}
